@@ -7,10 +7,15 @@
 export interface ModuleDatiDef {
   /** Percorso del riepilogo e dell'eliminazione per un tenant */
   percorso: (idTenant: number) => string;
+  /** Percorso della demo per un tenant demo (fase 4); assente = il modulo non ha demo */
+  demo?: (idTenant: number) => string;
 }
 
 export const MODULE_DATI: Record<string, ModuleDatiDef> = {
-  vigilo: { percorso: idTenant => `/api/vigilo/piattaforma/tenant/${idTenant}/dati` },
+  vigilo: {
+    percorso: idTenant => `/api/vigilo/piattaforma/tenant/${idTenant}/dati`,
+    demo: idTenant => `/api/vigilo/piattaforma/tenant/${idTenant}/demo`,
+  },
 };
 
 export const moduleDatiDef = (key: string | undefined): ModuleDatiDef | null => (key ? (MODULE_DATI[key] ?? null) : null);

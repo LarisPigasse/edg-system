@@ -13,13 +13,15 @@ import {
   ExternalLink,
   Clock,
   ChartLine,
+  Presentation,
   relativeTime,
+  useToast,
   exportTableToPdf,
   type TableColumn,
 } from '@edg/ui';
 import { useAuth } from '@edg/auth';
 
-import { authApi } from '../api/authApi';
+import { authApi, segnaTenantDemo } from '../api/authApi';
 import { TenantModulesModal, UsoTenantModal } from '../components/tenant';
 import { useUltimoUso } from '../hooks/useUltimoUso';
 import TenantFormModal from '../components/TenantFormModal';
@@ -46,6 +48,10 @@ const TenantPage: React.FC = () => {
   const [assistOf, setAssistOf] = useState<Tenant | null>(null);
   // Moduli del tenant (ADR048): finestra larga sopra la lista
   const [modulesOf, setModulesOf] = useState<Tenant | null>(null);
+  // Segno "tenant demo" (ADR117 fase 4): solo root, con conferma
+  const toast = useToast();
+  const [demoOf, setDemoOf] = useState<Tenant | null>(null);
+  const [demoInCorso, setDemoInCorso] = useState(false);
 
   const { items, isLoading, isSaving, refetch, create, update, remove } = useEntityCrud<Tenant>({
     api: authApi,
@@ -84,6 +90,22 @@ const TenantPage: React.FC = () => {
     if (ok) setIsModalOpen(false);
   };
 
+  const cambiaDemo = async () => {
+    if (!demoOf) return;
+    const diventaDemo = !demoOf.isDemo;
+    setDemoInCorso(true);
+    try {
+      await segnaTenantDemo(demoOf.id, diventaDemo);
+      toast?.({ title: diventaDemo ? `"${demoOf.name}" è ora un tenant demo` : `"${demoOf.name}" non è più un tenant demo` });
+      setDemoOf(null);
+      refetch();
+    } catch (err) {
+      toast?.danger({ title: 'Segno demo non cambiato', description: err instanceof Error ? err.message : String(err) });
+    } finally {
+      setDemoInCorso(false);
+    }
+  };
+
   const localeLabel = (value: string): string => TENANT_LOCALE_OPTIONS.find(o => o.value === value)?.label ?? value;
 
   const columns: TableColumn<Tenant>[] = [
@@ -102,8 +124,9 @@ const TenantPage: React.FC = () => {
       accessor: item => <Badge variant={item.isActive ? 'success' : 'default'}>{item.isActive ? 'Attivo' : 'Disattivo'}</Badge>,
     },
     {
-      header: 'Sistema',
-      accessor: item => (item.isSystem ? <Badge variant='info'>Sistema</Badge> : null),
+      header: 'Tipo',
+      accessor: item =>
+        item.isSystem ? <Badge variant='info'>Sistema</Badge> : item.isDemo ? <Badge variant='warning'>Demo</Badge> : null,
     },
     // Ultimo uso (fase 2 dei log): accesso, consultazione, modifica o login delle persone del tenant
     ...(canLogs
@@ -133,7 +156,7 @@ const TenantPage: React.FC = () => {
         { header: 'Cliente', accessor: item => clienteName(item.clienteUuid) ?? '—' },
         { header: 'Lingua', accessor: item => localeLabel(item.defaultLocale) },
         { header: 'Stato', accessor: item => (item.isActive ? 'Attivo' : 'Disattivo') },
-        { header: 'Sistema', accessor: item => (item.isSystem ? 'Sì' : 'No') },
+        { header: 'Tipo', accessor: item => (item.isSystem ? 'Sistema' : item.isDemo ? 'Demo' : '—') },
       ],
       data: items,
     });
@@ -198,6 +221,17 @@ const TenantPage: React.FC = () => {
                   { id: 'attivita', label: 'Attività', icon: <Clock className='w-4 h-4' />, onClick: () => navigate(`${ROUTES.SISTEMA_LOGS}?tenantId=${item.id}`) },
                 ]
               : []),
+            // Segno demo: solo root, mai il tenant di sistema; si segna solo un tenant attivo
+            ...(isRoot && !item.isSystem && (item.isActive || item.isDemo)
+              ? [
+                  {
+                    id: 'demo',
+                    label: item.isDemo ? 'Togli il segno demo' : 'Segna come demo',
+                    icon: <Presentation className='w-4 h-4' />,
+                    onClick: () => setDemoOf(item),
+                  },
+                ]
+              : []),
           ],
         }}
       />
@@ -221,6 +255,21 @@ const TenantPage: React.FC = () => {
         isSaving={isSaving}
         item={modalItem}
         takenClienti={takenClienti}
+      />
+
+      <ConfirmModal
+        isOpen={!!demoOf}
+        onClose={() => setDemoOf(null)}
+        onConfirm={cambiaDemo}
+        isLoading={demoInCorso}
+        title={demoOf?.isDemo ? 'Togli il segno demo' : 'Segna come tenant demo'}
+        message={
+          demoOf?.isDemo
+            ? `"${demoOf?.name}" tornerà un tenant normale: i suoi dati restano come sono, ma non si potranno più ricreare come demo.`
+            : `"${demoOf?.name}" diventerà un tenant demo: root potrà ricrearne da capo i dati dei moduli per un settore, cancellando quelli che ci sono. Solo per tenant di dimostrazione, mai per un cliente vero.`
+        }
+        variant={demoOf?.isDemo ? 'default' : 'warning'}
+        confirmText={demoOf?.isDemo ? 'Togli il segno' : 'Segna come demo'}
       />
 
       <ConfirmModal

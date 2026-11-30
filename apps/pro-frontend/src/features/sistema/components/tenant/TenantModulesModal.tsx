@@ -130,7 +130,7 @@ const TenantModulesModal: React.FC<TenantModulesModalProps> = ({ isOpen, onClose
                   view={v}
                   missingDependencies={missing.get(v.module.key) ?? []}
                   onIntent={onIntent}
-                  tenant={tenant ? { id: tenant.id, name: tenant.name } : null}
+                  tenant={tenant ? { id: tenant.id, name: tenant.name, isDemo: tenant.isDemo } : null}
                 />
               ))}
             </div>

@@ -9,12 +9,15 @@ import { useAuth } from '@edg/auth';
 
 import { useDatiModulo } from '../../hooks/useDatiModulo';
 import { dettagliRiepilogo, vociDati } from '../../utils/datiModuli';
+import DemoModulo from './DemoModulo';
 import EliminaDatiModal from './EliminaDatiModal';
+import { moduleDatiDef } from './registry';
 
 interface DatiModuloProps {
   modulo: string;
   nomeModulo: string;
-  tenant: { id: number; name: string };
+  /** isDemo: tenant demo, con la riga della demo (fase 4) */
+  tenant: { id: number; name: string; isDemo?: boolean };
 }
 
 /** Voci per riga nel riquadro del modulo: le altre diventano "e altro" */
@@ -48,6 +51,9 @@ const DatiModulo: React.FC<DatiModuloProps> = ({ modulo, nomeModulo, tenant }) =
             {!riepilogo.avviato && <span className='text-text-secondary'> · non avviato</span>}
           </p>
         </>
+      )}
+      {tenant.isDemo && moduleDatiDef(modulo)?.demo && (
+        <DemoModulo modulo={modulo} nomeModulo={nomeModulo} tenant={tenant} onFatta={() => void ricarica()} />
       )}
       {isRoot && !vuoto && (
         <div className='pt-1'>

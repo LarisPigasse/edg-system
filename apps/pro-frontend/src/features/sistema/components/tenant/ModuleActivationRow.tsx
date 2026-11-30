@@ -22,7 +22,7 @@ interface ModuleActivationRowProps {
   missingDependencies: string[];
   onIntent: (intent: ModuleIntent, view: TenantModuleView) => void;
   /** Il tenant della finestra: serve ai dati del modulo (fase 3), se il modulo li espone */
-  tenant?: { id: number; name: string } | null;
+  tenant?: { id: number; name: string; isDemo?: boolean } | null;
 }
 
 /** Riga di stato: periodo e conseguenze, in parole */
@@ -101,7 +101,7 @@ const ModuleActivationRow: React.FC<ModuleActivationRowProps> = ({ view, missing
         {/* Impostazioni del modulo in una riga (ADR087), es. chi prepara Vigilo */}
         {activation && Summary && (
           <p className='text-xs text-text-primary'>
-            <Summary value={activation.config ?? {}} />
+            <Summary value={activation.config ?? {}} tenant={tenant} />
           </p>
         )}
         {activation?.notes && <p className='text-xs italic text-text-secondary'>{activation.notes}</p>}

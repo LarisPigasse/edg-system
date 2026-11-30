@@ -25,6 +25,9 @@ export interface Tenant {
   /** true per il tenant di sistema (Express Delivery Group): protetto da
    * eliminazione e disattivazione lato backend, non esposto in scrittura. */
   isSystem: boolean;
+  /** Tenant demo (ADR117 fase 4): lo segna solo root; root può ricrearne i
+   * dati dei moduli. Facoltativo: auth-service più vecchio non lo manda. */
+  isDemo?: boolean;
   createdAt: string;
   updatedAt: string;
 }

@@ -22,4 +22,4 @@ export const MODULE_CONFIG: Record<string, ModuleConfigDef> = {
 
 export const moduleConfigDef = (key: string | undefined): ModuleConfigDef | null => (key ? (MODULE_CONFIG[key] ?? null) : null);
 
-export type { ModuleConfig, ModuleConfigContext } from './types';
+export type { ModuleConfig, ModuleConfigContext, ModuleConfigTenant } from './types';

@@ -21,12 +21,18 @@ export interface ModuleConfigEditorProps {
   showErrors: boolean;
 }
 
+/** Il tenant della riga, per i riassunti che dipendono da lui (es. un tenant demo) */
+export interface ModuleConfigTenant {
+  id: number;
+  isDemo?: boolean;
+}
+
 export interface ModuleConfigDef {
   /** Impostazioni iniziali per una nuova attivazione o una config vuota */
   initial: (current: ModuleConfig | null, ctx: ModuleConfigContext) => ModuleConfig;
   /** Messaggio d'errore che blocca la conferma, oppure null */
   validate: (value: ModuleConfig) => string | null;
   /** Riassunto in una riga per la riga dell'attivazione, oppure null */
-  Summary: React.FC<{ value: ModuleConfig }>;
+  Summary: React.FC<{ value: ModuleConfig; tenant?: ModuleConfigTenant | null }>;
   Editor: React.FC<ModuleConfigEditorProps>;
 }
