@@ -10,7 +10,8 @@ import { Badge, Button } from '@edg/ui';
 
 import type { TenantModuleView } from '../../types/modules';
 import { ACTIVATION_STATUS, MODULE_STATUS } from '../../utils/moduleFormat';
-import { formatDate, relativeDays } from '../../utils/activationDates';
+import { formatDate } from '../../utils/activationDates';
+import { descriviAttivazione as describe } from '../../utils/attivazioni';
 import { moduleConfigDef } from './config';
 import { DatiModulo, moduleDatiDef } from '../module-data';
 
@@ -23,27 +24,6 @@ interface ModuleActivationRowProps {
   onIntent: (intent: ModuleIntent, view: TenantModuleView) => void;
   /** Il tenant della finestra: serve ai dati del modulo (fase 3), se il modulo li espone */
   tenant?: { id: number; name: string; isDemo?: boolean } | null;
-}
-
-/** Riga di stato: periodo e conseguenze, in parole */
-function describe(view: TenantModuleView): string {
-  const a = view.activation;
-  if (!a) return 'Non attivo';
-  switch (a.status) {
-    case 'prova':
-      return a.endsAt ? `In prova fino al ${formatDate(a.endsAt)} (${relativeDays(a.endsAt)})` : 'In prova';
-    case 'attivo':
-      return a.endsAt ? `Attivo fino al ${formatDate(a.endsAt)} (${relativeDays(a.endsAt)})` : 'Attivo, senza scadenza';
-    case 'sospeso':
-      return `Sospeso dal ${formatDate(a.updatedAt)}: dati conservati`;
-    case 'scaduto':
-      return [
-        `Scaduto il ${formatDate(a.expiredAt ?? a.endsAt ?? a.updatedAt)}`,
-        view.purgeAt ? `dati conservati fino al ${formatDate(view.purgeAt)}` : null,
-      ]
-        .filter(Boolean)
-        .join('; ');
-  }
 }
 
 /** Perché un modulo con stato "valido" non è in vigore (inizio futuro o dipendenze) */

@@ -1,6 +1,6 @@
 // src/features/sistema/pages/AccountPage.tsx
 import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   PageHeader,
   Table,
@@ -62,7 +62,9 @@ const AccountPage: React.FC = () => {
   const canManage = (item: Account): boolean => isRoot || item.role?.name !== 'root';
 
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('active');
-  const [tenantFilter, setTenantFilter] = useState<string>(TENANT_FILTER_ALL);
+  // ?tenantId=… (dalla scheda del tenant, ADR117 fase 6): elenco già filtrato
+  const [searchParams] = useSearchParams();
+  const [tenantFilter, setTenantFilter] = useState<string>(() => searchParams.get('tenantId') ?? TENANT_FILTER_ALL);
   const [tenantOptions, setTenantOptions] = useState<{ value: string; label: string }[]>([]);
   const [roleFilter, setRoleFilter] = useState<string>(ROLE_FILTER_ALL);
   const [roleOptions, setRoleOptions] = useState<{ value: string; label: string }[]>([]);

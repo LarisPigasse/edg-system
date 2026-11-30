@@ -1,4 +1,8 @@
 // src/features/sistema/pages/TenantPage.tsx
+//
+// Elenco dei tenant. Il nome apre la scheda del tenant (ADR117 fase 6), che
+// raccoglie moduli, uso, account, accessi assistiti e demo: il menu della riga
+// tiene solo Scheda, Moduli, Accesso assistito, Modifica ed Elimina.
 import React, { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -11,18 +15,16 @@ import {
   Badge,
   Puzzle,
   ExternalLink,
-  Clock,
-  ChartLine,
-  Presentation,
+  IdCard,
+  TableLink,
   relativeTime,
-  useToast,
   exportTableToPdf,
   type TableColumn,
 } from '@edg/ui';
 import { useAuth } from '@edg/auth';
 
-import { authApi, segnaTenantDemo } from '../api/authApi';
-import { TenantModulesModal, UsoTenantModal } from '../components/tenant';
+import { authApi } from '../api/authApi';
+import { TenantModulesModal } from '../components/tenant';
 import { useUltimoUso } from '../hooks/useUltimoUso';
 import TenantFormModal from '../components/TenantFormModal';
 import AssistenzaModal from '../components/AssistenzaModal';
@@ -30,7 +32,7 @@ import { useEdgClienti } from '../api/useEdgClienti';
 import { useEntityCrud, type StatusFilter } from '../../../shared/hooks/useEntityCrud';
 import { STATUS_FILTER_OPTIONS } from '../../../shared/constants';
 import { TENANT_LOCALE_OPTIONS } from '../types';
-import { ROUTES } from '../../../config';
+import { schedaTenant } from '../../../config';
 import type { Tenant, TenantInput } from '../types';
 
 const TenantPage: React.FC = () => {
@@ -40,18 +42,13 @@ const TenantPage: React.FC = () => {
   const canManageModules = hasPermission('sistema.moduli');
   // ADR085: accesso assistito nei tenant dei clienti (attivi, mai quello di sistema)
   const canAssist = hasPermission('sistema.assistenza');
-  // Attività del tenant (fase 2 dei log, ADR117): la pagina Logs già filtrata
+  // Ultimo uso (fase 2 dei log, ADR117)
   const canLogs = hasPermission('sistema.logs');
   const navigate = useNavigate();
-  const [usoOf, setUsoOf] = useState<Tenant | null>(null);
   const { ultimoUsoDi, ricarica: ricaricaUltimoUso } = useUltimoUso(canLogs);
   const [assistOf, setAssistOf] = useState<Tenant | null>(null);
   // Moduli del tenant (ADR048): finestra larga sopra la lista
   const [modulesOf, setModulesOf] = useState<Tenant | null>(null);
-  // Segno "tenant demo" (ADR117 fase 4): solo root, con conferma
-  const toast = useToast();
-  const [demoOf, setDemoOf] = useState<Tenant | null>(null);
-  const [demoInCorso, setDemoInCorso] = useState(false);
 
   const { items, isLoading, isSaving, refetch, create, update, remove } = useEntityCrud<Tenant>({
     api: authApi,
@@ -90,26 +87,20 @@ const TenantPage: React.FC = () => {
     if (ok) setIsModalOpen(false);
   };
 
-  const cambiaDemo = async () => {
-    if (!demoOf) return;
-    const diventaDemo = !demoOf.isDemo;
-    setDemoInCorso(true);
-    try {
-      await segnaTenantDemo(demoOf.id, diventaDemo);
-      toast?.({ title: diventaDemo ? `"${demoOf.name}" è ora un tenant demo` : `"${demoOf.name}" non è più un tenant demo` });
-      setDemoOf(null);
-      refetch();
-    } catch (err) {
-      toast?.danger({ title: 'Segno demo non cambiato', description: err instanceof Error ? err.message : String(err) });
-    } finally {
-      setDemoInCorso(false);
-    }
-  };
-
   const localeLabel = (value: string): string => TENANT_LOCALE_OPTIONS.find(o => o.value === value)?.label ?? value;
 
   const columns: TableColumn<Tenant>[] = [
-    { header: 'Nome', accessor: 'name', sortable: true },
+    // il nome apre la scheda del tenant (ADR117 fase 6)
+    {
+      header: 'Nome',
+      accessor: 'name',
+      sortable: true,
+      render: item => (
+        <TableLink onClick={() => navigate(schedaTenant(item.id))} title='Apri la scheda del tenant'>
+          {item.name}
+        </TableLink>
+      ),
+    },
     { header: 'Slug', accessor: 'slug', sortable: true },
     // Settore del cliente collegato (ADR059): sta sull'anagrafica, non sul tenant
     { header: 'Settore', accessor: item => settoreOfCliente(item.clienteUuid) ?? '—' },
@@ -209,29 +200,14 @@ const TenantPage: React.FC = () => {
             },
           },
           actions: item => [
+            { id: 'scheda', label: 'Scheda', icon: <IdCard className='w-4 h-4' />, onClick: () => navigate(schedaTenant(item.id)) },
             ...(canManageModules
               ? [{ id: 'modules', label: 'Moduli', icon: <Puzzle className='w-4 h-4' />, onClick: () => setModulesOf(item) }]
               : []),
             ...(canAssist && item.isActive && !item.isSystem
               ? [{ id: 'assistenza', label: 'Accesso assistito', icon: <ExternalLink className='w-4 h-4' />, onClick: () => setAssistOf(item) }]
               : []),
-            ...(canLogs
-              ? [
-                  { id: 'uso', label: 'Uso', icon: <ChartLine className='w-4 h-4' />, onClick: () => setUsoOf(item) },
-                  { id: 'attivita', label: 'Attività', icon: <Clock className='w-4 h-4' />, onClick: () => navigate(`${ROUTES.SISTEMA_LOGS}?tenantId=${item.id}`) },
-                ]
-              : []),
-            // Segno demo: solo root, mai il tenant di sistema; si segna solo un tenant attivo
-            ...(isRoot && !item.isSystem && (item.isActive || item.isDemo)
-              ? [
-                  {
-                    id: 'demo',
-                    label: item.isDemo ? 'Togli il segno demo' : 'Segna come demo',
-                    icon: <Presentation className='w-4 h-4' />,
-                    onClick: () => setDemoOf(item),
-                  },
-                ]
-              : []),
+            // Uso, Attività e segno demo: nella scheda del tenant (ADR117 fase 6)
           ],
         }}
       />
@@ -246,8 +222,6 @@ const TenantPage: React.FC = () => {
 
       <AssistenzaModal tenant={assistOf} onClose={() => setAssistOf(null)} />
 
-      <UsoTenantModal tenant={usoOf} onClose={() => setUsoOf(null)} />
-
       <TenantFormModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
@@ -255,21 +229,6 @@ const TenantPage: React.FC = () => {
         isSaving={isSaving}
         item={modalItem}
         takenClienti={takenClienti}
-      />
-
-      <ConfirmModal
-        isOpen={!!demoOf}
-        onClose={() => setDemoOf(null)}
-        onConfirm={cambiaDemo}
-        isLoading={demoInCorso}
-        title={demoOf?.isDemo ? 'Togli il segno demo' : 'Segna come tenant demo'}
-        message={
-          demoOf?.isDemo
-            ? `"${demoOf?.name}" tornerà un tenant normale: i suoi dati restano come sono, ma non si potranno più ricreare come demo.`
-            : `"${demoOf?.name}" diventerà un tenant demo: root potrà ricrearne da capo i dati dei moduli per un settore, cancellando quelli che ci sono. Solo per tenant di dimostrazione, mai per un cliente vero.`
-        }
-        variant={demoOf?.isDemo ? 'default' : 'warning'}
-        confirmText={demoOf?.isDemo ? 'Togli il segno' : 'Segna come demo'}
       />
 
       <ConfirmModal

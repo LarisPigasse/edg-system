@@ -12,6 +12,10 @@ export { default as ScaleToFit } from './custom/ScaleToFit';
 // Riquadri della home (ADR055)
 export * from './home-tile';
 
+// Riquadro delle pagine di dettaglio (da Vigilo, ADR117 fase 6)
+export { Riquadro } from './riquadro/Riquadro';
+export type { RiquadroProps } from './riquadro/Riquadro';
+
 // Card
 export { default as Card } from './card/Card';
 export { cardData } from './card/Card.data';

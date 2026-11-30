@@ -64,5 +64,5 @@ export const EDG_CONFIG: EdgConfig = {
   },
 };
 
-export { ROUTES } from './routes.config';
+export { ROUTES, schedaTenant } from './routes.config';
 export { getModules, type PermissionCheck } from './navigation.config';

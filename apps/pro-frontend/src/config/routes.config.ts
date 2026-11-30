@@ -18,6 +18,7 @@ export const ROUTES = {
 
   // SISTEMA: gestione di account, permessi e tenant (ADR024) — solo root
   SISTEMA_TENANT: '/sistema/tenant',
+  SISTEMA_TENANT_SCHEDA: '/sistema/tenant/:id', // scheda del tenant (ADR117 fase 6): usare schedaTenant(id)
   SISTEMA_MODULI: '/sistema/moduli', // catalogo moduli, solo root (ADR048)
   SISTEMA_ACCOUNT: '/sistema/account',
   SISTEMA_SESSIONI: '/sistema/sessioni',
@@ -47,6 +48,9 @@ export const ROUTES = {
   TERMS: '/terms',
   SUPPORT: '/support',
 } as const;
+
+/** L'indirizzo della scheda di un tenant */
+export const schedaTenant = (id: number): string => ROUTES.SISTEMA_TENANT_SCHEDA.replace(':id', String(id));
 
 export type RouteKeys = keyof typeof ROUTES;
 export type RouteValues = (typeof ROUTES)[RouteKeys];

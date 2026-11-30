@@ -33,6 +33,7 @@ const OperatoriPage = lazy(() => import('./features/base').then(m => ({ default:
 
 // SISTEMA: gestione di account, permessi e tenant (ADR024) — solo root
 const TenantPage = lazy(() => import('./features/sistema').then(m => ({ default: m.TenantPage })));
+const TenantSchedaPage = lazy(() => import('./features/sistema').then(m => ({ default: m.TenantSchedaPage })));
 const ModuliPage = lazy(() => import('./features/sistema').then(m => ({ default: m.ModuliPage })));
 const AccountPage = lazy(() => import('./features/sistema').then(m => ({ default: m.AccountPage })));
 const SessioniPage = lazy(() => import('./features/sistema').then(m => ({ default: m.SessioniPage })));
@@ -210,6 +211,15 @@ const App: React.FC = () => {
                                   element={
                                     <PrivateRoute requiredPermission='sistema.tenant'>
                                       <TenantPage />
+                                    </PrivateRoute>
+                                  }
+                                />
+                                {/* Scheda del tenant (ADR117 fase 6) */}
+                                <Route
+                                  path={ROUTES.SISTEMA_TENANT_SCHEDA}
+                                  element={
+                                    <PrivateRoute requiredPermission='sistema.tenant'>
+                                      <TenantSchedaPage />
                                     </PrivateRoute>
                                   }
                                 />
