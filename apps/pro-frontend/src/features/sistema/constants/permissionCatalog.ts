@@ -4,9 +4,9 @@
 // dal backend (le permission sono semplici stringhe libere in DB, vedi
 // RolePermission.ts) ma va tenuto allineato a mano ai moduli reali:
 //
-// - 'system' e 'vehicles' sono gli UNICI due moduli oggi effettivamente
-//   verificati da una route (requirePermission in system-service e
-//   vehicle-service) — assegnarli o toglierli ha un effetto reale.
+// - 'system' e' verificato da una route (requirePermission in system-service):
+//   assegnarlo o toglierlo ha un effetto reale. 'vehicles' e' sparito con
+//   vehicle-service (2026-12-01): Vigilo lo ha sostituito.
 // - 'spedizioni', 'gestione' e 'report' sono seedati sui ruoli (vedi
 //   roles.seed.ts) ma non ancora controllati da nessuna route: sono
 //   segnaposto in vista dei moduli applicativi futuri. Restano editabili
@@ -59,12 +59,6 @@ export const PERMISSION_CATALOG: PermissionModuleDef[] = [
   {
     module: 'system',
     label: 'Anagrafiche di sistema (BASE)',
-    active: true,
-    actions: CRUD_ACTIONS,
-  },
-  {
-    module: 'vehicles',
-    label: 'Veicoli',
     active: true,
     actions: CRUD_ACTIONS,
   },
