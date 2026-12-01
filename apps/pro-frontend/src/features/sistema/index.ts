@@ -2,6 +2,7 @@
 export { default as TenantPage } from './pages/TenantPage';
 export { default as TenantSchedaPage } from './pages/TenantSchedaPage';
 export { default as ModuliPage } from './pages/ModuliPage';
+export { default as LibreriePage } from './pages/LibreriePage';
 export { default as AccountPage } from './pages/AccountPage';
 export { default as SessioniPage } from './pages/SessioniPage';
 export { default as AssistenzePage } from './pages/AssistenzePage';

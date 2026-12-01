@@ -1,6 +1,7 @@
 // src/config/navigation.config.ts
 import { Home, Palette, Database, Shield, type EdgModuleConfig, type EdgSubMenuItem } from '@edg/ui';
 
+import { MODULE_LIBRERIE } from '../features/sistema/components/module-library/registry';
 import { ROUTES } from './routes.config';
 
 /** Verifica di un permesso dell'utente corrente (useAuth().hasPermission) */
@@ -66,6 +67,7 @@ export function getModules(can: PermissionCheck = () => false): EdgModuleConfig[
     // ADR050: l'admin EDG vede Account e Tenant (permessi delegabili
     // 'sistema.account' e 'sistema.tenant'), poi Assistenze (ADR085) e Logs
     // (fase 1, 'sistema.logs'); tutto il resto resta a root.
+    // Librerie (ADR117 fase 7): root e admin EDG, solo se un modulo ne ha una.
     // Le attivazioni dei moduli dell'admin stanno dentro la pagina Tenant.
     ...withVisibleChildren(
       {
@@ -79,6 +81,10 @@ export function getModules(can: PermissionCheck = () => false): EdgModuleConfig[
           { id: 'tenant', label: 'Tenant', href: ROUTES.SISTEMA_TENANT, permission: 'sistema.tenant' },
           // Catalogo moduli: solo root; le attivazioni per tenant stanno nella pagina del tenant
           { id: 'moduli', label: 'Moduli', href: ROUTES.SISTEMA_MODULI, permission: ROOT_ONLY },
+          // Librerie dei moduli in sola lettura: dal registro module-library
+          ...(MODULE_LIBRERIE.length
+            ? [{ id: 'librerie', label: 'Librerie', href: ROUTES.SISTEMA_LIBRERIE, permission: 'sistema.tenant' }]
+            : []),
           { id: 'sessioni', label: 'Sessioni', href: ROUTES.SISTEMA_SESSIONI, permission: ROOT_ONLY },
           // Accesso assistito (ADR085): chi ha 'sistema.assistenza' vede e chiude gli accessi
           { id: 'assistenze', label: 'Assistenze', href: ROUTES.SISTEMA_ASSISTENZE, permission: 'sistema.assistenza' },

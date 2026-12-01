@@ -1,13 +1,15 @@
 // src/features/sistema/api/vigiloApi.ts
 //
 // Vigilo visto da EDG Pro: la libreria di EDG, per scegliere i settori
-// suggeriti all'attivazione del modulo per un cliente (ADR087), e il catalogo
-// dei tipi di fornitore comune a tutti i tenant, che cambia solo root (F0).
+// suggeriti all'attivazione del modulo per un cliente (ADR087) e da leggere
+// per intero (SISTEMA › Librerie, ADR117 fase 7), e il catalogo dei tipi di
+// fornitore comune a tutti i tenant, che cambia solo root (F0).
+// Tutto fra le rotte della piattaforma: il gateway non le conta come uso di Vigilo.
 import { apiFetch } from '@edg/auth';
 
 import { createResourceApi } from '../../../shared/api/createResourceApi';
 import type { ApiResponse } from '../../../shared/types/api';
-import type { TipoFornitore } from '../types/vigilo';
+import type { LibreriaVigilo, TipoFornitore } from '../types/vigilo';
 
 const api = createResourceApi('/api/vigilo');
 
@@ -19,12 +21,15 @@ export interface ModelloLibreria {
   sempreProposto: boolean;
 }
 
-const TIPI = 'fornitori/tipi';
+const TIPI = 'piattaforma/fornitori/tipi';
 const tipo = (chiave: string) => `/api/vigilo/${TIPI}/${encodeURIComponent(chiave)}`;
 
 export const vigiloApi = {
   /** Fra le rotte della piattaforma: il gateway non la conta come uso di Vigilo */
   modelli: () => api.listResource<ModelloLibreria>('piattaforma/libreria/modelli'),
+
+  /** La libreria intera in sola lettura, con l'uso presso i tenant (personale EDG con sistema.tenant) */
+  libreria: () => apiFetch<ApiResponse<LibreriaVigilo>>('/api/vigilo/piattaforma/libreria'),
 
   /** Per root tutti i tipi, anche disattivati, con quanti fornitori li usano in tutti i tenant */
   tipiFornitore: () => api.listResource<TipoFornitore>(TIPI),

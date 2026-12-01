@@ -9,6 +9,7 @@
 // Le gestioni proprie di un modulo (es. i tipi di fornitore di Vigilo, F0) si
 // aprono dal menu della riga o dalla scheda: registro in module-admin.
 import React, { useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   PageHeader,
   Table,
@@ -23,7 +24,7 @@ import {
 
 import ModuleFormModal from '../components/ModuleFormModal';
 import ModuleDetailModal from '../components/ModuleDetailModal';
-import { moduleAdminDefs, type ModuleAdminDef } from '../components/module-admin';
+import { moduleAdminDefs, type ModuleAdminDef, type ModuleAdminPanelDef } from '../components/module-admin';
 import { ModuleBrandingModal } from '../components/module-brand';
 import { moduleImages } from '../../../assets/moduli';
 import { useModuleCatalog } from '../hooks/useModuleCatalog';
@@ -42,9 +43,13 @@ const ModuliPage: React.FC = () => {
   const [isDetailOpen, setIsDetailOpen] = useState(false);
   const [brandingItem, setBrandingItem] = useState<CatalogModule | null>(null);
   const [isBrandingOpen, setIsBrandingOpen] = useState(false);
-  // la gestione resta impostata durante la chiusura (animazione)
-  const [gestione, setGestione] = useState<{ def: ModuleAdminDef | null; aperta: boolean }>({ def: null, aperta: false });
-  const apriGestione = (def: ModuleAdminDef) => setGestione({ def, aperta: true });
+  const navigate = useNavigate();
+  // la gestione resta impostata durante la chiusura (animazione); una pagina a sé si apre e basta
+  const [gestione, setGestione] = useState<{ def: ModuleAdminPanelDef | null; aperta: boolean }>({ def: null, aperta: false });
+  const apriGestione = (def: ModuleAdminDef) => {
+    if (def.Panel) setGestione({ def, aperta: true });
+    else navigate(def.href);
+  };
 
   // Dal catalogo aggiornato: dopo un salvataggio la scheda mostra i dati nuovi
   const detailItem = useMemo(() => items.find(m => m.key === detailKey) ?? null, [items, detailKey]);

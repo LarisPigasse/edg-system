@@ -35,6 +35,7 @@ const OperatoriPage = lazy(() => import('./features/base').then(m => ({ default:
 const TenantPage = lazy(() => import('./features/sistema').then(m => ({ default: m.TenantPage })));
 const TenantSchedaPage = lazy(() => import('./features/sistema').then(m => ({ default: m.TenantSchedaPage })));
 const ModuliPage = lazy(() => import('./features/sistema').then(m => ({ default: m.ModuliPage })));
+const LibreriePage = lazy(() => import('./features/sistema').then(m => ({ default: m.LibreriePage })));
 const AccountPage = lazy(() => import('./features/sistema').then(m => ({ default: m.AccountPage })));
 const SessioniPage = lazy(() => import('./features/sistema').then(m => ({ default: m.SessioniPage })));
 const AssistenzePage = lazy(() => import('./features/sistema').then(m => ({ default: m.AssistenzePage })));
@@ -229,6 +230,23 @@ const App: React.FC = () => {
                                   element={
                                     <PrivateRoute requiredPermission='*'>
                                       <ModuliPage />
+                                    </PrivateRoute>
+                                  }
+                                />
+                                {/* Librerie dei moduli in sola lettura (ADR117 fase 7): root e admin EDG */}
+                                <Route
+                                  path={ROUTES.SISTEMA_LIBRERIE}
+                                  element={
+                                    <PrivateRoute requiredPermission='sistema.tenant'>
+                                      <LibreriePage />
+                                    </PrivateRoute>
+                                  }
+                                />
+                                <Route
+                                  path={ROUTES.SISTEMA_LIBRERIA}
+                                  element={
+                                    <PrivateRoute requiredPermission='sistema.tenant'>
+                                      <LibreriePage />
                                     </PrivateRoute>
                                   }
                                 />
