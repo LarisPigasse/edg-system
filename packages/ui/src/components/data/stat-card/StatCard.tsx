@@ -3,6 +3,7 @@
 import React from 'react';
 import { Card } from '../../layout';
 import { Skeleton } from '../../feedback';
+import { cn } from '../../../utils';
 
 export interface StatCardProps {
   title: string;
@@ -13,12 +14,14 @@ export interface StatCardProps {
   alert?: boolean;
   subtitle?: React.ReactNode; // ⚠️ era string — ora accetta anche contenuto composito (es. due conteggi con pesi/colori diversi)
   onClick?: () => void;
+  /** Classi aggiuntive sul riquadro esterno */
+  className?: string;
 }
 
-export const StatCard: React.FC<StatCardProps> = ({ title, value, icon, color, loading, alert, subtitle, onClick }) => {
+export const StatCard: React.FC<StatCardProps> = ({ title, value, icon, color, loading, alert, subtitle, onClick, className }) => {
   if (loading) {
     return (
-      <Card variant='default' padding='md'>
+      <Card variant='default' padding='md' className={className}>
         <div className='flex items-center justify-between'>
           <div className='flex-1'>
             <Skeleton className='h-4 w-24 mb-2' />
@@ -31,7 +34,7 @@ export const StatCard: React.FC<StatCardProps> = ({ title, value, icon, color, l
   }
 
   return (
-    <Card variant='default' padding='md' onClick={onClick} className={alert ? 'border border-surface-border' : ''}>
+    <Card variant='default' padding='md' onClick={onClick} className={cn(alert && 'border border-surface-border', className)}>
       <div className='flex items-center justify-between'>
         <div>
           <p className='text-sm font-medium text-text-secondary'>{title}</p>

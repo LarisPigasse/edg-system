@@ -42,6 +42,8 @@ export interface ModuleInfoModalProps {
   contact?: ModuleContact;
   /** Apre il modulo (solo per quelli utilizzabili) */
   onOpen?: (key: string) => void;
+  /** Classi aggiuntive sulla finestra */
+  className?: string;
 }
 
 /** Cosa dire per ogni stato; null = nessun messaggio */
@@ -68,7 +70,7 @@ const statusMessage = (m: ModuleInfo): string | null => {
 /** I contatti servono a chi non può usare il modulo o lo sta provando */
 const wantsContact = (status: HomeModuleStatus): boolean => status !== 'attivo' && status !== 'sviluppo';
 
-export const ModuleInfoModal: React.FC<ModuleInfoModalProps> = ({ module, onClose, images, contact, onOpen }) => {
+export const ModuleInfoModal: React.FC<ModuleInfoModalProps> = ({ module, onClose, images, contact, onOpen, className }) => {
   if (!module) return null;
 
   const { variant, usable } = HOME_MODULE_STATUS[module.status];
@@ -88,7 +90,7 @@ export const ModuleInfoModal: React.FC<ModuleInfoModalProps> = ({ module, onClos
   );
 
   return (
-    <Modal isOpen onClose={onClose} title={module.name} size='md' footer={footer}>
+    <Modal isOpen onClose={onClose} title={module.name} size='md' footer={footer} className={className}>
       <div className='space-y-4'>
         {/* Logo, sempre a colori: la scheda serve a far conoscere il modulo */}
         <div className='h-32 w-full rounded-xl border border-home-module-border bg-home-module-bg p-4'>

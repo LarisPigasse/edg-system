@@ -72,7 +72,7 @@ export const SegnalaGuasto: React.FC<Props> = ({ soggetto, aperto, giorniRiparaz
       onOpenChange={o => !o && onChiudi()}
       title='Segnala un guasto'
       description={[soggetto.nome, soggetto.identificativo].filter(Boolean).join(' · ')}
-      className='w-full! sm:max-w-lg!'
+      size='lg'
       footer={
         <>
           <Button variant='secondary' onClick={onChiudi} disabled={g.inCorso}>

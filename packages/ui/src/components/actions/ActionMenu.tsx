@@ -11,6 +11,7 @@ import React from 'react';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import { MoreVertical, Edit, Trash2, Eye } from '../../utils/icons';
 import { cn } from '../../utils';
+import type { Misura, Tono } from '../../types';
 
 // Definizione del tipo per una singola azione
 export interface Action {
@@ -19,7 +20,7 @@ export interface Action {
   icon?: React.ReactNode;
   onClick: () => void;
   disabled?: boolean;
-  variant?: 'default' | 'danger' | 'success' | 'warning';
+  variant?: 'default' | Extract<Tono, 'danger' | 'success' | 'warning'>;
   divider?: boolean; // Aggiunge un divisore dopo l'item
 }
 
@@ -33,7 +34,7 @@ interface ActionMenuProps {
   trigger?: React.ReactElement;
   align?: 'start' | 'center' | 'end';
   side?: 'top' | 'right' | 'bottom' | 'left';
-  size?: 'sm' | 'md' | 'lg';
+  size?: Extract<Misura, 'sm' | 'md' | 'lg'>;
   className?: string;
   disabled?: boolean;
 }

@@ -1,12 +1,13 @@
 // src/core/components/atomic/UserAvatar.tsx
 import React from "react";
+import type { Misura, Tono } from '../../types';
 
 interface UserAvatarProps {
   initials: string;
-  size?: "sm" | "md" | "lg";
+  size?: Extract<Misura, 'sm' | 'md' | 'lg'>;
   onClick?: () => void;
   className?: string;
-  variant?: "primary" | "secondary" | "success" | "warning" | "error";
+  variant?: Exclude<Tono, 'info'>;
 }
 
 const UserAvatar: React.FC<UserAvatarProps> = ({ initials, size = "md", onClick, className = "", variant = "primary" }) => {
@@ -23,7 +24,7 @@ const UserAvatar: React.FC<UserAvatarProps> = ({ initials, size = "md", onClick,
     secondary: "bg-action-info text-white",
     success: "bg-action-success text-white",
     warning: "bg-action-warning text-white",
-    error: "bg-action-danger text-white",
+    danger: "bg-action-danger text-white",
   };
 
   // Interaction classes

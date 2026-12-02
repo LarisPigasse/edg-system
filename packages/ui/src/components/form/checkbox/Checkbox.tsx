@@ -3,9 +3,10 @@ import React, { useId } from "react";
 import * as CheckboxPrimitive from "@radix-ui/react-checkbox";
 import { Check, Minus } from "lucide-react";
 import { cn } from "../../../utils";
+import type { Misura } from '../../../types';
 
 // ✨ NUOVO: Tipi esportati per size
-export type CheckboxSize = "sm" | "md" | "lg";
+export type CheckboxSize = Extract<Misura, 'sm' | 'md' | 'lg'>;
 
 interface CheckboxProps extends Omit<CheckboxPrimitive.CheckboxProps, "asChild"> {
   label?: string;

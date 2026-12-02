@@ -64,7 +64,7 @@ export const PannelloAccountPersona: React.FC<Props> = ({ s, aperto, onChiudi, o
       onOpenChange={o => !o && onChiudi()}
       title='Account collegato'
       description={`${s.nome}: chi entra in Vigilo con questo account vede le sue scadenze e riceve gli avvisi in app.`}
-      className='w-full! sm:max-w-lg!'
+      size='lg'
       footer={
         <>
           <Button variant='secondary' onClick={onChiudi} disabled={inCorso}>

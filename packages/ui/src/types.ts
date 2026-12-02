@@ -38,3 +38,21 @@ export interface ComponentData {
   examples: ComponentExample[];
   notes?: string; // Note aggiuntive o best practices
 }
+
+// -----------------------------------------------------------------------------
+// Vocabolario comune delle props dei componenti (revisione @edg/ui, blocco 2)
+// -----------------------------------------------------------------------------
+
+/**
+ * La scala delle misure (`size`). Ogni componente dichiara il tratto che
+ * supporta con Extract<Misura, ...>: niente nomi inventati ("medium", "large").
+ * Le larghezze delle finestre (Modal, Sheet) hanno una scala propria.
+ */
+export type Misura = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+
+/**
+ * I toni semantici (`variant`), gli stessi dei token action-/surface- del tema
+ * (ADR013). Un componente ne usa il sottoinsieme che gli serve, più eventuali
+ * varianti proprie di forma ('default', 'outline', 'link'...).
+ */
+export type Tono = 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info';

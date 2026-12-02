@@ -59,4 +59,4 @@ export * from './hooks';
 export * from './utils';
 
 // --- Tipi condivisi ---
-export type { ComponentData } from './types';
+export type { ComponentData, Misura, Tono } from './types';

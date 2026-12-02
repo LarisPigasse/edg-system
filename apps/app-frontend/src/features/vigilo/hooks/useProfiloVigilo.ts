@@ -3,6 +3,10 @@
 // Che cosa Vigilo sa dell'utente (GET /me): capacità, avvio fatto, persona
 // collegata. È la fonte per decidere che cosa mostrare; i permessi veri li
 // controlla comunque il servizio.
+// In assistenza in sola lettura le capacità arrivano già senza write e config
+// (capacità effettive del servizio, ADR106): i pulsanti legati a write e
+// config spariscono da soli. 'own' resta, perché decide anche la vista
+// dell'addetto: le sue azioni le spegne chi le mostra (useSolaLettura).
 import { useCallback, useEffect, useState } from 'react';
 
 import { leggiProfilo } from '../api/io';

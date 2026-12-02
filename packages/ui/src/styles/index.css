@@ -17,6 +17,13 @@
    non venivano generate, lasciando il componente presente nel DOM ma invisibile. */
 @source '../../../';
 
+/* Le varianti dark: seguono il tema scelto nell'app (classe .dark su <html>,
+   uiSlice), non la preferenza del sistema operativo: senza questa riga Tailwind 4
+   usa prefers-color-scheme e, con app chiara e sistema scuro (o viceversa),
+   Alert, Input, typography.css e le pagine di @edg/auth uscivano con i colori
+   dell'altro tema. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   /* Font personalizzato */
   --font-sans: 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif';

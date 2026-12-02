@@ -217,7 +217,7 @@ export const PannelloVoce: React.FC<Props> = ({ libreria, aperta, isOpen, onApri
       onOpenChange={o => !o && onChiudi()}
       title={aperta?.voce.nome}
       description={descrizione}
-      className='w-full! sm:max-w-xl!'
+      size='xl'
     >
       {aperta && (
         <div ref={inizio} className='scroll-mt-6'>

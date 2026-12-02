@@ -130,7 +130,7 @@ export const PannelloCostiAnno: React.FC<Props> = ({ parametri, anno, aperto, in
       onOpenChange={o => !o && onChiudi()}
       title={anno ? `Costi aziendali ${anno.anno}` : 'Costi aziendali di un anno'}
       description='Importi annui per voce, senza ciò che la stima conta già: conducenti e operatori, spese dei mezzi'
-      className='w-full! sm:max-w-lg!'
+      size='lg'
       footer={
         <>
           <Button variant='secondary' onClick={onChiudi} disabled={inCorso}>

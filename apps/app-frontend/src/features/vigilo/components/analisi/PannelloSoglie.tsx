@@ -58,7 +58,7 @@ export const PannelloSoglie: React.FC<Props> = ({ aperto, dati, onChiudi, onSalv
       onOpenChange={o => !o && onChiudi()}
       title='Soglie dei segnali'
       description='Quando un indicatore supera una soglia, compare un segnale in “Da valutare”.'
-      className='w-full! sm:max-w-xl!'
+      size='xl'
       footer={
         <>
           <Button

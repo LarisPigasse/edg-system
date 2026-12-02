@@ -4,7 +4,7 @@
 // scrivono come "1,5" e si contano a quarti d'ora; i limiti sono quelli del
 // servizio (domini/interventi/interventi.ts).
 import type { Esecuzione } from '../types/scadenze';
-import { importo } from './numeri';
+import { importo, testoEuro } from './numeri';
 
 export const LIMITI_MANODOPERA = { righe: 8, oreMassime: 1024, passoOre: 0.25 } as const;
 
@@ -26,7 +26,7 @@ export function ore(testo: string): number | null {
 export const testoOre = (n: number): string => `${n.toLocaleString('it-IT', { maximumFractionDigits: 2 })} h`;
 
 /** "1.250,50 €" */
-export const euro = (n: number): string => n.toLocaleString('it-IT', { style: 'currency', currency: 'EUR' });
+export const euro = (n: number): string => testoEuro(n);
 
 /** "internamente", "da un fornitore esterno", "internamente e da un fornitore" */
 export const testoEsecuzione = (e: Esecuzione): string =>

@@ -198,7 +198,6 @@ export const ModuloServizio: React.FC<Props> = ({ modulo: m, cambia, errori, mez
                 value={e.importo}
                 onChange={x => cambia({ extra: m.extra.map(y => (y.id === e.id ? { ...y, importo: x.target.value } : y)) })}
                 error={errori[`extra-${e.id}`]}
-                className='w-32'
               />
               <Button variant='outline' size='sm' className='mt-5' aria-label='Togli la voce' onClick={() => cambia({ extra: m.extra.filter(y => y.id !== e.id) })}>
                 <Trash2 className='h-4 w-4' />

@@ -9,6 +9,7 @@
 // modulo Registra coi dati dell'addetto) o Respingi (B9c).
 import React, { useEffect, useState } from 'react';
 import { Alert, Sheet, Skeleton } from '@edg/ui';
+import { useSolaLettura } from '@edg/auth';
 
 import { AZIONI, type Azione } from '../../constants/azioni';
 import { useScadenza } from '../../hooks/useScadenza';
@@ -46,7 +47,9 @@ export const PannelloScadenza: React.FC<Props> = ({ uuid, aperto, capacita, onCh
     onFatto();
   });
   const s = a.dettaglio;
-  const azioni = s ? azioniDi(s, capacita) : [];
+  // in assistenza in sola lettura nessuna azione, nemmeno quelle dell'addetto (own)
+  const solaLettura = useSolaLettura();
+  const azioni = s && !solaLettura ? azioniDi(s, capacita) : [];
   const [scelta, setScelta] = useState<Azione | null>(null);
   const attiva = scelta && azioni.includes(scelta) ? scelta : azioni[0];
 
@@ -61,7 +64,7 @@ export const PannelloScadenza: React.FC<Props> = ({ uuid, aperto, capacita, onCh
       onOpenChange={o => !o && onChiudi()}
       title={s?.titolo ?? 'Scadenza'}
       description={soggetto}
-      className='w-full! sm:max-w-lg!'
+      size='lg'
     >
       {a.errore ? (
         <Alert variant='danger' title='Impossibile leggere la scadenza'>
@@ -117,7 +120,7 @@ export const PannelloScadenza: React.FC<Props> = ({ uuid, aperto, capacita, onCh
             entita='scadenza'
             id={s.uuid}
             attivo={aperto}
-            puoModificare={capacita.write || capacita.own}
+            puoModificare={!solaLettura && !s.chiusa && (capacita.write || capacita.own)}
             soloTuoi={!capacita.write}
             titolo='Documenti della scadenza'
             descrizione='Contratti, foto, preventivi: si salvano subito.'
@@ -125,7 +128,7 @@ export const PannelloScadenza: React.FC<Props> = ({ uuid, aperto, capacita, onCh
             testoRilascio='Rilascia per caricare sulla scadenza'
           />
 
-          {capacita.read && <DestinatariScadenza s={s} aperto={aperto} puoModificare={capacita.write} />}
+          {capacita.read && <DestinatariScadenza s={s} aperto={aperto} puoModificare={capacita.write && !s.chiusa} />}
 
           <UltimeRegistrazioni registrazioni={s.registrazioni} />
         </div>

@@ -10,6 +10,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Alert, Badge, Button, Fuel, PageHeader, Skeleton, Wrench } from '@edg/ui';
+import { useSolaLettura } from '@edg/auth';
 
 import { NonCollegato } from '../components/addetto/NonCollegato';
 import { SegnalaGuasto } from '../components/guasti/SegnalaGuasto';
@@ -30,6 +31,8 @@ import { TIPI_CON_GUASTI } from '../types/valori';
 const Contenuto: React.FC<{ profilo: ProfiloVigilo }> = ({ profilo }) => {
   const m = useMieiMezzi(!!profilo.persona);
   const navigate = useNavigate();
+  // in accesso assistito in sola lettura niente rifornimenti né guasti
+  const solaLettura = useSolaLettura();
   const [guasto, setGuasto] = useState<Soggetto | null>(null);
   const [aperto, setAperto] = useState(false);
   // il rifornimento: su quale mezzo, nuovo o da correggere; versione rilegge gli ultimi
@@ -78,12 +81,12 @@ const Contenuto: React.FC<{ profilo: ProfiloVigilo }> = ({ profilo }) => {
                   {s.stato === 'fermo' && <Badge variant='warning' size='xs' text={etichettaStato('fermo', s.tipo)} className='rounded-lg' />}
                 </h2>
                 <span className='flex flex-wrap gap-2'>
-                  {s.stato !== 'dismesso' && TIPI_CON_RIFORNIMENTI.includes(s.tipo) && (
+                  {!solaLettura && s.stato !== 'dismesso' && TIPI_CON_RIFORNIMENTI.includes(s.tipo) && (
                     <Button size='sm' variant='secondary' leftIcon={<Fuel className='h-4 w-4' />} onClick={() => rifornisci(s)}>
                       Rifornimento
                     </Button>
                   )}
-                  {s.stato !== 'dismesso' && TIPI_CON_GUASTI.includes(s.tipo) && (
+                  {!solaLettura && s.stato !== 'dismesso' && TIPI_CON_GUASTI.includes(s.tipo) && (
                     <Button size='sm' variant='secondary' leftIcon={<Wrench className='h-4 w-4' />} onClick={() => segnala(s)}>
                       Segnala un guasto
                     </Button>

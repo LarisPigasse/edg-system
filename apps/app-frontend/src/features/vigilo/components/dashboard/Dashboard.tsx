@@ -96,7 +96,8 @@ export const Dashboard: React.FC<{ profilo: ProfiloVigilo }> = ({ profilo }) => 
             conteggi={d.dati?.conteggi ?? null}
             vista={d.vista}
             onScegli={d.scegliVista}
-            daConfermare={profilo.capacita.write ? (d.dati?.daConfermare ?? 0) : 0}
+            // in assistenza (anche in sola lettura) si vede ciò che vede l'ufficio
+            daConfermare={profilo.capacita.write || profilo.inAssistenza ? (d.dati?.daConfermare ?? 0) : 0}
           />
           <div className='flex flex-wrap items-start gap-4'>
             <div className='flex min-w-0 flex-[3_1_40rem] flex-col gap-4'>

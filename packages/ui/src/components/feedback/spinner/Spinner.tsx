@@ -1,8 +1,9 @@
 // src/core/components/ui/spinner/Spinner.tsx
 import React from "react";
 import { cn } from "../../../utils";
+import type { Misura } from '../../../types';
 
-export type SpinnerSize = "xs" | "sm" | "md";
+export type SpinnerSize = Extract<Misura, 'xs' | 'sm' | 'md'>;
 
 interface SpinnerProps {
   size?: SpinnerSize;

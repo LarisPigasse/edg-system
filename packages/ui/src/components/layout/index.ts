@@ -29,7 +29,7 @@ export type { SeparatorOrientation, SeparatorVariant } from './separator/Separat
 // Sheet
 export { default as Sheet } from './sheet/Sheet';
 export { sheetData } from './sheet/Sheet.data';
-export type { SheetSide } from './sheet/Sheet';
+export type { SheetSide, SheetSize } from './sheet/Sheet';
 
 // PageHeader
 export { PageHeader } from './page-header/PageHeader';

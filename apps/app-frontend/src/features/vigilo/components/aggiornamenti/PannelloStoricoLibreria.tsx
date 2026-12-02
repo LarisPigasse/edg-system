@@ -58,7 +58,7 @@ export const PannelloStoricoLibreria: React.FC<Props> = ({ entita, voce, aperto,
       onOpenChange={o => !o && onChiudi()}
       title='Storico della libreria'
       description={voce ? `${voce.nome}: le scelte fatte sulle proposte di EDG, dalla più recente.` : undefined}
-      className='w-full! sm:max-w-xl!'
+      size='xl'
       footer={
         <Button variant='secondary' onClick={onChiudi}>
           Chiudi

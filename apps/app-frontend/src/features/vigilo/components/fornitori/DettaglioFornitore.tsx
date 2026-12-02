@@ -32,7 +32,7 @@ export const DettaglioFornitore: React.FC<Props> = ({ fornitore: f, aperto, modi
     onOpenChange={o => !o && onChiudi()}
     title={f?.nome ?? 'Fornitore'}
     description={f ? [f.tipo?.nome, !f.attivo && 'disattivato'].filter(Boolean).join(' · ') : undefined}
-    className='w-full! sm:max-w-2xl!'
+    size='2xl'
     footer={
       <>
         <Button variant='secondary' onClick={onChiudi}>

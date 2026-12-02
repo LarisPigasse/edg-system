@@ -8,8 +8,9 @@ import React, { useEffect, useState } from 'react';
 import { cn } from '../../../utils';
 import type { BrandElement, ModuleBrandImages, ModuleBranding } from './types';
 import { BRAND_DEFAULT_CLASSES, EMPTY_BRAND_ELEMENT, brandDefaultText } from './defaults';
+import type { Misura } from '../../../types';
 
-export type ModuleBrandSize = 'sm' | 'md';
+export type ModuleBrandSize = Extract<Misura, 'sm' | 'md'>;
 
 export interface ModuleBrandProps {
   element: BrandElement;

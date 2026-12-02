@@ -2,9 +2,10 @@
 import React from "react";
 import { cn } from "../../../utils";
 import { Badge } from "../../ui";
+import type { Misura } from '../../../types';
 
 export type LabelVariant = "default" | "error" | "disabled" | "info";
-export type LabelSize = "xs" | "sm" | "md" | "lg";
+export type LabelSize = Extract<Misura, 'xs' | 'sm' | 'md' | 'lg'>;
 export type LabelWeight = "normal" | "medium" | "semibold" | "bold";
 
 interface LabelProps extends React.LabelHTMLAttributes<HTMLLabelElement> {

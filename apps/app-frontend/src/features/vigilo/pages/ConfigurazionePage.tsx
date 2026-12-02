@@ -177,7 +177,7 @@ const ConfigurazionePage: React.FC = () => {
                 { id: 'non-seguiti-storico', label: 'Controlli non seguiti, con lo storico', onClick: () => void esporta.nonSeguiti('tutte') },
               ]}
             />
-            <Button onClick={() => navigate('/vigilo/avvio')}>Aggiungi dalla libreria</Button>
+            {puoConfigurare && <Button onClick={() => navigate('/vigilo/avvio')}>Aggiungi dalla libreria</Button>}
           </div>
         }
       />
@@ -273,6 +273,7 @@ const ConfigurazionePage: React.FC = () => {
         aperto={destinatari.aperto}
         onChiudi={() => setDestinatari(d => ({ ...d, aperto: false }))}
         onSalvato={() => void ricarica()}
+        modificabile={puoConfigurare}
       />
 
       {caricamento && !gruppi.length && <Skeleton className='h-96 rounded-lg' />}

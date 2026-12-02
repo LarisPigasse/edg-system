@@ -77,8 +77,9 @@ const Modal: React.FC<ModalProps> = ({
   const contentClasses = cn(
     'fixed left-[50%] top-[50%] z-50 translate-x-[-50%] translate-y-[-50%]',
     'w-full',
-    sizeClasses[size],
     'max-h-[90vh] overflow-hidden',
+    // dopo l'altezza massima comune: 'full' la porta a 95vh
+    sizeClasses[size],
     'data-[state=open]:animate-in',
     'data-[state=open]:fade-in-0',
     'data-[state=open]:zoom-in-95',

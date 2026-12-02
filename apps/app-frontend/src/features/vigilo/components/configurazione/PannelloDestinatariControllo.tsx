@@ -3,7 +3,7 @@
 // I destinatari degli avvisi di un controllo, nel pannello laterale (B8d-3).
 // Valgono per tutte le scadenze del controllo che non ne hanno di propri
 // (eredità viva), dai prossimi avvisi. A ogni apertura si riparte da quelli
-// salvati.
+// salvati. Senza vigilo.config (o in assistenza in sola lettura) si leggono soltanto.
 import React, { useEffect, useState } from 'react';
 import { Button, Sheet, useToast } from '@edg/ui';
 
@@ -21,9 +21,11 @@ interface Props {
   onChiudi: () => void;
   /** Dopo il salvataggio (per rileggere la Configurazione) */
   onSalvato: () => void;
+  /** false = solo lettura: la frase dei destinatari e Chiudi */
+  modificabile: boolean;
 }
 
-export const PannelloDestinatariControllo: React.FC<Props> = ({ controllo, aperto, onChiudi, onSalvato }) => {
+export const PannelloDestinatariControllo: React.FC<Props> = ({ controllo, aperto, onChiudi, onSalvato, modificabile }) => {
   const toast = useToast();
   const [bozza, setBozza] = useState<Destinatario[]>([]);
   const [inCorso, setInCorso] = useState(false);
@@ -56,19 +58,28 @@ export const PannelloDestinatariControllo: React.FC<Props> = ({ controllo, apert
       onOpenChange={o => !o && onChiudi()}
       title='Destinatari degli avvisi'
       description={controllo ? `${controllo.nome}: valgono per tutte le sue scadenze che non ne hanno di propri, dai prossimi avvisi.` : undefined}
-      className='w-full! sm:max-w-lg!'
+      size='lg'
       footer={
-        <>
-          <Button variant='secondary' onClick={onChiudi} disabled={inCorso}>
-            Annulla
+        modificabile ? (
+          <>
+            <Button variant='secondary' onClick={onChiudi} disabled={inCorso}>
+              Annulla
+            </Button>
+            <Button onClick={() => void salva()} disabled={!cambiata || !!problema} isLoading={inCorso} loadingText='Salvo…'>
+              Salva
+            </Button>
+          </>
+        ) : (
+          <Button variant='secondary' onClick={onChiudi}>
+            Chiudi
           </Button>
-          <Button onClick={() => void salva()} disabled={!cambiata || !!problema} isLoading={inCorso} loadingText='Salvo…'>
-            Salva
-          </Button>
-        </>
+        )
       }
     >
-      {controllo && (
+      {controllo && !modificabile && (
+        <p className='text-sm text-text-primary first-letter:uppercase'>{fraseDestinatari(ordinati(controllo.destinatari))}</p>
+      )}
+      {controllo && modificabile && (
         <div className='space-y-4'>
           <EditorDestinatari valore={bozza} onCambia={setBozza} ruoli={ruoliPer(controllo.tipoSoggetto)} disabilitato={inCorso} />
           {problema && <p className='text-sm font-medium text-text-danger'>{problema}</p>}

@@ -30,6 +30,8 @@ export interface HomeModuleTileProps {
   branding?: ModuleBranding | null;
   images?: ModuleBrandImages;
   onClick?: () => void;
+  /** Classi aggiuntive sul riquadro */
+  className?: string;
 }
 
 export const HomeModuleTile: React.FC<HomeModuleTileProps> = ({
@@ -41,6 +43,7 @@ export const HomeModuleTile: React.FC<HomeModuleTileProps> = ({
   branding,
   images,
   onClick,
+  className,
 }) => {
   const { variant, usable } = HOME_MODULE_STATUS[status];
 
@@ -49,6 +52,7 @@ export const HomeModuleTile: React.FC<HomeModuleTileProps> = ({
       tone={usable ? 'active' : 'muted'}
       title={name}
       onClick={onClick}
+      className={className}
       footer={
         <div className='flex w-full min-w-0 items-center justify-between gap-2'>
           <span className='truncate tabular-nums'>{version ? `v${version}` : ''}</span>

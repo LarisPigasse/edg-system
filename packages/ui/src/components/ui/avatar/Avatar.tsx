@@ -2,10 +2,11 @@
 import React, { useState } from "react";
 import { User } from "lucide-react";
 import { cn } from "../../../utils";
+import type { Misura, Tono } from '../../../types';
 
-export type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl";
+export type AvatarSize = Misura;
 export type AvatarShape = "circle" | "square" | "rounded";
-export type AvatarVariant = "primary" | "secondary" | "success" | "warning" | "danger" | "info";
+export type AvatarVariant = Tono;
 export type AvatarStatus = "online" | "offline" | "busy" | "away";
 export type AvatarStatusPosition = "top-right" | "bottom-right" | "top-left" | "bottom-left";
 

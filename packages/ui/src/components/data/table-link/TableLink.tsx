@@ -2,9 +2,10 @@
 import React, { forwardRef } from "react";
 import type { ReactNode } from "react";
 import { cn } from "../../../utils/";
+import type { Tono } from '../../../types';
 
 // ✨ Aggiunte nuove varianti per coerenza
-export type TableLinkVariant = "primary" | "secondary" | "danger" | "success" | "info" | "warning";
+export type TableLinkVariant = Tono;
 
 interface TableLinkProps {
   onClick: () => void;

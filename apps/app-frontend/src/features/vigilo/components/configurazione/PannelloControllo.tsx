@@ -83,7 +83,7 @@ export const PannelloControllo: React.FC<Props> = ({ scheda, categorie, aperto, 
       onOpenChange={o => !o && onChiudi()}
       title={titolo}
       description={sotto}
-      className='w-full! sm:max-w-3xl!'
+      size='3xl'
       footer={
         <>
           <Button variant='secondary' onClick={onChiudi} disabled={x.salvando}>

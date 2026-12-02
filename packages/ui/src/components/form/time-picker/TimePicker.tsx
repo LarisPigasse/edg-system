@@ -6,6 +6,7 @@ import { Clock } from '../../../utils/icons';
 import { cn, placeFloating, safePortalProps } from '../../../utils';
 import { useClickOutside } from '../../../hooks';
 import { FloatingFieldShell } from '../floating-field-shell/FloatingFieldShell';
+import type { Misura } from '../../../types';
 
 export interface TimeValue {
   hours: number;
@@ -14,7 +15,7 @@ export interface TimeValue {
 
 export type TimePickerFormat = '12h' | '24h';
 export type TimePickerStep = 5 | 10 | 15 | 30;
-export type TimePickerSize = 'sm' | 'md' | 'lg';
+export type TimePickerSize = Extract<Misura, 'sm' | 'md' | 'lg'>;
 
 interface TimePickerProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'onChange' | 'value' | 'size'> {
   label: string;

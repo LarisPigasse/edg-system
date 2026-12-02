@@ -40,7 +40,7 @@ export const PannelloFornitore: React.FC<Props> = ({ fornitore, aperto, inCorso,
       onOpenChange={o => !o && onChiudi()}
       title={fornitore ? `Modifica ${fornitore.nome}` : 'Nuovo fornitore'}
       description={stato}
-      className='w-full! sm:max-w-2xl!'
+      size='2xl'
       footer={
         <>
           <Button variant='secondary' onClick={onChiudi} disabled={inCorso}>

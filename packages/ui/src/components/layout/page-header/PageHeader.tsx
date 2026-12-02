@@ -18,6 +18,8 @@ interface PageHeaderProps {
   actions?: React.ReactNode;
   /** A destra, subito prima del refresh (es. un pulsante "Elenco soggetti" nelle pagine di dettaglio) */
   trailingActions?: React.ReactNode;
+  /** Classi aggiuntive sul contenitore */
+  className?: string;
 }
 
 /**
@@ -31,7 +33,7 @@ interface PageHeaderProps {
  *
  * Senza `actions`, la griglia si riduce a titolo + refresh su un'unica riga.
  */
-export const PageHeader: React.FC<PageHeaderProps> = ({ title, subtitle, onRefresh, isLoading = false, actions, trailingActions }) => {
+export const PageHeader: React.FC<PageHeaderProps> = ({ title, subtitle, onRefresh, isLoading = false, actions, trailingActions, className }) => {
   const hasActions = !!actions;
 
   return (
@@ -43,7 +45,8 @@ export const PageHeader: React.FC<PageHeaderProps> = ({ title, subtitle, onRefre
               'grid-cols-[1fr_auto] [grid-template-areas:"title_refresh"_"stats_stats"]',
               'sm:grid-cols-[1fr_auto_1fr] sm:[grid-template-areas:"title_stats_refresh"]'
             )
-          : 'grid-cols-[1fr_auto] [grid-template-areas:"title_refresh"]'
+          : 'grid-cols-[1fr_auto] [grid-template-areas:"title_refresh"]',
+        className
       )}
     >
       {/* ── Titolo + sottotitolo ── */}

@@ -16,13 +16,11 @@ export interface TabItem {
 
 // ✨ NUOVO: Tipi esportati
 export type TabsVariant = "default" | "pills" | "underline";
-export type TabsSize = "sm" | "md" | "lg";
 
 interface TabsProps extends React.HTMLAttributes<HTMLDivElement> {
   items: TabItem[];
   defaultTab?: string;
   variant?: TabsVariant;
-  size?: TabsSize;
   onTabChange?: (tabId: string) => void;
   className?: string;
   /** A destra, sulla riga delle schede (es. un menu "Azioni"): resta visibile qualunque scheda sia aperta */
@@ -46,8 +44,6 @@ export const Tabs: React.FC<TabsProps> = ({
   items,
   defaultTab,
   variant = "default",
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  size: _size = "md",
   onTabChange,
   className = "",
   actions,

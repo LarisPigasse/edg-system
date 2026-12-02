@@ -3,6 +3,7 @@
 import React from 'react';
 import { Card } from '../../layout';
 import { Skeleton } from '../../feedback';
+import { cn } from '../../../utils';
 
 export type StatTileTone = 'default' | 'success' | 'danger' | 'warning';
 
@@ -21,6 +22,8 @@ export interface StatTileProps {
   /** Colore del numero — comunica lo stato del dato (es. 'success' per un conteggio positivo, 'warning'/'danger' per uno che richiede attenzione). */
   tone?: StatTileTone;
   loading?: boolean;
+  /** Classi aggiuntive sul riquadro */
+  className?: string;
 }
 
 /**
@@ -42,14 +45,14 @@ export interface StatTileProps {
  *   }
  * />
  */
-export const StatTile: React.FC<StatTileProps> = ({ value, label, tone = 'default', loading }) => {
+export const StatTile: React.FC<StatTileProps> = ({ value, label, tone = 'default', loading, className }) => {
   if (loading) {
     return (
       <Card
         variant='default'
         padding='none'
         rounded='md'
-        className='flex h-16 w-20 flex-col items-center justify-center gap-1 p-1'
+        className={cn('flex h-16 w-20 flex-col items-center justify-center gap-1 p-1', className)}
       >
         <Skeleton className='h-6 w-10' />
         <Skeleton className='h-2 w-12' />
@@ -62,7 +65,7 @@ export const StatTile: React.FC<StatTileProps> = ({ value, label, tone = 'defaul
       variant='default'
       padding='none'
       rounded='md'
-      className='flex h-16 w-20 flex-col items-center justify-center p-1 gap-0 text-center'
+      className={cn('flex h-16 w-20 flex-col items-center justify-center p-1 gap-0 text-center', className)}
     >
       <span className={`text-2xl font-bold leading-none ${TONE_TEXT_CLASSES[tone]}`}>
         {typeof value === 'number' ? value.toLocaleString('it-IT') : value}

@@ -11,6 +11,8 @@ interface TechnicalDetailsModalProps {
   title?: string;
   /** Il record grezzo: ogni proprietà propria diventa una riga chiave/valore, senza alcuna curatela */
   record: Record<string, unknown> | null;
+  /** Classi aggiuntive sulla finestra */
+  className?: string;
 }
 
 /** Rende il valore grezzo così com'è, senza alcuna formattazione "amichevole" — è proprio il punto di questo modal. */
@@ -30,11 +32,11 @@ const formatValue = (value: unknown): string => {
  * l'utente root, tramite TableCapabilitiesProvider — nessuna pagina deve
  * dichiararlo.
  */
-const TechnicalDetailsModal: React.FC<TechnicalDetailsModalProps> = ({ isOpen, onClose, title = 'Dati tecnici', record }) => {
+const TechnicalDetailsModal: React.FC<TechnicalDetailsModalProps> = ({ isOpen, onClose, title = 'Dati tecnici', record, className }) => {
   const entries = record ? Object.entries(record) : [];
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title={title} size='lg'>
+    <Modal isOpen={isOpen} onClose={onClose} title={title} size='lg' className={className}>
       <div className='grid grid-cols-[max-content_1fr] gap-x-3 gap-y-1 font-mono text-xs'>
         {entries.map(([key, value]) => (
           <React.Fragment key={key}>

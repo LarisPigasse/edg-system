@@ -14,7 +14,8 @@ interface Props {
   inCorso: boolean;
   errore: string | null;
   onPdf: () => void;
-  onSalva: () => void;
+  /** Assente = niente Salva (accesso assistito in sola lettura) */
+  onSalva?: () => void;
   salvando: boolean;
 }
 
@@ -27,9 +28,11 @@ export const RisultatoStima: React.FC<Props> = ({ calcolo: c, inCorso, errore, o
         <Button variant='outline' size='sm' leftIcon={<FileText className='h-4 w-4' />} onClick={onPdf} disabled={!c}>
           PDF
         </Button>
-        <Button size='sm' onClick={onSalva} disabled={!c || inCorso} isLoading={salvando} loadingText='Salvo…'>
-          Salva
-        </Button>
+        {onSalva && (
+          <Button size='sm' onClick={onSalva} disabled={!c || inCorso} isLoading={salvando} loadingText='Salvo…'>
+            Salva
+          </Button>
+        )}
       </div>
     }
   >

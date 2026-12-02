@@ -34,6 +34,8 @@ interface DetailModalProps {
   onEdit?: () => void;
   /** Testo del pulsante di modifica (default "Modifica") */
   editLabel?: string;
+  /** Classi aggiuntive sulla finestra */
+  className?: string;
 }
 
 /**
@@ -50,6 +52,7 @@ const DetailModal: React.FC<DetailModalProps> = ({
   size = 'xl',
   onEdit,
   editLabel = 'Modifica',
+  className,
 }) => {
   const footer = (
     <div className='flex items-center justify-end gap-3'>
@@ -72,6 +75,7 @@ const DetailModal: React.FC<DetailModalProps> = ({
       titleClassName='text-lg font-semibold text-text-title'
       size={size}
       footer={footer}
+      className={className}
     >
       <div className='space-y-4'>
         {sections.map((section, sectionIndex) => (

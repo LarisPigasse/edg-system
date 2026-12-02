@@ -6,6 +6,7 @@
 // pagina (useStima): la stima resta cambiando scheda.
 import React from 'react';
 import { Alert, Button, Skeleton, exportReportToPdf, useToast } from '@edg/ui';
+import { useSolaLettura } from '@edg/auth';
 
 import type { StatoStima } from '../../hooks/useStima';
 import { oggiLocale } from '../../utils/giorni';
@@ -16,6 +17,8 @@ import { RisultatoStima } from './RisultatoStima';
 
 export const NuovaStima: React.FC<{ s: StatoStima }> = ({ s }) => {
   const toast = useToast();
+  // in accesso assistito in sola lettura si calcola e si stampa, non si salva
+  const solaLettura = useSolaLettura();
 
   if (!s.parametri)
     return s.errore ? (
@@ -50,7 +53,7 @@ export const NuovaStima: React.FC<{ s: StatoStima }> = ({ s }) => {
       </Riquadro>
       {/* sugli schermi stretti il risultato va sopra il modulo: il totale si vede subito */}
       <div className='order-first xl:sticky xl:top-4 xl:order-none'>
-        <RisultatoStima calcolo={s.calcolo} inCorso={s.inCorso} errore={s.errore} onPdf={pdf} onSalva={() => void s.salva()} salvando={s.salvando} />
+        <RisultatoStima calcolo={s.calcolo} inCorso={s.inCorso} errore={s.errore} onPdf={pdf} onSalva={solaLettura ? undefined : () => void s.salva()} salvando={s.salvando} />
       </div>
     </div>
   );

@@ -7,6 +7,7 @@
 // scheda Nuova stima.
 import React, { useEffect, useState } from 'react';
 import { Button, Copy, FileText, Input, Sheet, TextArea, exportReportToPdf, useToast } from '@edg/ui';
+import { useSolaLettura } from '@edg/auth';
 
 import type { StimaSalvata } from '../../types/stima';
 import { aGiorno, giornoBreve } from '../../utils/giorni';
@@ -34,6 +35,8 @@ export const DettaglioStima: React.FC<Props> = ({ stima: s, inCorso, onChiudi, o
   const [prezzo, setPrezzo] = useState('');
   const [note, setNote] = useState('');
   const toast = useToast();
+  // in accesso assistito in sola lettura prezzo e costo reale si leggono soltanto
+  const solaLettura = useSolaLettura();
 
   useEffect(() => {
     // "1.250,50": come si scrive (il punto delle migliaia sempre, i centesimi)
@@ -67,7 +70,7 @@ export const DettaglioStima: React.FC<Props> = ({ stima: s, inCorso, onChiudi, o
       onOpenChange={o => !o && onChiudi()}
       title={s?.descrizione ?? 'Stima'}
       description={s ? [`Salvata: ${quando(s.salvataIl)}`, s.salvataDa && `da ${s.salvataDa}`, 'valori di allora'].filter(Boolean).join(' · ') : undefined}
-      className='w-full! sm:max-w-xl!'
+      size='xl'
       footer={
         s && (
           <>
@@ -95,19 +98,23 @@ export const DettaglioStima: React.FC<Props> = ({ stima: s, inCorso, onChiudi, o
                 </span>
               )}
             </div>
-            <div className='flex flex-wrap items-start gap-2'>
-              <div className='min-w-0 flex-1'>
-                <Input label='Prezzo (€)' inputMode='decimal' value={prezzo} onChange={e => setPrezzo(e.target.value)} error={errorePrezzo} helperText='Facoltativo: quanto paga il cliente. Dà il margine.' />
-              </div>
-              {s.prezzo != null && (
-                <Button variant='outline' size='sm' className='mt-5' onClick={() => void onPrezzo(s.uuid, null)} disabled={inCorso}>
-                  Togli
+            {solaLettura ? (
+              <p className='text-sm'>{s.prezzo != null ? euroCentesimi(s.prezzo) : <span className='text-text-secondary'>non indicato</span>}</p>
+            ) : (
+              <div className='flex flex-wrap items-start gap-2'>
+                <div className='min-w-0 flex-1'>
+                  <Input label='Prezzo (€)' inputMode='decimal' value={prezzo} onChange={e => setPrezzo(e.target.value)} error={errorePrezzo} helperText='Facoltativo: quanto paga il cliente. Dà il margine.' />
+                </div>
+                {s.prezzo != null && (
+                  <Button variant='outline' size='sm' className='mt-5' onClick={() => void onPrezzo(s.uuid, null)} disabled={inCorso}>
+                    Togli
+                  </Button>
+                )}
+                <Button size='sm' className='mt-5' onClick={() => void onPrezzo(s.uuid, valorePrezzo)} disabled={valorePrezzo === null || !!errorePrezzo} isLoading={inCorso} loadingText='Salvo…'>
+                  Salva
                 </Button>
-              )}
-              <Button size='sm' className='mt-5' onClick={() => void onPrezzo(s.uuid, valorePrezzo)} disabled={valorePrezzo === null || !!errorePrezzo} isLoading={inCorso} loadingText='Salvo…'>
-                Salva
-              </Button>
-            </div>
+              </div>
+            )}
           </section>
 
           {/* dopo il servizio: quanto è costato davvero */}
@@ -121,18 +128,24 @@ export const DettaglioStima: React.FC<Props> = ({ stima: s, inCorso, onChiudi, o
                 )}
               </p>
             )}
-            <Input label='Costo reale (€)' inputMode='decimal' value={costo} onChange={e => setCosto(e.target.value)} error={errore} helperText='Dopo il servizio: quanto è costato davvero.' />
-            <TextArea label='Note' value={note} onChange={e => setNote(e.target.value)} maxLength={1024} minRows={1} autoResize />
-            <div className='flex justify-end gap-2'>
-              {s.costoReale != null && (
-                <Button variant='outline' size='sm' onClick={() => void salvaReale(null, null)} disabled={inCorso}>
-                  Togli
-                </Button>
-              )}
-              <Button size='sm' onClick={() => void salvaReale(valore, note.trim() || null)} disabled={valore === null || !!errore} isLoading={inCorso} loadingText='Salvo…'>
-                Salva il costo reale
-              </Button>
-            </div>
+            {solaLettura ? (
+              s.costoReale == null && <p className='text-sm text-text-secondary'>non indicato</p>
+            ) : (
+              <>
+                <Input label='Costo reale (€)' inputMode='decimal' value={costo} onChange={e => setCosto(e.target.value)} error={errore} helperText='Dopo il servizio: quanto è costato davvero.' />
+                <TextArea label='Note' value={note} onChange={e => setNote(e.target.value)} maxLength={1024} minRows={1} autoResize />
+                <div className='flex justify-end gap-2'>
+                  {s.costoReale != null && (
+                    <Button variant='outline' size='sm' onClick={() => void salvaReale(null, null)} disabled={inCorso}>
+                      Togli
+                    </Button>
+                  )}
+                  <Button size='sm' onClick={() => void salvaReale(valore, note.trim() || null)} disabled={valore === null || !!errore} isLoading={inCorso} loadingText='Salvo…'>
+                    Salva il costo reale
+                  </Button>
+                </div>
+              </>
+            )}
           </section>
         </div>
       )}

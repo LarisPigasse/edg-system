@@ -6,9 +6,10 @@ import { Calendar, ChevronLeft, ChevronRight } from '../../../utils/icons';
 import { cn, placeFloating, safePortalProps } from '../../../utils';
 import { useClickOutside } from '../../../hooks';
 import { FloatingFieldShell } from '../floating-field-shell/FloatingFieldShell';
+import type { Misura } from '../../../types';
 
 export type DatePickerFormat = 'DD/MM/YYYY' | 'MM/DD/YYYY' | 'YYYY-MM-DD';
-export type DatePickerSize = 'sm' | 'md' | 'lg';
+export type DatePickerSize = Extract<Misura, 'sm' | 'md' | 'lg'>;
 
 interface DatePickerProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'onChange' | 'value' | 'size'> {
   label: string;

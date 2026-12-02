@@ -17,6 +17,7 @@ import { ExternalLink, ArrowRight } from '../../utils/icons';
 
 import { Badge } from '../ui';
 import { iconMap } from '../../utils';
+import type { Misura, Tono } from '../../types';
 
 interface QuickLinkProps {
   /**
@@ -44,13 +45,13 @@ interface QuickLinkProps {
    */
   badge?: {
     text: string;
-    variant?: 'default' | 'success' | 'warning' | 'danger' | 'info';
+    variant?: 'default' | Extract<Tono, 'success' | 'warning' | 'danger' | 'info'>;
   };
   
   /**
    * Display size
    */
-  size?: 'sm' | 'md' | 'lg';
+  size?: Extract<Misura, 'sm' | 'md' | 'lg'>;
   
   /**
    * Display variant

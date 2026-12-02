@@ -50,7 +50,7 @@ export const PannelloInterventi: React.FC<Props> = ({ scheda, aperto, inCorso, o
       onOpenChange={o => !o && onChiudi()}
       title='Interventi'
       description='Guasti e manodopera interna'
-      className='w-full! sm:max-w-lg!'
+      size='lg'
       footer={
         <>
           <Button variant='secondary' onClick={onChiudi} disabled={inCorso}>

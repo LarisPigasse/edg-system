@@ -38,3 +38,13 @@ export const costoUnitario = (testo: string): number | null => numeroScritto(tes
  */
 export const testoNumero = (n: number, decimali = 2): string =>
   n.toLocaleString('it-IT', { maximumFractionDigits: decimali, useGrouping: 'always' } as unknown as Intl.NumberFormatOptions);
+
+/** Un importo in euro all'italiana, sempre con il punto delle migliaia: "1.492,00 €", "85,40 €" */
+export const testoEuro = (n: number, decimali = 2): string =>
+  n.toLocaleString('it-IT', {
+    style: 'currency',
+    currency: 'EUR',
+    minimumFractionDigits: decimali,
+    maximumFractionDigits: decimali,
+    useGrouping: 'always',
+  } as unknown as Intl.NumberFormatOptions);

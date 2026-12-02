@@ -2,8 +2,9 @@
 import React, { useId } from "react";
 import * as SwitchPrimitive from "@radix-ui/react-switch";
 import { cn } from "../../../utils";
+import type { Misura } from '../../../types';
 
-export type SwitchSize = "sm" | "md" | "lg";
+export type SwitchSize = Extract<Misura, 'sm' | 'md' | 'lg'>;
 
 interface SwitchProps extends Omit<SwitchPrimitive.SwitchProps, "size"> {
   label?: string;

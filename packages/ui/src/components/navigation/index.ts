@@ -15,7 +15,7 @@ export type { NavigationLink, NavigationGroup, NavigationMenuItem } from './navi
 // Tabs
 export { default as Tabs } from './tabs/Tabs';
 export { tabsData } from './tabs/Tabs.data';
-export type { TabItem, TabsVariant, TabsSize } from './tabs/Tabs';
+export type { TabItem, TabsVariant } from './tabs/Tabs';
 
 // NotificationBell (campanella degli avvisi, ADR091)
 export { default as NotificationBell } from './notification-bell/NotificationBell';

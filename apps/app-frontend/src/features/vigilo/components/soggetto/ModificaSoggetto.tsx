@@ -73,7 +73,7 @@ export const ModificaSoggetto: React.FC<Props> = ({ s, aperto, inCorso, onChiudi
       onOpenChange={o => !o && onChiudi()}
       title={`Modifica ${s.nome}`}
       description={daCompilare.length ? `Manca: ${daCompilare.join(', ')}` : undefined}
-      className='w-full! sm:max-w-3xl!'
+      size='3xl'
       footer={
         <>
           <Button variant='secondary' onClick={onChiudi} disabled={inCorso}>

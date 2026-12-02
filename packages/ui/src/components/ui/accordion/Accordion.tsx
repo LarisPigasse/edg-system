@@ -4,10 +4,11 @@ import * as AccordionPrimitive from '@radix-ui/react-accordion';
 import { ChevronDown } from 'lucide-react';
 
 import { cn } from '../../../utils';
+import type { Misura } from '../../../types';
 
 export type AccordionType = 'single' | 'multiple';
 export type AccordionVariant = 'default' | 'bordered' | 'separated';
-export type AccordionSize = 'sm' | 'md' | 'lg';
+export type AccordionSize = Extract<Misura, 'sm' | 'md' | 'lg'>;
 
 export interface AccordionItem {
   value: string;

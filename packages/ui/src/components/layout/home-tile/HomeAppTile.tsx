@@ -6,11 +6,16 @@ import { useEdgConfig } from '../../../config';
 import HomeTile from './HomeTile';
 import ScaleToFit from '../custom/ScaleToFit';
 
-const HomeAppTile: React.FC = () => {
+interface HomeAppTileProps {
+  /** Classi aggiuntive sul riquadro */
+  className?: string;
+}
+
+const HomeAppTile: React.FC<HomeAppTileProps> = ({ className }) => {
   const { app } = useEdgConfig();
 
   return (
-    <HomeTile tone='highlight'>
+    <HomeTile tone='highlight' className={className}>
       <ScaleToFit>
         <div className='flex flex-col items-center'>
           <h1 className='leading-tight'>

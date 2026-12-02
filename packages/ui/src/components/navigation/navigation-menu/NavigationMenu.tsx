@@ -5,6 +5,7 @@ import { ChevronDown, ExternalLink } from "lucide-react";
 
 import { Badge } from "../../ui";
 import { cn } from "../../../utils";
+import type { Misura, Tono } from '../../../types';
 
 // Types for navigation items
 export interface NavigationLink {
@@ -12,7 +13,7 @@ export interface NavigationLink {
   href: string;
   description?: string;
   icon?: React.ReactNode;
-  badge?: { text: string; variant?: "default" | "success" | "warning" | "danger" | "info" };
+  badge?: { text: string; variant?: 'default' | Extract<Tono, 'success' | 'warning' | 'danger' | 'info'> };
   external?: boolean;
   disabled?: boolean;
 }
@@ -39,7 +40,7 @@ interface NavigationMenuProps extends React.ComponentPropsWithoutRef<typeof Navi
   /** Variante del trigger */
   triggerVariant?: "default" | "ghost" | "minimal";
   /** Dimensione del componente */
-  size?: "sm" | "md" | "lg";
+  size?: Extract<Misura, 'sm' | 'md' | 'lg'>;
   /** Disabilita tutto il menu */
   disabled?: boolean;
   /** Classi CSS aggiuntive */

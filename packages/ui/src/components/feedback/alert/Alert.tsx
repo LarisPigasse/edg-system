@@ -3,8 +3,9 @@ import React from "react";
 import { AlertTriangle, Info, CheckCircle, XCircle, X } from "lucide-react";
 
 import { cn } from "../../../utils";
+import type { Tono } from '../../../types';
 
-export type AlertVariant = "info" | "success" | "warning" | "danger";
+export type AlertVariant = Extract<Tono, 'info' | 'success' | 'warning' | 'danger'>;
 
 interface AlertProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Variante visiva dell'alert */

@@ -25,6 +25,11 @@ export const sheetData: ComponentData = {
       defaultValue: '"right"',
       description: "Il lato dello schermo da cui appare lo sheet.",
     },
+    {
+      name: "size",
+      type: '"sm" | "md" | "lg" | "xl" | "2xl" | "3xl"',
+      description: "Larghezza dei pannelli laterali: da 640 px la larghezza massima, sotto tutta la finestra. Senza size: 3/4 della finestra, al massimo sm.",
+    },
     { name: "title", type: "string", description: "Titolo opzionale per l'header." },
     { name: "description", type: "string", description: "Descrizione opzionale per l'header." },
     {

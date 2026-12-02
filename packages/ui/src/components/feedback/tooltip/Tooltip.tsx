@@ -2,10 +2,11 @@
 import React from 'react';
 import * as TooltipPrimitive from '@radix-ui/react-tooltip';
 import { cn } from '../../../utils';
+import type { Misura } from '../../../types';
 
 export type TooltipSide = 'top' | 'right' | 'bottom' | 'left';
 export type TooltipAlign = 'start' | 'center' | 'end';
-export type TooltipSize = 'sm' | 'md' | 'lg';
+export type TooltipSize = Extract<Misura, 'sm' | 'md' | 'lg'>;
 
 interface TooltipProps {
   content: string;

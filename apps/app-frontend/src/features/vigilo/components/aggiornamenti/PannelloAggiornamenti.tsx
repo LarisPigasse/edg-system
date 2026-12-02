@@ -129,7 +129,7 @@ export const PannelloAggiornamenti: React.FC<Props> = ({ elenco, aperto, inCorso
       onOpenChange={o => !o && onChiudi()}
       title='Aggiornamenti della libreria'
       description='Le novità di EDG sulle voci che hai preso dalla libreria: decidi tu che cosa prendere.'
-      className='w-full! sm:max-w-2xl!'
+      size='2xl'
       footer={piede}
     >
       {voce ? (

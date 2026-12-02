@@ -7,7 +7,7 @@ import { LIMITI_RIFORNIMENTO, VOCI_CON_LITRI } from '../constants/rifornimenti';
 import type { VoceRifornimento } from '../types/rifornimenti';
 import type { Contatore } from '../types/scadenze';
 import { misura } from './misure';
-import { importo as leggiDecimale, intero } from './numeri';
+import { importo as leggiDecimale, intero, testoEuro, testoNumero } from './numeri';
 
 /** Il contatore principale del mezzo, come il servizio: quello senza nome, i km prima delle ore */
 export function contatorePrincipale(contatori: readonly Contatore[]): Contatore | null {
@@ -51,10 +51,10 @@ export const prezzoAlLitro = (importo: number | null, litri: number | null): num
 export const prezzoLitroTesto = (n: number): string => `${n.toLocaleString('it-IT', { minimumFractionDigits: 3, maximumFractionDigits: 3 })} €/l`;
 
 /** "42,5 l" */
-export const litriTesto = (n: number): string => `${n.toLocaleString('it-IT', { maximumFractionDigits: 2 })} l`;
+export const litriTesto = (n: number): string => `${testoNumero(n, 2)} l`;
 
 /** "85,40 €" */
-export const euroEsatti = (n: number): string => n.toLocaleString('it-IT', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2 });
+export const euroEsatti = (n: number): string => testoEuro(n);
 
 /** "115.880 km" della lettura, con "anomala" se non torna con le altre */
 export const letturaTesto = (l: { valore: number; unita: 'km' | 'ore'; anomala: boolean }): string => `${misura(l.valore, l.unita)}${l.anomala ? ' (anomala)' : ''}`;

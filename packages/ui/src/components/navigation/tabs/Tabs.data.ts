@@ -25,7 +25,6 @@ export const tabsData: ComponentData = {
       defaultValue: '"default"',
       description: "La variante stilistica delle schede.",
     },
-    { name: "size", type: '"sm" | "md" | "lg"', defaultValue: '"md"', description: "La dimensione dei pulsanti delle schede." },
     { name: "onTabChange", type: "(tabId: string) => void", description: "Callback eseguita quando l'utente cambia scheda." },
   ],
   examples: [

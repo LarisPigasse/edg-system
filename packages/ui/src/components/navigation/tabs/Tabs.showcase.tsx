@@ -65,7 +65,7 @@ export const TabsShowcase: React.FC = () => {
           Questa variante utilizza una linea inferiore per indicare la scheda attiva, ideale per header e navigazioni
           principali.
         </p>
-        <Tabs items={showcaseItems} defaultTab="profile" variant="underline" size="md" />
+        <Tabs items={showcaseItems} defaultTab="profile" variant="underline" />
       </TitledSurface>
 
       <TitledSurface title="Altre Varianti Visive" variant="secondary" padding="lg">
@@ -74,13 +74,13 @@ export const TabsShowcase: React.FC = () => {
             <span className="mb-3 font-semibold block text-text-secondary">
               Variante 'Pills'
             </span>
-            <Tabs items={showcaseItems} defaultTab="profile" variant="pills" size="sm" />
+            <Tabs items={showcaseItems} defaultTab="profile" variant="pills" />
           </div>
           <div>
             <span className="mb-3 font-semibold block text-text-secondary">
               Variante 'Default'
             </span>
-            <Tabs items={showcaseItems} defaultTab="profile" variant="default" size="md" />
+            <Tabs items={showcaseItems} defaultTab="profile" variant="default" />
           </div>
         </div>
       </TitledSurface>

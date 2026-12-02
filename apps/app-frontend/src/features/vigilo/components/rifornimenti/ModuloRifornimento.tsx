@@ -120,7 +120,7 @@ export const ModuloRifornimento: React.FC<Props> = ({ aperto, mezzo, riforniment
       onOpenChange={o => !o && !m.inCorso && onChiudi()}
       title={rifornimento ? 'Correggi il rifornimento' : 'Registra un rifornimento'}
       description={[mezzo.nome, mezzo.identificativo].filter(Boolean).join(' · ')}
-      className='w-full! sm:max-w-lg!'
+      size='lg'
       footer={
         <>
           <Button variant='secondary' onClick={onChiudi} disabled={m.inCorso}>

@@ -44,7 +44,8 @@ export const createCatalogModule = (input: CatalogModuleInput): Promise<CatalogM
 /** La chiave non cambia: viene tolta dal corpo anche se presente */
 /** Modifica parziale: si inviano solo i campi da cambiare (es. solo branding) */
 export const updateCatalogModule = (key: string, input: Partial<CatalogModuleInput>): Promise<CatalogModule> => {
-  const { key: _ignored, ...body } = input;
+  const body = { ...input };
+  delete body.key;
   return data(apiFetch<ApiResponse<CatalogModule>>(`${CATALOG}/${encodeURIComponent(key)}`, json('PUT', body)));
 };
 

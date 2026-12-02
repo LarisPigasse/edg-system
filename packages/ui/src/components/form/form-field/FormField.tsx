@@ -1,9 +1,10 @@
 // src/core/components/ui/form-field/FormField.tsx
 import React, { useId } from "react";
 import { cn } from "../../../utils";
+import type { Misura } from '../../../types';
 
 // ✨ NUOVO: Tipi esportati
-export type FormFieldSize = "sm" | "md" | "lg";
+export type FormFieldSize = Extract<Misura, 'sm' | 'md' | 'lg'>;
 export type FormFieldSpacing = "tight" | "normal" | "loose";
 
 interface FormFieldProps {

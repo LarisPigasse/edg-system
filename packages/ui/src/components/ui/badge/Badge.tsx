@@ -1,9 +1,10 @@
 // src/core/components/ui/Badge.tsx
 import React from "react";
 import { cn } from "../../../utils/";
+import type { Misura, Tono } from '../../../types';
 
-export type BadgeVariant = "primary" | "success" | "warning" | "danger" | "info" | "default";
-export type BadgeSize = "xs" | "sm" | "md";
+export type BadgeVariant = 'default' | Exclude<Tono, 'secondary'>;
+export type BadgeSize = Extract<Misura, 'xs' | 'sm' | 'md'>;
 
 // Mappa degli stati alle varianti - MANTENUTA la tua logica intelligente
 const statusVariantMap: Record<string, BadgeVariant> = {

@@ -1,9 +1,11 @@
 // src/core/components/ui/Button.tsx
 import { forwardRef } from 'react';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import type { Misura, Tono } from '../../../types';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'danger' | 'success' | 'link' | 'info' | 'warning';
-export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg';
+/** I toni semantici, più 'outline' (bordato e neutro) e 'link' (senza riempimento) */
+export type ButtonVariant = Tono | 'outline' | 'link';
+export type ButtonSize = Extract<Misura, 'xs' | 'sm' | 'md' | 'lg'>;
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;

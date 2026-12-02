@@ -3,9 +3,10 @@ import React from "react";
 import * as ProgressPrimitive from "@radix-ui/react-progress";
 
 import { cn } from "../../../utils";
+import type { Misura, Tono } from '../../../types';
 
-export type ProgressVariant = "default" | "success" | "warning" | "danger" | "info";
-export type ProgressSize = "sm" | "md" | "lg";
+export type ProgressVariant = 'default' | Extract<Tono, 'success' | 'warning' | 'danger' | 'info'>;
+export type ProgressSize = Extract<Misura, 'sm' | 'md' | 'lg'>;
 
 interface ProgressProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Valore corrente (0-100) */

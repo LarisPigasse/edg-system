@@ -80,7 +80,7 @@ export const PannelloParametriStima: React.FC<Props> = ({ parametri, aperto, inC
       onOpenChange={o => !o && onChiudi()}
       title='Parametri della stima'
       description='Conducente, tempi di guida e pedaggi'
-      className='w-full! sm:max-w-lg!'
+      size='lg'
       footer={
         <>
           <Button variant='secondary' onClick={onChiudi} disabled={inCorso}>

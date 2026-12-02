@@ -6,16 +6,9 @@ export * from './safePortal';
 export * from './floatingPosition';
 export * from './exportCsv';
 export * from './svgImmagine';
+export { cn } from './classi';
 
 import { House, Settings, Puzzle, LayoutGrid, Palette, ArrowBigLeft, ArrowBigRight, Check, Upload, Download, Timer, File, X, RefreshCw } from './icons';
-
-/**
- * Utility per combinare classi CSS condizionalmente
- * Versione robusta che gestisce stringhe, undefined, null, boolean
- */
-export function cn(...inputs: (string | undefined | null | false | 0)[]): string {
-  return inputs.filter(Boolean).join(' ');
-}
 
 /**
  * Mapping delle icone Lucide per concetto (chiave semantica → icona).

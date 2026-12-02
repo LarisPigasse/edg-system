@@ -8,7 +8,7 @@
 // Nel pannello della scadenza etichetta e descrizione dicono dove va il
 // file, per distinguerlo dal documento della registrazione nel modulo.
 import React, { useState } from 'react';
-import { Alert, ConfirmModal, Skeleton, cn } from '@edg/ui';
+import { Alert, ConfirmModal, Skeleton, cn, useMediaQuery } from '@edg/ui';
 
 import { useAllegati } from '../../hooks/useAllegati';
 import { useTrascinaFile } from '../../hooks/useTrascinaFile';
@@ -56,11 +56,15 @@ export const Documenti: React.FC<Props> = ({
 
   const { sopra, gestori: trascina } = useTrascinaFile(puoCaricare, files => void d.carica(files));
 
-  const nota = d.limiti
-    ? pieno
-      ? `Ci sono già ${d.limiti.perEntita} documenti: per aggiungerne uno, eliminane un altro.`
-      : `PDF o immagini, al massimo ${d.limiti.mb} MB l’uno${puoCaricare ? `: trascinali qui o usa ${etichettaCarica}` : ''}.`
-    : null;
+  // trascinare ha senso solo con un puntatore preciso (mouse), non sul telefono
+  const trascinabile = useMediaQuery('(pointer: fine)');
+  // la nota sui formati serve solo a chi può caricare (non in sola lettura, non su una scadenza chiusa)
+  const nota =
+    d.limiti && puoModificare
+      ? pieno
+        ? `Ci sono già ${d.limiti.perEntita} documenti: per aggiungerne uno, eliminane un altro.`
+        : `PDF o immagini, al massimo ${d.limiti.mb} MB l’uno: ${trascinabile ? 'trascinali qui o usa' : 'usa'} ${etichettaCarica}.`
+      : null;
 
   return (
     <section

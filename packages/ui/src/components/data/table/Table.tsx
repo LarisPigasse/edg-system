@@ -8,6 +8,7 @@ import { X, ArrowUp, ArrowDown, ArrowUpDown, ChevronRight, Database } from '../.
 import TechnicalDetailsModal from '../../ui/technical-details-modal/TechnicalDetailsModal';
 import { useTableCapabilities } from './TableCapabilities';
 import { INTESTAZIONE_ALLINEATA, TESTO_ALLINEATO, allineamentoColonna, type AllineamentoColonna } from './allineamento';
+import type { Misura } from '../../../types';
 
 export interface TableColumn<T> {
   header: string | (() => ReactNode);
@@ -72,7 +73,7 @@ export interface TableRowActions<T> {
   mode?: 'menu' | 'buttons' | 'mixed';
 }
 
-export type TableSize = 'xs' | 'sm' | 'md' | 'lg';
+export type TableSize = Extract<Misura, 'xs' | 'sm' | 'md' | 'lg'>;
 
 interface TableProps<T> {
   data: T[];

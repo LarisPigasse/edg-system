@@ -75,7 +75,7 @@ export const PannelloRegoleAvvisi: React.FC<Props> = ({ scheda, aperto, inCorso,
       onOpenChange={o => !o && onChiudi()}
       title='Regole degli avvisi'
       description='Valgono per tutta la tua azienda; ognuno sceglie poi come riceverli in "I miei avvisi".'
-      className='w-full! sm:max-w-lg!'
+      size='lg'
       footer={
         <>
           <Button variant='secondary' onClick={() => void ripristina()} disabled={inCorso || !scheda.modificate} className='sm:mr-auto'>

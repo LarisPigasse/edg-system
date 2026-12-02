@@ -92,7 +92,7 @@ export const AggiungiScadenza: React.FC<Props> = ({ s, aperte, aperto, modoInizi
       isOpen={aperto}
       onOpenChange={o => !o && onChiudi()}
       title={`Nuova scadenza per ${s.nome}`}
-      className='w-full! sm:max-w-lg!'
+      size='lg'
       footer={
         <>
           <Button variant='secondary' onClick={onChiudi} disabled={inCorso}>

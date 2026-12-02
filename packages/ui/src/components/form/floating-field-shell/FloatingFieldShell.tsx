@@ -1,8 +1,9 @@
 // src/core/components/form/floating-field-shell/FloatingFieldShell.tsx
 import React from 'react';
 import { cn } from '../../../utils';
+import type { Misura } from '../../../types';
 
-export type FloatingFieldShellSize = 'sm' | 'md' | 'lg';
+export type FloatingFieldShellSize = Extract<Misura, 'sm' | 'md' | 'lg'>;
 
 interface FloatingFieldShellProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size' | 'value'> {
   label: string;

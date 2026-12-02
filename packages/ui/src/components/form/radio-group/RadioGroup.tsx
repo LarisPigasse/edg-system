@@ -1,6 +1,7 @@
 import React, { useId } from "react";
 import * as RadioGroupPrimitive from "@radix-ui/react-radio-group";
 import { cn } from "../../../utils";
+import type { Misura } from '../../../types';
 
 /**
  * Tipi esportati per una maggiore riusabilità e chiarezza.
@@ -13,7 +14,7 @@ export interface RadioOption {
 }
 
 export type RadioGroupOrientation = "vertical" | "horizontal";
-export type RadioGroupSize = "sm" | "md" | "lg";
+export type RadioGroupSize = Extract<Misura, 'sm' | 'md' | 'lg'>;
 
 interface RadioGroupProps extends Omit<RadioGroupPrimitive.RadioGroupProps, "size"> {
   label?: string;

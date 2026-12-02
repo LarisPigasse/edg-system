@@ -5,8 +5,9 @@ import { AlertTriangle, Info, CheckCircle, XCircle } from "lucide-react";
 import { Button } from "..";
 import { Modal } from "..";
 import { cn } from "../../../utils";
+import type { Tono } from '../../../types';
 
-export type ConfirmVariant = "default" | "danger" | "warning" | "success" | "info";
+export type ConfirmVariant = 'default' | Extract<Tono, 'danger' | 'warning' | 'success' | 'info'>;
 
 interface ConfirmModalProps {
   /** Stato aperto/chiuso del modal */
@@ -31,6 +32,8 @@ interface ConfirmModalProps {
   loadingText?: string;
   /** Dettagli aggiuntivi */
   details?: string;
+  /** Classi aggiuntive sulla finestra */
+  className?: string;
 }
 
 /**
@@ -49,6 +52,7 @@ const ConfirmModal: React.FC<ConfirmModalProps> = ({
   isLoading = false,
   loadingText = "Elaborazione...",
   details,
+  className,
 }) => {
   // 🎨 Configuration per varianti - USA IL NOSTRO THEME SYSTEM
   const variantConfig = {
@@ -111,7 +115,7 @@ const ConfirmModal: React.FC<ConfirmModalProps> = ({
   );
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title={title} size="sm" footer={footer} preventClose={isLoading}>
+    <Modal isOpen={isOpen} onClose={onClose} title={title} size="sm" footer={footer} preventClose={isLoading} className={className}>
       {/* Content con ThemedSurface */}
       <div className="bg-bg-modal p-6">
         {/* Icon + Message */}

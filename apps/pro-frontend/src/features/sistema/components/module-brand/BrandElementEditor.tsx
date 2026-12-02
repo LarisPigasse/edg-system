@@ -86,7 +86,7 @@ const BrandElementEditor: React.FC<BrandElementEditorProps> = ({
           autoResize
           minRows={2}
           spellCheck={false}
-          className='font-mono text-sm! leading-5!'
+          className='font-mono text-sm leading-5'
           error={invalid}
           helperText={`Vuoto: ${BRAND_DEFAULT_CLASSES[element]}`}
         />

@@ -7,11 +7,29 @@ import { cn, keepOpenOnSafeEscape, keepOpenOnSafeInteraction } from "../../../ut
 
 export type SheetSide = "top" | "bottom" | "left" | "right";
 
+/**
+ * Larghezza dei pannelli laterali (left/right): da 640 px in su la larghezza
+ * massima, sotto tutta la finestra. Senza size il pannello resta com'era
+ * (3/4 della finestra, al massimo sm). Scala propria, come quella di Modal.
+ */
+export type SheetSize = "sm" | "md" | "lg" | "xl" | "2xl" | "3xl";
+
+const LARGHEZZE: Record<SheetSize, string> = {
+  sm: "w-full sm:max-w-sm",
+  md: "w-full sm:max-w-md",
+  lg: "w-full sm:max-w-lg",
+  xl: "w-full sm:max-w-xl",
+  "2xl": "w-full sm:max-w-2xl",
+  "3xl": "w-full sm:max-w-3xl",
+};
+
 interface SheetProps {
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
   children: React.ReactNode;
   side?: SheetSide;
+  /** Larghezza dei pannelli laterali (vedi SheetSize) */
+  size?: SheetSize;
   title?: string;
   description?: string;
   footer?: React.ReactNode;
@@ -23,18 +41,19 @@ export const Sheet: React.FC<SheetProps> = ({
   onOpenChange,
   children,
   side = "right",
+  size,
   title,
   description,
   footer,
   className,
 }) => {
   // da dove entra e dove esce (tw-animate-css)
+  const larghezza = size ? LARGHEZZE[size] : "w-3/4 sm:max-w-sm";
   const sideConfig: Record<SheetSide, string> = {
     top: "inset-x-0 top-0 border-b data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top",
     bottom: "inset-x-0 bottom-0 border-t data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom",
-    left: "inset-y-0 left-0 h-full w-3/4 border-r data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left sm:max-w-sm",
-    right:
-      "inset-y-0 right-0 h-full w-3/4 border-l data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right sm:max-w-sm",
+    left: cn("inset-y-0 left-0 h-full border-r data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left", larghezza),
+    right: cn("inset-y-0 right-0 h-full border-l data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right", larghezza),
   };
 
   // Entra in 512ms con una decelerazione morbida, esce più rapido in 256ms
@@ -88,7 +107,7 @@ export const Sheet: React.FC<SheetProps> = ({
 
             {/* Footer */}
             {footer && (
-              <div className="flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2 p-6 border-t border-border-default">
+              <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end p-6 border-t border-border-default">
                 {footer}
               </div>
             )}
