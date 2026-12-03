@@ -2,6 +2,7 @@
 import React, { useState, useMemo } from 'react';
 import type { ReactNode } from 'react';
 import { cn } from '../../../utils/';
+import useMediaQuery from '../../../hooks/useMediaQuery';
 import { ActionMenu, EditAction, DeleteAction } from '../../actions';
 import type { Action } from '../../actions';
 import { X, ArrowUp, ArrowDown, ArrowUpDown, ChevronRight, Database } from '../../../utils/icons';
@@ -28,7 +29,24 @@ export interface TableColumn<T> {
   clickable?: boolean;
   onCellClick?: (item: T) => void;
   clickVariant?: 'primary' | 'secondary' | 'danger' | 'success';
+  /**
+   * Sul telefono (sotto md) la tabella diventa un elenco di schede se almeno
+   * una colonna dichiara la sua parte: 'titolo' (in grassetto, in alto),
+   * 'stato' (sotto il titolo, a tutta larghezza), 'riga' (sotto il titolo, più colonne sulla
+   * stessa riga separate da ·), 'dettaglio' (intestazione e valore, su due
+   * colonne), 'nascosta'. Le colonne senza parte sono dettagli. Senza
+   * nessuna `scheda` la tabella resta tabella anche sul telefono; sul PC non
+   * cambia mai niente.
+   */
+  scheda?: ParteScheda;
+  /** Sulla scheda la colonna compare solo se è vero (es. niente "—" per un valore che manca) */
+  inScheda?: (item: T) => boolean;
 }
+
+export type ParteScheda = 'titolo' | 'stato' | 'riga' | 'dettaglio' | 'nascosta';
+
+/** Sotto questa larghezza le tabelle con le `scheda` diventano schede (md di Tailwind) */
+const QUERY_SCHEDE = '(max-width: 767.98px)';
 
 
 /**
@@ -146,6 +164,10 @@ function Table<T>({
   // TableCapabilitiesProvider (ADR021/022).
   const { isRoot } = useTableCapabilities();
   const showActionsColumn = Boolean(rowActions?.enabled) || isRoot;
+
+  // 📱 Schede sul telefono: solo se la pagina le ha chieste (colonne con `scheda`)
+  const telefono = useMediaQuery(QUERY_SCHEDE);
+  const inSchede = telefono && columns.some(c => c.scheda);
 
   const toggleExpanded = (key: string | number) => {
     setExpandedKeys(prev => {
@@ -481,6 +503,100 @@ function Table<T>({
         return <ActionMenu actions={actions} size={isCompact ? 'sm' : 'md'} align='end' />;
     }
   };
+
+  // 📱 Le schede: stesse righe, stesso clic, stesso menu Azioni
+  if (inSchede) {
+    const valore = (c: TableColumn<T>, item: T): ReactNode =>
+      typeof c.accessor === 'function' ? c.accessor(item) : c.render ? c.render(item) : (item[c.accessor] as ReactNode);
+    const intestazione = (c: TableColumn<T>): ReactNode => (typeof c.header === 'function' ? c.header() : c.header);
+    const di = (p: ParteScheda) => columns.filter(c => (c.scheda ?? 'dettaglio') === p);
+    const [tuttiTitoli, tuttiStati, tutteRighe, tuttiDettagli] = [di('titolo'), di('stato'), di('riga'), di('dettaglio')];
+    return (
+      <>
+        <ul className={cn('space-y-2', className)}>
+          {sortedData.map(item => {
+            const azioni = renderActionsCell(item);
+            const qui = (cs: TableColumn<T>[]) => cs.filter(c => !c.inScheda || c.inScheda(item));
+            const [titoli, stati, righe, dettagli] = [qui(tuttiTitoli), qui(tuttiStati), qui(tutteRighe), qui(tuttiDettagli)];
+            return (
+              <li
+                key={keyExtractor(item)}
+                onClick={() => handleRowClick(item)}
+                onKeyDown={
+                  onRowClick
+                    ? e => {
+                        if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+                          e.preventDefault();
+                          handleRowClick(item);
+                        }
+                      }
+                    : undefined
+                }
+                role={onRowClick ? 'button' : undefined}
+                tabIndex={onRowClick ? 0 : undefined}
+                className={cn(
+                  'flex min-h-12 items-start gap-2 rounded-lg border border-border-default bg-bg-primary px-4 py-3 text-sm transition-colors',
+                  onRowClick && 'cursor-pointer hover:bg-bg-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-action-primary'
+                )}
+              >
+                <div className='min-w-0 flex-1 space-y-1'>
+                  {/* il titolo va a capo anche se la cella della tabella lo tronca */}
+                  {titoli.length > 0 && (
+                    <div className='min-w-0 font-medium text-text-primary [&_*]:whitespace-normal'>
+                      {titoli.map((c, i) => (
+                        <React.Fragment key={i}>{valore(c, item)} </React.Fragment>
+                      ))}
+                    </div>
+                  )}
+                  {/* lo stato sotto il titolo, a tutta larghezza: un testo lungo va a capo invece di coprirlo */}
+                  {stati.length > 0 && (
+                    <div className='flex min-w-0 flex-wrap items-center gap-1.5 [&_*]:whitespace-normal'>
+                      {stati.map((c, i) => (
+                        <React.Fragment key={i}>{valore(c, item)}</React.Fragment>
+                      ))}
+                    </div>
+                  )}
+                  {righe.length > 0 && (
+                    <div className='flex flex-wrap items-center gap-x-1.5 text-text-secondary'>
+                      {righe.map((c, i) => (
+                        <React.Fragment key={i}>
+                          {i > 0 && <span aria-hidden='true'>·</span>}
+                          <span className='min-w-0'>{valore(c, item)}</span>
+                        </React.Fragment>
+                      ))}
+                    </div>
+                  )}
+                  {dettagli.length > 0 && (
+                    <dl className='grid grid-cols-2 gap-x-4 gap-y-1 pt-1'>
+                      {dettagli.map((c, i) => (
+                        <div key={i} className='min-w-0'>
+                          <dt className='text-xs text-text-secondary'>{intestazione(c)}</dt>
+                          <dd className='break-words text-text-primary'>{valore(c, item)}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  )}
+                </div>
+                {azioni && (
+                  <div className='-mr-2 shrink-0' onClick={e => e.stopPropagation()}>
+                    {azioni}
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+
+        {isRoot && (
+          <TechnicalDetailsModal
+            isOpen={!!technicalDetailsItem}
+            onClose={() => setTechnicalDetailsItem(null)}
+            record={technicalDetailsItem as Record<string, unknown> | null}
+          />
+        )}
+      </>
+    );
+  }
 
   return (
     <>

@@ -3,6 +3,7 @@
 // La tabella dei fornitori (F1): nome (con "disattivato"), tipo, telefono
 // (si chiama con un tocco), quante registrazioni lo citano e l'ultima. Email,
 // indirizzo e referente stanno nel dettaglio, che si apre col clic sulla riga.
+// Sul telefono ogni riga è una scheda (ADR131).
 // Con vigilo.write il menu della riga: Modifica, Disattiva/Riattiva ed
 // Elimina (solo se nessuna registrazione lo cita).
 import React from 'react';
@@ -23,13 +24,18 @@ const colonne: TableColumn<Fornitore>[] = [
         {!f.attivo && <Badge variant='default'>disattivato</Badge>}
       </span>
     ),
+    scheda: 'titolo',
   },
   {
     header: 'Tipo',
+    scheda: 'riga',
+    inScheda: f => !!f.tipo,
     accessor: f => <span className={f.tipo?.attivo === false ? 'text-text-secondary' : undefined}>{f.tipo?.nome ?? '—'}</span>,
   },
   {
     header: 'Telefono',
+    scheda: 'riga',
+    inScheda: f => !!f.telefono,
     accessor: f =>
       f.telefono ? (
         <a href={`tel:${f.telefono.replace(/\s+/g, '')}`} onClick={ev => ev.stopPropagation()} className='whitespace-nowrap text-text-link hover:underline'>
@@ -41,6 +47,7 @@ const colonne: TableColumn<Fornitore>[] = [
   },
   {
     header: 'Registrazioni',
+    scheda: 'dettaglio',
     accessor: f =>
       f.registrazioni ? (
         <span className='whitespace-nowrap'>

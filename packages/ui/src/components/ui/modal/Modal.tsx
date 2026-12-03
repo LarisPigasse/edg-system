@@ -1,7 +1,7 @@
 // src/core/components/ui/Modal.tsx
 import React from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
-import { iconMap, keepOpenOnSafeEscape, keepOpenOnSafeInteraction } from '../../../utils';
+import { fuocoSenzaTastiera, iconMap, keepOpenOnSafeEscape, keepOpenOnSafeInteraction } from '../../../utils';
 
 import { cn } from '../../../utils/';
 
@@ -104,6 +104,8 @@ const Modal: React.FC<ModalProps> = ({
         <Dialog.Content
           className={cn(contentClasses, 'bg-bg-modal border border-border-default rounded-xl shadow-xl flex flex-col')}
           onCloseAutoFocus={e => e.preventDefault()}
+          // sul telefono niente tastiera all'apertura (utils/fuoco)
+          onOpenAutoFocus={fuocoSenzaTastiera}
           onEscapeKeyDown={preventClose ? e => e.preventDefault() : keepOpenOnSafeEscape}
           onInteractOutside={e => {
             if (preventClose) {

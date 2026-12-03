@@ -4,6 +4,8 @@
 // natura, stato nel colore della dashboard (per le chiuse: quando e
 // perché), data o soglia. Un clic sulla riga apre il pannello con le azioni.
 // Accanto allo stato, la segnalazione dell'addetto da confermare (B9c).
+// Sul telefono ogni riga è una scheda: scadenza e stato in alto, sotto
+// soggetto, natura e data (ADR131).
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Badge, Button, Table, type TableColumn } from '@edg/ui';
@@ -15,9 +17,10 @@ import { StatoScadenza } from '../StatoScadenza';
 
 function colonne(chiuse: boolean): TableColumn<Scadenza>[] {
   return [
-    { header: 'Scadenza', accessor: s => <span className='font-medium text-text-primary'>{s.titolo}</span> },
+    { header: 'Scadenza', accessor: s => <span className='font-medium text-text-primary'>{s.titolo}</span>, scheda: 'titolo' },
     {
       header: 'Soggetto',
+      scheda: 'riga',
       accessor: s =>
         s.soggetto ? (
           <Link to={`/vigilo/soggetti/${s.soggetto.uuid}`} onClick={ev => ev.stopPropagation()} className='text-text-link hover:underline'>
@@ -28,11 +31,12 @@ function colonne(chiuse: boolean): TableColumn<Scadenza>[] {
           <span className='text-text-secondary'>Promemoria</span>
         ),
     },
-    { header: 'Natura', accessor: s => naturaDi(s) },
+    { header: 'Natura', accessor: s => naturaDi(s), scheda: 'riga' },
     chiuse
-      ? { header: 'Chiusa', accessor: s => <span className='text-text-secondary'>{chiusuraDi(s)}</span> }
+      ? { header: 'Chiusa', accessor: s => <span className='text-text-secondary'>{chiusuraDi(s)}</span>, scheda: 'dettaglio' }
       : {
           header: 'Stato',
+          scheda: 'stato',
           accessor: s => (
             <span className='inline-flex flex-wrap items-center gap-2'>
               <StatoScadenza stato={s.stato} testo={s.testo} />
@@ -40,7 +44,8 @@ function colonne(chiuse: boolean): TableColumn<Scadenza>[] {
             </span>
           ),
         },
-    { header: 'Data o soglia', accessor: s => <span className='whitespace-nowrap'>{quandoDi(s)}</span> },
+    // sulla scheda di una aperta la data o la soglia è già nello stato
+    { header: 'Data o soglia', accessor: s => <span className='whitespace-nowrap'>{quandoDi(s)}</span>, scheda: chiuse ? 'riga' : 'nascosta' },
   ];
 }
 

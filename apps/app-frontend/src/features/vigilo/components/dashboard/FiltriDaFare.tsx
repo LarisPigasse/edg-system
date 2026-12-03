@@ -61,7 +61,7 @@ export const FiltriDaFare: React.FC<Props> = ({ filtri, onFiltri, sedi, ordina, 
         </div>
       )}
       {ordina && onOrdina && (
-        <div className='flex h-10 items-center rounded-lg border border-border-default p-0.5 text-sm' role='group' aria-label='Ordina'>
+        <div className='flex h-10 items-center rounded-lg border border-border-default p-0.5 text-sm pointer-coarse:h-12' role='group' aria-label='Ordina'>
           {(['urgenza', 'soggetto'] as const).map(r => (
             <button
               key={r}

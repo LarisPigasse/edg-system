@@ -87,7 +87,7 @@ const ActionMenu: React.FC<ActionMenuProps> = ({
   // Classi per varianti azioni
   const getActionClasses = (action: Action, isHighlighted: boolean) => {
     const baseClasses =
-      'group flex w-full items-center px-3 py-2 text-sm transition-colors duration-200 cursor-pointer outline-none';
+      'group flex w-full items-center px-3 py-2 text-sm transition-colors duration-200 cursor-pointer outline-none pointer-coarse:py-3';
 
     const variantClasses = {
       default: 'text-text-primary hover:bg-bg-hover',
@@ -122,6 +122,8 @@ const ActionMenu: React.FC<ActionMenuProps> = ({
             'focus:outline-none focus:ring-2 focus:ring-action-primary focus:ring-offset-1',
             'disabled:opacity-50 disabled:cursor-not-allowed',
             sizeClasses[size],
+            // con il dito un bersaglio di almeno 44 px (ADR132); con il mouse non cambia
+            'pointer-coarse:size-11',
             className
           )}
           disabled={disabled}

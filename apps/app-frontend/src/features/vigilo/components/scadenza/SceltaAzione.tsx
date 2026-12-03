@@ -22,7 +22,7 @@ export const SceltaAzione: React.FC<Props> = ({ azioni, attiva, onScegli }) => (
           aria-pressed={attiva === a}
           onClick={() => onScegli(a)}
           className={cn(
-            'h-9 flex-1 whitespace-nowrap rounded-lg px-3 text-sm font-semibold transition-colors',
+            'h-9 flex-1 whitespace-nowrap rounded-lg px-3 text-sm font-semibold transition-colors pointer-coarse:h-11',
             attiva === a ? 'bg-action-primary text-action-primary-text' : 'text-text-secondary hover:bg-bg-hover'
           )}
         >

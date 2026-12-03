@@ -66,17 +66,21 @@ export const StoricoSoggetto: React.FC<Props> = ({ soggetto, nome, capacita }) =
         hoverable
         onRowClick={r => setScelta({ r, aperta: true })}
         columns={[
-          { header: 'Data', accessor: r => <span className='whitespace-nowrap'>{giornoBreve(r.eseguitaIl)}</span>, className: 'w-32' },
-          { header: 'Scadenza', accessor: r => <span className='font-medium text-text-primary'>{r.scadenza?.titolo ?? '—'}</span>, className: 'min-w-32 whitespace-normal' },
+          // sul telefono, schede: scadenza in alto, poi che cosa, poi data e dettagli
+          { header: 'Data', accessor: r => <span className='whitespace-nowrap'>{giornoBreve(r.eseguitaIl)}</span>, className: 'w-32', scheda: 'riga' },
+          { header: 'Scadenza', accessor: r => <span className='font-medium text-text-primary'>{r.scadenza?.titolo ?? '—'}</span>, className: 'min-w-32 whitespace-normal', scheda: 'titolo' },
           {
             header: 'Che cosa',
             className: 'min-w-32 whitespace-normal',
+            scheda: 'stato',
             accessor: r => <span className={r.esito === 'negativo' ? 'font-semibold text-orange-700 [.dark_&]:text-orange-400' : undefined}>{descrizioneRegistrazione(r)}</span>,
           },
           {
             header: 'Dettagli',
             accessor: r => <span className='text-text-secondary'>{dettagliRegistrazione(r) || '—'}</span>,
             className: 'hidden min-w-64 whitespace-normal md:table-cell',
+            scheda: 'riga',
+            inScheda: r => !!dettagliRegistrazione(r),
           },
         ]}
       />

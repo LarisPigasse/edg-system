@@ -34,7 +34,7 @@ export const BarraVista: React.FC<Props> = ({ conSpese, vista, onVista, testo, o
           aria-pressed={vista === v}
           onClick={() => onVista(v)}
           className={cn(
-            'h-9 rounded-lg px-4 text-sm font-semibold transition-colors',
+            'h-9 rounded-lg px-4 text-sm font-semibold transition-colors pointer-coarse:h-11',
             vista === v ? 'bg-action-primary text-action-primary-text' : 'text-text-secondary hover:bg-bg-hover'
           )}
         >

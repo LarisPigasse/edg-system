@@ -7,8 +7,9 @@ import { useState, useEffect } from "react";
  * @returns boolean - true se la media query matcha
  */
 export const useMediaQuery = (query: string): boolean => {
-  // Inizializza con false per evitare hydration mismatch
-  const [matches, setMatches] = useState<boolean>(false);
+  // Valore giusto già al primo disegno (niente salto da tabella a schede sul
+  // telefono); false dove window non c'è
+  const [matches, setMatches] = useState<boolean>(() => typeof window !== 'undefined' && !!window.matchMedia?.(query).matches);
 
   useEffect(() => {
     // Controlla se window è disponibile (client-side)

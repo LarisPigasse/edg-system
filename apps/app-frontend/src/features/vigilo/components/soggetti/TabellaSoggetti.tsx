@@ -3,7 +3,8 @@
 // La tabella dei soggetti: nome, identificativo (con il nome giusto per il
 // tipo: targa, matricola…), categoria, sede, stato (attivo, sospeso,
 // archiviato: il significato nel tooltip) e situazione delle
-// scadenze. Senza un tipo scelto c'è anche la colonna del tipo.
+// scadenze. Senza un tipo scelto c'è anche la colonna del tipo. Sul telefono
+// ogni riga è una scheda: nome e situazione in alto, sotto il resto (ADR131).
 import React from 'react';
 import { Button, Table, Tooltip, type TableColumn } from '@edg/ui';
 
@@ -26,12 +27,16 @@ function colonne(s: StatoSoggetti): TableColumn<Soggetto>[] {
           <span className='truncate font-medium text-text-primary'>{x.nome}</span>
         </span>
       ),
+      scheda: 'titolo',
     },
-    { header: t ? TIPI[t].identificativo : 'Identificativo', accessor: x => <span className='font-mono text-sm'>{x.identificativo ?? '—'}</span> },
-    { header: 'Categoria', accessor: x => x.categoria?.nome ?? '—' },
-    ...(t === 'sede' || t === 'azienda' ? [] : [{ header: 'Sede', accessor: (x: Soggetto) => x.sede?.nome ?? '—' }]),
+    { header: t ? TIPI[t].identificativo : 'Identificativo', accessor: x => <span className='font-mono text-sm'>{x.identificativo ?? '—'}</span>, scheda: 'riga', inScheda: x => !!x.identificativo },
+    { header: 'Categoria', accessor: x => x.categoria?.nome ?? '—', scheda: 'riga', inScheda: x => !!x.categoria },
+    ...(t === 'sede' || t === 'azienda'
+      ? []
+      : [{ header: 'Sede', accessor: (x: Soggetto) => x.sede?.nome ?? '—', scheda: 'riga' as const, inScheda: (x: Soggetto) => !!x.sede }]),
     {
       header: 'Stato',
+      scheda: 'riga',
       accessor: x => (
         <Tooltip content={STATI_SOGGETTO[x.stato].info}>
           <span className={STATI_SOGGETTO[x.stato].testo}>
@@ -41,7 +46,7 @@ function colonne(s: StatoSoggetti): TableColumn<Soggetto>[] {
         </Tooltip>
       ),
     },
-    { header: 'Situazione', accessor: x => <SituazioneSoggetto scadenze={x.scadenze} /> },
+    { header: 'Situazione', accessor: x => <SituazioneSoggetto scadenze={x.scadenze} />, scheda: 'stato' },
   ];
 }
 

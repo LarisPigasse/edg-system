@@ -24,7 +24,7 @@ const Azione: React.FC<{ etichetta: string; onClick: () => void; disabled?: bool
       onClick={onClick}
       disabled={disabled}
       aria-label={etichetta}
-      className='rounded-md p-1.5 text-text-secondary transition-colors hover:bg-bg-hover hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action-primary disabled:opacity-50'
+      className='rounded-md p-1.5 text-text-secondary transition-colors pointer-coarse:p-3.5 hover:bg-bg-hover hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action-primary disabled:opacity-50'
     >
       {children}
     </button>
@@ -40,7 +40,7 @@ export const RigaDocumento: React.FC<Props> = ({ a, onApri, onScarica, onElimina
         <button
           type='button'
           onClick={onApri}
-          className='block max-w-full truncate text-left text-sm font-medium text-text-primary hover:text-action-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action-primary'
+          className='block max-w-full truncate text-left text-sm font-medium pointer-coarse:py-2.5 text-text-primary hover:text-action-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action-primary'
           title={a.apribile ? `Apri ${a.nome}` : `Scarica ${a.nome}`}
         >
           {a.nome}

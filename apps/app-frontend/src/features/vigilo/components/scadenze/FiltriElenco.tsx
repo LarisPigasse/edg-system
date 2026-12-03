@@ -82,7 +82,7 @@ export const FiltriElenco: React.FC<{ e: StatoElencoScadenze }> = ({ e }) => {
         </div>
       )}
       {!chiuse && (
-        <div className='flex h-10 items-center rounded-lg border border-border-default p-0.5 text-sm' role='group' aria-label='Ordina'>
+        <div className='flex h-10 items-center rounded-lg border border-border-default p-0.5 text-sm pointer-coarse:h-12' role='group' aria-label='Ordina'>
           {ORDINI_SCADENZE.map(([o, etichetta]) => (
             <button
               key={o}

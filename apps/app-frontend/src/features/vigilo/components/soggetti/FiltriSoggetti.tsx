@@ -48,7 +48,7 @@ export const FiltriSoggetti: React.FC<{ s: StatoSoggetti }> = ({ s }) => {
       <div className='w-48'>
         <Select optionSize='sm' label='Stato' value={s.filtri.stato} onValueChange={v => s.setFiltri({ ...s.filtri, stato: v as FiltroStato })} options={FILTRI_STATO} />
       </div>
-      <div className='flex h-10 items-center rounded-lg border border-border-default p-0.5 text-sm' role='group' aria-label='Ordina'>
+      <div className='flex h-10 items-center rounded-lg border border-border-default p-0.5 text-sm pointer-coarse:h-12' role='group' aria-label='Ordina'>
         {ORDINI.map(([o, etichetta]) => (
           <button
             key={o}

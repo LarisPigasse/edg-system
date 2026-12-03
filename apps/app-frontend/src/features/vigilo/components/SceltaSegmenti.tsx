@@ -16,7 +16,7 @@ interface Props<T extends string> {
 
 export function SceltaSegmenti<T extends string>({ voci, valore, onCambia, etichetta, className }: Props<T>) {
   return (
-    <div className={cn('inline-flex h-10 items-center rounded-lg border border-border-default p-0.5 text-sm', className)} role='group' aria-label={etichetta}>
+    <div className={cn('inline-flex h-10 items-center rounded-lg border border-border-default p-0.5 text-sm pointer-coarse:h-12', className)} role='group' aria-label={etichetta}>
       {voci.map(v => (
         <button
           key={v.value}

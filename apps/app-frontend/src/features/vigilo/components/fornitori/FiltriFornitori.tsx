@@ -39,7 +39,7 @@ export const FiltriFornitori: React.FC<{ e: ElencoFornitori; tipi: TipoFornitore
         options={FILTRI_STATO_FORNITORI}
       />
     </div>
-    <div className='flex h-10 items-center rounded-lg border border-border-default p-0.5 text-sm' role='group' aria-label='Ordina'>
+    <div className='flex h-10 items-center rounded-lg border border-border-default p-0.5 text-sm pointer-coarse:h-12' role='group' aria-label='Ordina'>
       {ORDINI.map(([o, etichetta]) => (
         <button
           key={o}

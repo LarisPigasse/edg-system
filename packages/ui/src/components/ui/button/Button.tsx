@@ -37,8 +37,10 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ) => {
     // 🎨 Base classes con CSS custom properties. L'anello di focus compare solo
     // da tastiera (focus-visible): dopo un clic del mouse non resta acceso.
+    // Con il dito (pointer: coarse) almeno 48 px di altezza, come le schede
+    // delle tabelle (ADR132); con mouse e tastiera non cambia niente.
     const baseClasses = `
-      inline-flex items-center justify-center rounded-md font-medium 
+      inline-flex items-center justify-center rounded-md font-medium pointer-coarse:min-h-12
       focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary
       transition-all duration-200 ease-in-out
       disabled:cursor-not-allowed

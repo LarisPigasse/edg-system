@@ -3,7 +3,7 @@ import React from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 
-import { cn, keepOpenOnSafeEscape, keepOpenOnSafeInteraction } from "../../../utils";
+import { cn, fuocoSenzaTastiera, keepOpenOnSafeEscape, keepOpenOnSafeInteraction } from "../../../utils";
 
 export type SheetSide = "top" | "bottom" | "left" | "right";
 
@@ -80,6 +80,8 @@ export const Sheet: React.FC<SheetProps> = ({
           // il calendario di DatePicker (e TimePicker, i popper Radix) non chiude lo Sheet (utils/safePortal)
           onInteractOutside={keepOpenOnSafeInteraction}
           onEscapeKeyDown={keepOpenOnSafeEscape}
+          // sul telefono niente tastiera all'apertura (utils/fuoco)
+          onOpenAutoFocus={fuocoSenzaTastiera}
         >
           <div className="bg-bg-modal h-full flex flex-col">
             {/* Header */}
@@ -112,7 +114,7 @@ export const Sheet: React.FC<SheetProps> = ({
               </div>
             )}
 
-            <Dialog.Close className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-secondary">
+            <Dialog.Close className="absolute right-4 top-4 pointer-coarse:right-0.5 pointer-coarse:top-0.5 pointer-coarse:p-3.5 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-secondary">
               <X className="h-4 w-4 text-text-secondary" />
               <span className="sr-only">Close</span>
             </Dialog.Close>
