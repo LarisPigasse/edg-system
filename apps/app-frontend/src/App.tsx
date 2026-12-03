@@ -26,6 +26,7 @@ import { EDG_CONFIG, MODULE_MANIFESTS, ROUTES, getModules } from './config';
 import { MyModulesProvider, ModuleRoutes, canOpenModule, useMyModules } from './core/modules';
 import { NotificationSourcesProvider, useModuleNotifications, type ActiveNotificationSource } from './core/notifications';
 import { useVociMenuAssistenza } from './core/assistenza';
+import { useVociMenuAttivita } from './core/attivita';
 import { moduleImages } from './assets/moduli';
 import { Dashboard } from './pages';
 
@@ -34,9 +35,14 @@ const TermsPage = lazy(() => import('./pages/TermsPage'));
 const SupportPage = lazy(() => import('./pages/SupportPage'));
 const NotificationsPage = lazy(() => import('./core/notifications/pages/NotificationsPage'));
 const AccessiAssistenzaPage = lazy(() => import('./core/assistenza/pages/AccessiAssistenzaPage'));
+const AttivitaPage = lazy(() => import('./core/attivita/pages/AttivitaPage'));
 
-/** Menu utente con le voci della piattaforma che dipendono dai permessi (AA5) */
-const MenuUtente: React.FC = () => <UserMenu items={useVociMenuAssistenza()} />;
+/** Menu utente con le voci della piattaforma che dipendono dai permessi (AA5, ADR133) */
+const MenuUtente: React.FC = () => {
+  const attivita = useVociMenuAttivita();
+  const assistenza = useVociMenuAssistenza();
+  return <UserMenu items={[...attivita, ...assistenza]} />;
+};
 
 
 /** Inizializza tema e sessione una volta sola all'avvio. */
@@ -193,6 +199,14 @@ const App: React.FC = () => {
                                   element={
                                     <PrivateRoute>
                                       <AccessiAssistenzaPage />
+                                    </PrivateRoute>
+                                  }
+                                />
+                                <Route
+                                  path={ROUTES.ATTIVITA}
+                                  element={
+                                    <PrivateRoute>
+                                      <AttivitaPage />
                                     </PrivateRoute>
                                   }
                                 />

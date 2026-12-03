@@ -127,7 +127,10 @@ export const PERMISSION_CATALOG: PermissionModuleDef[] = [
     active: true,
     allowWildcard: false,
     note: 'Valgono nel tenant del cliente.',
-    actions: [{ value: 'assistenze', label: "Accessi dell'assistenza EDG" }],
+    actions: [
+      { value: 'assistenze', label: "Accessi dell'assistenza EDG" },
+      { value: 'attivita', label: 'Attività del proprio spazio' }, // ADR133
+    ],
   },
 ];
 

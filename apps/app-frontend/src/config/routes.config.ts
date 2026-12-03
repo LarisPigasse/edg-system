@@ -1,5 +1,6 @@
 // src/config/routes.config.ts
 import { ACCESSI_ASSISTENZA_PATH } from '../core/assistenza/constants';
+import { ATTIVITA_PATH } from '../core/attivita/constants';
 import { NOTIFICATIONS_PATH } from '../core/notifications/constants';
 
 /**
@@ -34,6 +35,9 @@ export const ROUTES = {
 
   // Accessi dell'assistenza EDG (AA5): menu utente, solo l'amministratore del cliente
   ACCESSI_ASSISTENZA: ACCESSI_ASSISTENZA_PATH,
+
+  // Attività del proprio spazio (ADR133): menu utente, solo l'amministratore del cliente
+  ATTIVITA: ATTIVITA_PATH,
 
   // Footer
   TERMS: '/terms',
