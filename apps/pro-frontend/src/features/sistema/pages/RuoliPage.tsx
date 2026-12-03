@@ -39,25 +39,34 @@ const RuoliPage: React.FC = () => {
   const columns: TableColumn<Role>[] = [
     {
       header: 'Ruolo',
+      className: 'whitespace-normal',
       accessor: item => (
-        <div className='flex items-center gap-2'>
-          <span className='font-medium text-text-primary'>{roleLabel(item.name)}</span>
-          {item.name === 'root' && (
-            <Badge variant='info' size='sm'>
-              Non modificabile
-            </Badge>
-          )}
-        </div>
+        <>
+          <div className='flex flex-wrap items-center gap-x-2 gap-y-1 md:flex-nowrap'>
+            <span className='font-medium text-text-primary'>{roleLabel(item.name)}</span>
+            {item.name === 'root' && (
+              <Badge variant='info' size='sm' className='whitespace-nowrap'>
+                Non modificabile
+              </Badge>
+            )}
+          </div>
+          {/* su schermi stretti la descrizione sta qui, sotto il nome */}
+          {item.description && <p className='mt-1 text-sm text-text-secondary md:hidden'>{item.description}</p>}
+        </>
       ),
     },
-    { header: 'Descrizione', accessor: item => item.description ?? '—' },
+    // Descrizione e permessi vanno a capo invece di far scorrere la tabella di
+    // lato (larghezze minime in potenze di 2); sotto md la descrizione passa
+    // nella colonna Ruolo
+    { header: 'Descrizione', accessor: item => item.description ?? '—', className: 'hidden min-w-48 whitespace-normal md:table-cell' },
     {
       header: 'Permessi',
+      className: 'min-w-32 whitespace-normal md:min-w-64',
       accessor: item =>
         item.name === 'root' ? (
           <span className='text-text-secondary italic'>Accesso completo (*)</span>
         ) : (
-          <span className='text-sm text-text-secondary' title={rolePermissionStrings(item).join(', ')}>
+          <span className='text-sm text-text-secondary'>
             {rolePermissionStrings(item).length > 0 ? rolePermissionStrings(item).join(', ') : 'Nessun permesso'}
           </span>
         ),

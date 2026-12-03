@@ -3,9 +3,9 @@
 // I documenti di un soggetto, di una scadenza o di una registrazione (B9a):
 // elenco con i limiti del servizio, caricamento di più file uno dopo l'altro
 // con l'avanzamento, apertura, scaricamento ed eliminazione, con i toast.
-// Un file oltre il limite non parte nemmeno.
+// Un file oltre il limite non parte nemmeno (una foto prima si riduce).
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useToast } from '@edg/ui';
+import { immagineRiducibile, useToast } from '@edg/ui';
 
 import { apriAllegato, caricaAllegato, eliminaAllegato, leggiAllegati, scaricaAllegato } from '../api/allegati';
 import type { EntitaAllegato, InCaricamento, LimitiAllegati, VoceAllegato } from '../types/allegati';
@@ -47,7 +47,8 @@ export function useAllegati(entita: EntitaAllegato, id: string | null, attivo = 
     if (!destinazione) return [];
     const fatti: VoceAllegato[] = [];
     for (const f of files) {
-      if (limiti && f.size > limiti.mb * 1024 * 1024) {
+      // una foto troppo grande prima si riduce (api/allegati); al limite risponde il servizio
+      if (limiti && !immagineRiducibile(f) && f.size > limiti.mb * 1024 * 1024) {
         toast?.danger({ title: 'Documento non caricato', description: `${f.name}: supera ${limiti.mb} MB` });
         continue;
       }

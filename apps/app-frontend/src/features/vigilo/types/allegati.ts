@@ -32,6 +32,14 @@ export interface VoceAllegato {
 export interface LimitiAllegati {
   mb: number;
   perEntita: number;
+  /** Come il browser riduce le foto prima dell'invio (parametri della piattaforma) */
+  foto?: RiduzioneFoto;
+}
+
+/** Lato lungo massimo (px) e qualità JPEG (0-1) delle foto ridotte */
+export interface RiduzioneFoto {
+  latoPx: number;
+  qualita: number;
 }
 
 /** GET /allegati */

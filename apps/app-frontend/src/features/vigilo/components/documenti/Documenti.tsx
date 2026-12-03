@@ -18,7 +18,7 @@ import { InArrivo, PulsantiCarica } from './CaricaDocumenti';
 import { RigaDocumento } from './RigaDocumento';
 
 interface Props {
-  entita: Extract<EntitaAllegato, 'soggetto' | 'scadenza'>;
+  entita: Extract<EntitaAllegato, 'soggetto' | 'scadenza' | 'registrazione'>;
   id: string;
   /** Si legge solo quando è vero (es. pannello aperto) */
   attivo?: boolean;

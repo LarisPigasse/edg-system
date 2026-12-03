@@ -4,17 +4,27 @@
 // caricamento usa XMLHttpRequest per la barra di avanzamento (fetch non la
 // dà) e il multipart (apiFetch imposta JSON); aprire e scaricare leggono il
 // file come blob con il token (api/file.ts). Se il token è scaduto si
-// rinnova e si riprova una volta.
+// rinnova e si riprova una volta. Le foto si riducono prima dell'invio
+// (riduciImmagine di @edg/ui) con i parametri che il servizio manda insieme
+// all'elenco: tutti i caricamenti di Vigilo passano da qui.
 import { getAuthToken } from '@edg/auth';
+import { riduciImmagine } from '@edg/ui';
 
-import { VITA_ANTEPRIMA_MS } from '../constants/allegati';
-import type { ElencoAllegati, EntitaAllegato, VoceAllegato } from '../types/allegati';
+import { FOTO_PREDEFINITA, VITA_ANTEPRIMA_MS } from '../constants/allegati';
+import type { ElencoAllegati, EntitaAllegato, RiduzioneFoto, VoceAllegato } from '../types/allegati';
 import { leggi, richiesta } from './client';
 import { fileConAccesso, messaggioDi, rinnovaAccesso, salvaFile as salva } from './file';
 
 const BASE = '/api/vigilo/allegati';
 
-export const leggiAllegati = (entita: EntitaAllegato, id: string) => leggi<ElencoAllegati>(`/allegati?entita=${entita}&id=${id}`);
+/** I parametri delle foto ridotte: dal servizio appena li manda */
+let riduzioneFoto: RiduzioneFoto = FOTO_PREDEFINITA;
+
+export async function leggiAllegati(entita: EntitaAllegato, id: string): Promise<ElencoAllegati> {
+  const r = await leggi<ElencoAllegati>(`/allegati?entita=${entita}&id=${id}`);
+  if (r.limiti.foto) riduzioneFoto = r.limiti.foto;
+  return r;
+}
 
 export const eliminaAllegato = (uuid: string) => richiesta<unknown>(`/allegati/${uuid}`, 'DELETE');
 
@@ -35,10 +45,11 @@ function invia(dati: FormData, onAvanzamento: (x: number) => void): Promise<{ st
 export async function caricaAllegato(
   entita: EntitaAllegato,
   id: string,
-  file: File,
+  originale: File,
   onAvanzamento: (x: number) => void = () => {},
   descrizione?: string
 ): Promise<VoceAllegato> {
+  const file = await riduciImmagine(originale, { latoMassimo: riduzioneFoto.latoPx, qualita: riduzioneFoto.qualita });
   const dati = () => {
     const d = new FormData();
     // prima i campi, poi il file

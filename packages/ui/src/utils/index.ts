@@ -6,6 +6,7 @@ export * from './safePortal';
 export * from './floatingPosition';
 export * from './exportCsv';
 export * from './svgImmagine';
+export * from './immagini';
 export { cn } from './classi';
 
 import { House, Settings, Puzzle, LayoutGrid, Palette, ArrowBigLeft, ArrowBigRight, Check, Upload, Download, Timer, File, X, RefreshCw } from './icons';

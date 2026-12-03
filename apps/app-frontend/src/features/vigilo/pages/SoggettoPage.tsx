@@ -102,7 +102,7 @@ const SoggettoPage: React.FC = () => {
           label: 'Controlli',
           content: <ControlliSoggetto soggetto={s.uuid} puoModificare={!!capacita?.write} onCambiate={() => void x.ricarica()} />,
         },
-        { id: 'storico', label: 'Storico', content: <StoricoSoggetto soggetto={s.uuid} nome={s.nome} conCosti={!!capacita?.costi} /> },
+        { id: 'storico', label: 'Storico', content: capacita && <StoricoSoggetto soggetto={s.uuid} nome={s.nome} capacita={capacita} /> },
         ...(s.contatori.length
           ? [
               {
