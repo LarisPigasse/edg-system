@@ -61,4 +61,6 @@ export const vigiloModule: AppModuleManifest = {
   notifications: { ...sorgenteAvvisi(BASE), settings: lazy(() => import('./components/avvisi/PreferenzeVigilo')) },
   // "Non ricevere più questi avvisi" per chi riceve le email senza account (B8d-4)
   publicPages: [{ path: 'non-ricevere', component: lazy(() => import('./pages/NonRicevereAvvisiPage')) }],
+  // I capitoli di Vigilo nella guida (ADR135), caricati a richiesta
+  guida: () => import('./guida').then(m => m.capitoli),
 };

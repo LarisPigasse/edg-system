@@ -19,6 +19,8 @@ import { statCardData } from '../components/data/stat-card/StatCard.data';
 import { StatCardShowcase } from '../components/data/stat-card/StatCard.showcase';
 import { statTileData } from '../components/data/stat-tile/StatTile.data';
 import { monthCalendarData } from '../components/data/month-calendar/MonthCalendar.data';
+import { markdownData } from '../components/info/markdown/Markdown.data';
+import { MarkdownShowcase } from '../components/info/markdown/Markdown.showcase';
 import { MonthCalendarShowcase } from '../components/data/month-calendar/MonthCalendar.showcase';
 import { StatTileShowcase } from '../components/data/stat-tile/StatTile.showcase';
 
@@ -175,6 +177,10 @@ const RESTRUCTURED_COMPONENTS: Record<string, RestructuredComponent> = {
   modal: {
     data: modalData,
     showcase: ModalShowcase,
+  },
+  markdown: {
+    data: markdownData,
+    showcase: MarkdownShowcase,
   },
   monthCalendar: {
     data: monthCalendarData,

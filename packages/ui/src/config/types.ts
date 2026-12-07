@@ -135,6 +135,16 @@ export interface EdgNotifications {
   footer?: { label: string; href: string };
 }
 
+/**
+ * Il pulsante "?" dell'header: apre l'aiuto della pagina in cui si è (la guida
+ * la dà l'applicazione). Assente = nessun pulsante.
+ */
+export interface EdgHelp {
+  onOpen: () => void;
+  /** Nome accessibile e tooltip; predefinito "Guida di questa pagina" */
+  label?: string;
+}
+
 /** Configurazione completa che l'applicazione consegna a @edg/ui. */
 export interface EdgConfig {
   app: EdgAppConfig;
@@ -145,6 +155,8 @@ export interface EdgConfig {
   user?: EdgUser | null;
   /** Campanella degli avvisi; assente o null = nessuna campanella */
   notifications?: EdgNotifications | null;
+  /** Pulsante "?" della guida; assente o null = nessun pulsante */
+  help?: EdgHelp | null;
 }
 
 /** Valore restituito da `useEdgConfig`: la configurazione più gli helper derivati. */

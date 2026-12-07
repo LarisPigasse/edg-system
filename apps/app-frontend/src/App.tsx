@@ -1,5 +1,5 @@
 // src/App.tsx
-import React, { useEffect, useMemo, lazy, Suspense } from 'react';
+import React, { useEffect, useMemo, useState, lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Provider } from 'react-redux';
 
@@ -27,6 +27,7 @@ import { MyModulesProvider, ModuleRoutes, canOpenModule, useMyModules } from './
 import { NotificationSourcesProvider, useModuleNotifications, type ActiveNotificationSource } from './core/notifications';
 import { useVociMenuAssistenza } from './core/assistenza';
 import { useVociMenuAttivita } from './core/attivita';
+import { GRUPPO_PIATTAFORMA, GuidaContestuale, GuidaProvider, NOME_PIATTAFORMA, caricaGuidaPiattaforma, useVociMenuGuida, type FonteGuida } from './core/guida';
 import { moduleImages } from './assets/moduli';
 import { Dashboard } from './pages';
 
@@ -36,12 +37,14 @@ const SupportPage = lazy(() => import('./pages/SupportPage'));
 const NotificationsPage = lazy(() => import('./core/notifications/pages/NotificationsPage'));
 const AccessiAssistenzaPage = lazy(() => import('./core/assistenza/pages/AccessiAssistenzaPage'));
 const AttivitaPage = lazy(() => import('./core/attivita/pages/AttivitaPage'));
+const GuidaPage = lazy(() => import('./core/guida/pages/GuidaPage'));
 
-/** Menu utente con le voci della piattaforma che dipendono dai permessi (AA5, ADR133) */
+/** Menu utente: la guida e le voci della piattaforma che dipendono dai permessi (AA5, ADR133, ADR135) */
 const MenuUtente: React.FC = () => {
+  const guida = useVociMenuGuida();
   const attivita = useVociMenuAttivita();
   const assistenza = useVociMenuAssistenza();
-  return <UserMenu items={[...attivita, ...assistenza]} />;
+  return <UserMenu items={[...guida, ...attivita, ...assistenza]} />;
 };
 
 
@@ -78,20 +81,38 @@ const AppConfigProvider: React.FC<{ children: React.ReactNode }> = ({ children }
     [isAuthenticated, hasModule, permissions, byKey]
   );
   const notifications = useModuleNotifications(sorgenti);
+  // Guida (ADR135): la piattaforma, poi i moduli che l'utente può aprire; il "?" dell'header apre il pannello
+  const fontiGuida = useMemo<FonteGuida[]>(
+    () => [
+      { key: GRUPPO_PIATTAFORMA, nome: NOME_PIATTAFORMA, basePath: '', carica: caricaGuidaPiattaforma },
+      ...MODULE_MANIFESTS.filter(m => m.guida && canOpenModule(m.key, { hasModule, permissions })).map(m => ({
+        key: m.key,
+        nome: byKey.get(m.key)?.name ?? m.name,
+        basePath: m.basePath,
+        carica: m.guida!,
+      })),
+    ],
+    [hasModule, permissions, byKey]
+  );
+  const [guidaAperta, setGuidaAperta] = useState(false);
+  const help = useMemo(() => (isAuthenticated ? { onOpen: () => setGuidaAperta(true) } : null), [isAuthenticated]);
   const config = useMemo(
     () => ({
       ...EDG_CONFIG,
       modules: getModules({ hasModule, hasPermission, permissions, myModules: byKey, images: moduleImages }),
       user,
       notifications,
+      help,
     }),
-    [hasModule, hasPermission, permissions, byKey, user, notifications]
+    [hasModule, hasPermission, permissions, byKey, user, notifications, help]
   );
   // Le sorgenti attive anche per le pagine degli avvisi, con "rileggi la campanella" (B8d-1 bis)
   return (
     <EdgConfigProvider config={config}>
       <NotificationSourcesProvider sources={sorgenti} refresh={notifications?.onOpen}>
-        {children}
+        <GuidaProvider fonti={fontiGuida} pannelloAperto={guidaAperta} onPannello={setGuidaAperta}>
+          {children}
+        </GuidaProvider>
       </NotificationSourcesProvider>
     </EdgConfigProvider>
   );
@@ -211,6 +232,22 @@ const App: React.FC = () => {
                                   }
                                 />
                                 <Route
+                                  path={ROUTES.GUIDA}
+                                  element={
+                                    <PrivateRoute>
+                                      <GuidaPage />
+                                    </PrivateRoute>
+                                  }
+                                />
+                                <Route
+                                  path={`${ROUTES.GUIDA}/:gruppo/:capitolo`}
+                                  element={
+                                    <PrivateRoute>
+                                      <GuidaPage />
+                                    </PrivateRoute>
+                                  }
+                                />
+                                <Route
                                   path={ROUTES.TERMS}
                                   element={
                                     <PrivateRoute>
@@ -233,6 +270,8 @@ const App: React.FC = () => {
 
                             <MenuUtente />
                             <MobileMenu />
+                            {/* Il pannello del "?" dell'header (ADR135) */}
+                            <GuidaContestuale />
                           </div>
                         }
                       />

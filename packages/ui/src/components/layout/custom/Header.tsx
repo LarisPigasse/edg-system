@@ -14,7 +14,7 @@
 // dell'applicazione (EdgConfig.user, ADR081), non da props.
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, Settings, ArrowLeft } from '../../../utils/icons';
+import { Menu, Settings, ArrowLeft, CircleHelp } from '../../../utils/icons';
 
 import { UserAvatar, Logo } from '../../info';
 import NotificationBell from '../../navigation/notification-bell/NotificationBell';
@@ -38,7 +38,7 @@ const sottovoceAttiva = (voci: EdgSubMenuItem[], pathname: string): EdgSubMenuIt
 
 const Header: React.FC = () => {
   const { toggleSettingsMenu, toggleUserMenu, toggleMobileMenu } = useUISettings();
-  const { modules, routes, getActiveModule, user, notifications } = useEdgConfig();
+  const { modules, routes, getActiveModule, user, notifications, help } = useEdgConfig();
   const isMobile = useIsMobile();
   const location = useLocation();
   const navigate = useNavigate();
@@ -171,6 +171,19 @@ const Header: React.FC = () => {
 
             {/* Campanella degli avvisi: solo se l'applicazione la dà (ADR091), anche su telefono */}
             {notifications && <NotificationBell {...notifications} />}
+
+            {/* Guida della pagina in cui si è: solo se l'applicazione la dà */}
+            {help && (
+              <button
+                type='button'
+                onClick={help.onOpen}
+                className='rounded-lg p-2 text-text-primary transition-colors hover:bg-bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action-primary'
+                title={help.label ?? 'Guida di questa pagina'}
+                aria-label={help.label ?? 'Guida di questa pagina'}
+              >
+                <CircleHelp className='h-5 w-5' />
+              </button>
+            )}
 
             <UserAvatar initials={user?.initials || '?'} size='md' onClick={toggleUserMenu} />
 

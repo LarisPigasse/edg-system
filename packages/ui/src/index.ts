@@ -23,6 +23,7 @@ export type {
   EdgUser,
   EdgNotification,
   EdgNotifications,
+  EdgHelp,
   EdgNotificationTone,
 } from './config';
 

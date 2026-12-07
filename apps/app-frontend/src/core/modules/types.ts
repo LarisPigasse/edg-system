@@ -11,6 +11,7 @@
 import type { ComponentType, LazyExoticComponent } from 'react';
 import type { EdgModuleConfig, HomeModuleStatus, ModuleBranding } from '@edg/ui';
 
+import type { CaricaGuida } from '../guida/types';
 import type { ModuleNotificationSource } from '../notifications/types';
 
 /**
@@ -71,6 +72,8 @@ export interface AppModuleManifest {
   notifications?: ModuleNotificationSource;
   /** Pagine pubbliche, senza accesso (ADR098); assente = nessuna */
   publicPages?: ModulePublicPage[];
+  /** I capitoli del modulo nella guida (ADR135), caricati a richiesta; assente = nessuno */
+  guida?: CaricaGuida;
 }
 
 /** Un modulo come lo restituisce GET /auth/me/modules (ADR061) */
