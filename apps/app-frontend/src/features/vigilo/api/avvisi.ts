@@ -3,6 +3,7 @@ import type { ModuleNotificationSource, NotificationFilter } from '../../../core
 // Dal file delle costanti, non dall'indice: niente giri di import con il nucleo degli avvisi
 import { INTESTAZIONE_SFONDO } from '../../../core/notifications/constants';
 import type { ElencoAvvisi, FiltriAvvisi, PreferenzeAvvisi, SchedaPreferenzeAvvisi, StatoElencoAvvisi } from '../types/avvisi';
+import type { TipoSoggetto } from '../types/valori';
 import { notificaDi } from '../utils/avvisi';
 import { leggi, richiesta } from './client';
 
@@ -15,7 +16,8 @@ export const leggiAvvisi = (limit: number, f?: Partial<FiltriAvvisi> & { offset?
   return leggi<ElencoAvvisi>(`/avvisi?${q}`, intestazioni);
 };
 export const segnaAvvisoLetto = (uuid: string) => richiesta<{ letto: boolean }>(`/avvisi/${uuid}/letto`, 'POST');
-export const segnaAvvisiLetti = () => richiesta<{ letti: number }>('/avvisi/letti', 'POST');
+/** Con un tipo di soggetto, solo gli avvisi di quel tipo (il filtro della pagina) */
+export const segnaAvvisiLetti = (tipo?: TipoSoggetto) => richiesta<{ letti: number }>(`/avvisi/letti${tipo ? `?tipo=${tipo}` : ''}`, 'POST');
 
 export const leggiPreferenze = () => leggi<SchedaPreferenzeAvvisi>('/avvisi/preferenze');
 export const salvaPreferenze = (p: PreferenzeAvvisi) => richiesta<SchedaPreferenzeAvvisi>('/avvisi/preferenze', 'PUT', p);

@@ -47,10 +47,12 @@ export const ElencoAvvisi: React.FC<{ e: StatoMieiAvvisi; base: string }> = ({ e
         </div>
         {/* il conteggio solo a dati arrivati: niente "0 avvisi" mentre carica */}
         {!(e.caricamento && !e.voci.length) && <p className='pb-2 text-sm text-text-secondary'>{conteggio(e.totale, e.nonLetti)}</p>}
-        {e.puoSegnare && (
+        {/* tra i "non più attuali" non c'è niente da leggere: il pulsante segnerebbe avvisi che non si vedono */}
+        {e.puoSegnare && f.stato !== 'non-attuali' && (
           <div className='ml-auto pb-0.5'>
+            {/* con il filtro del tipo valgono solo quelli che si vedono */}
             <Button variant='secondary' size='sm' onClick={() => void e.segnaTutti()} disabled={!e.nonLetti}>
-              Segna tutti come letti
+              {f.tipo ? 'Segna questi come letti' : 'Segna tutti come letti'}
             </Button>
           </div>
         )}

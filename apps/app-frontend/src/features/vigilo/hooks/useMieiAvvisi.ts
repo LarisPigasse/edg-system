@@ -62,17 +62,18 @@ export function useMieiAvvisi() {
     [carica, refresh, solaLettura]
   );
 
+  // con il filtro del tipo valgono solo gli avvisi che si vedono (ADR134); il conteggio lo rilegge carica
   const segnaTutti = useCallback(async () => {
     if (solaLettura) return;
     setVoci(l => l.map(x => (x.consegna === 'inviato' ? { ...x, consegna: 'letto' } : x)));
-    setNonLetti(0);
+    if (!filtri.tipo) setNonLetti(0);
     try {
-      await segnaAvvisiLetti();
+      await segnaAvvisiLetti(filtri.tipo);
     } finally {
       refresh();
       void carica(0);
     }
-  }, [carica, refresh, solaLettura]);
+  }, [carica, refresh, solaLettura, filtri.tipo]);
 
   return {
     filtri,
