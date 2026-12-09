@@ -104,7 +104,11 @@ export { useAuth, useEdgUser, useAssistenza, useSolaLettura, MINUTI_AVVISO_ASSIS
 // COMPONENTS - Elementi UI riusabili
 // ============================================================================
 
-export { UserMenu, ConnectionStatus, AssistenzaBar } from './components';
+export { UserMenu, ConnectionStatus, AssistenzaBar, RequisitiPassword } from './components';
+
+// Password: requisiti (come auth-service) e generatore, per chi sceglie la password di altri (ADR136)
+export { validatePassword, PASSWORD_RULES } from './utils/passwordValidation';
+export { generateSecurePassword } from './utils/generaPassword';
 export type { UserMenuItem } from './components';
 export { PrivateRoute, LoginForm } from './components';
 

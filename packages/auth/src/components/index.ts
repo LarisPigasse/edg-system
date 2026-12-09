@@ -8,3 +8,4 @@ export { default as UserMenu } from './UserMenu';
 export type { UserMenuItem } from './UserMenu';
 export { default as ConnectionStatus } from './ConnectionStatus';
 export { AssistenzaBar } from './AssistenzaBar';
+export { RequisitiPassword } from './RequisitiPassword';

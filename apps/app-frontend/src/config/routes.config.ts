@@ -2,6 +2,7 @@
 import { ACCESSI_ASSISTENZA_PATH } from '../core/assistenza/constants';
 import { ATTIVITA_PATH } from '../core/attivita/constants';
 import { GUIDA_PATH } from '../core/guida/constants';
+import { PERSONE_PATH } from '../core/persone/constants';
 import { NOTIFICATIONS_PATH } from '../core/notifications/constants';
 
 /**
@@ -39,6 +40,9 @@ export const ROUTES = {
 
   // Attività del proprio spazio (ADR133): menu utente, solo l'amministratore del cliente
   ATTIVITA: ATTIVITA_PATH,
+
+  // Persone e accessi (ADR136): menu utente, solo l'amministratore del cliente
+  PERSONE: PERSONE_PATH,
 
   // Guida della piattaforma e dei moduli (ADR135): menu utente e "?" dell'header
   GUIDA: GUIDA_PATH,

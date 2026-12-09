@@ -27,6 +27,7 @@ import { MyModulesProvider, ModuleRoutes, canOpenModule, useMyModules } from './
 import { NotificationSourcesProvider, useModuleNotifications, type ActiveNotificationSource } from './core/notifications';
 import { useVociMenuAssistenza } from './core/assistenza';
 import { useVociMenuAttivita } from './core/attivita';
+import { useVociMenuPersone } from './core/persone';
 import { GRUPPO_PIATTAFORMA, GuidaContestuale, GuidaProvider, NOME_PIATTAFORMA, caricaGuidaPiattaforma, useVociMenuGuida, type FonteGuida } from './core/guida';
 import { moduleImages } from './assets/moduli';
 import { Dashboard } from './pages';
@@ -38,13 +39,15 @@ const NotificationsPage = lazy(() => import('./core/notifications/pages/Notifica
 const AccessiAssistenzaPage = lazy(() => import('./core/assistenza/pages/AccessiAssistenzaPage'));
 const AttivitaPage = lazy(() => import('./core/attivita/pages/AttivitaPage'));
 const GuidaPage = lazy(() => import('./core/guida/pages/GuidaPage'));
+const PersonePage = lazy(() => import('./core/persone/pages/PersonePage'));
 
-/** Menu utente: la guida e le voci della piattaforma che dipendono dai permessi (AA5, ADR133, ADR135) */
+/** Menu utente: la guida e le voci della piattaforma che dipendono dai permessi (AA5, ADR133, ADR135, ADR136) */
 const MenuUtente: React.FC = () => {
   const guida = useVociMenuGuida();
+  const persone = useVociMenuPersone();
   const attivita = useVociMenuAttivita();
   const assistenza = useVociMenuAssistenza();
-  return <UserMenu items={[...guida, ...attivita, ...assistenza]} />;
+  return <UserMenu items={[...guida, ...persone, ...attivita, ...assistenza]} />;
 };
 
 
@@ -228,6 +231,14 @@ const App: React.FC = () => {
                                   element={
                                     <PrivateRoute>
                                       <AttivitaPage />
+                                    </PrivateRoute>
+                                  }
+                                />
+                                <Route
+                                  path={ROUTES.PERSONE}
+                                  element={
+                                    <PrivateRoute>
+                                      <PersonePage />
                                     </PrivateRoute>
                                   }
                                 />

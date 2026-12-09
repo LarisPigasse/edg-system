@@ -20,8 +20,8 @@ import {
   validatePassword,
   passwordsMatch,
   getPasswordErrorMessage,
-  getPasswordRequirementsFeedback,
 } from '../utils/passwordValidation';
+import { RequisitiPassword } from './RequisitiPassword';
 
 // ============================================================================
 // TYPES
@@ -64,9 +64,6 @@ export const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({ onSucces
   const [formErrors, setFormErrors] = useState<FormErrors>({});
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
-  // Stato per feedback validazione password in tempo reale
-  const [passwordFeedback, setPasswordFeedback] = useState<ReturnType<typeof getPasswordRequirementsFeedback> | null>(null);
-
   // ============================================================================
   // HANDLERS
   // ============================================================================
@@ -94,11 +91,6 @@ export const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({ onSucces
         clearChangePasswordError();
       }
 
-      // Aggiorna feedback validazione per la nuova password
-      if (field === 'newPassword') {
-        const validationResult = validatePassword(value);
-        setPasswordFeedback(getPasswordRequirementsFeedback(validationResult));
-      }
     };
 
   /**
@@ -167,7 +159,6 @@ export const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({ onSucces
           newPassword: '',
           confirmPassword: '',
         });
-        setPasswordFeedback(null);
 
         // Chiama callback dopo un delay per mostrare il messaggio
         setTimeout(() => {
@@ -226,27 +217,7 @@ export const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({ onSucces
         />
 
         {/* Feedback validazione password in tempo reale */}
-        {formData.newPassword && passwordFeedback && (
-          <div className='p-3 rounded-lg bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800'>
-            <p className='text-xs font-semibold text-blue-900 dark:text-blue-300 mb-2'>Requisiti password:</p>
-            <ul className='space-y-1'>
-              {passwordFeedback.map((req, idx) => (
-                <li key={idx} className='flex items-center text-xs'>
-                  <span
-                    className={`w-4 h-4 rounded-full mr-2 flex items-center justify-center text-white text-xs ${
-                      req.met ? 'bg-green-500' : 'bg-gray-300'
-                    }`}
-                  >
-                    {req.met ? '✓' : '○'}
-                  </span>
-                  <span className={req.met ? 'text-green-700 dark:text-green-400' : 'text-gray-600 dark:text-gray-400'}>
-                    {req.label}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+        {formData.newPassword && <RequisitiPassword password={formData.newPassword} />}
       </div>
 
       {/* Conferma password */}
