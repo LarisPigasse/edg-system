@@ -19,9 +19,11 @@ import {
   ModuleBrand,
   Palette,
   TableLink,
+  Users,
   type TableColumn,
 } from '@edg/ui';
 
+import { situazioneModulo } from '../../../config';
 import ModuleFormModal from '../components/ModuleFormModal';
 import ModuleDetailModal from '../components/ModuleDetailModal';
 import { moduleAdminDefs, type ModuleAdminDef, type ModuleAdminPanelDef } from '../components/module-admin';
@@ -167,6 +169,12 @@ const ModuliPage: React.FC = () => {
             },
           },
           actions: item => [
+            {
+              id: 'situazione',
+              label: 'Chi lo usa',
+              icon: <Users className='w-4 h-4' />,
+              onClick: () => navigate(situazioneModulo(item.key)),
+            },
             { id: 'branding', label: 'Aspetto', icon: <Palette className='w-4 h-4' />, onClick: () => openBranding(item) },
             ...moduleAdminDefs(item.key).map(d => ({ id: d.id, label: d.label, icon: d.icon, onClick: () => apriGestione(d) })),
           ],

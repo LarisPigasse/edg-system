@@ -2,8 +2,8 @@
 //
 // Moduli di un tenant (ADR048): finestra larga aperta dalla lista Tenant
 // (voce "Moduli" del menu della riga), per admin e root (sistema.moduli).
-// Tutto il catalogo diviso per prodotto, in una griglia a due colonne: per
-// ogni modulo stato, periodo, "in vigore" e azioni. Prova, attivazione e
+// Tutto il catalogo diviso per prodotto, un modulo per riga: per ogni modulo
+// stato, periodo, "in vigore", dati e, in fondo, tutte le azioni. Prova, attivazione e
 // sospensione si aprono sopra questa finestra. Il tenant di sistema ha tutti
 // i moduli dal codice: nessuna attivazione da gestire.
 import React, { useMemo, useState } from 'react';
@@ -91,8 +91,8 @@ const TenantModulesModal: React.FC<TenantModulesModalProps> = ({ isOpen, onClose
   const renderBody = () => {
     if (isLoading && !data) {
       return (
-        <div className='grid grid-cols-1 gap-3 md:grid-cols-2'>
-          {[0, 1, 2, 3].map(i => (
+        <div className='space-y-3'>
+          {[0, 1, 2].map(i => (
             <Skeleton key={i} className='h-32 w-full' />
           ))}
         </div>
@@ -123,7 +123,7 @@ const TenantModulesModal: React.FC<TenantModulesModalProps> = ({ isOpen, onClose
         {groups.map(({ product, views }) => (
           <section key={product} className='space-y-2'>
             <h3 className='text-xs font-semibold uppercase tracking-wider text-text-secondary'>{productLabel(product)}</h3>
-            <div className='grid grid-cols-1 gap-3 md:grid-cols-2'>
+            <div className='space-y-3'>
               {views.map(v => (
                 <ModuleActivationRow
                   key={v.module.key}

@@ -3,7 +3,10 @@
 // La demo di un tenant demo nel riquadro del modulo (ADR117 fase 4): com'è
 // stata creata, la fase se si sta preparando, dove vanno le email degli
 // avvisi. Root la crea o ricrea e riaccende le email; l'admin EDG legge.
+// Con `azioniIn` i pulsanti vanno nella barra delle azioni del riquadro
+// (finestra Moduli: tutte le azioni del modulo in basso, allineate).
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Button, Spinner } from '@edg/ui';
 import { useAuth } from '@edg/auth';
 
@@ -18,11 +21,13 @@ interface DemoModuloProps {
   tenant: { id: number; name: string };
   /** Quando la demo è pronta (es. rileggere il riepilogo dei dati) */
   onFatta: () => void;
+  /** Dove mettere i pulsanti: assente = qui sotto; null = barra non ancora pronta */
+  azioniIn?: HTMLElement | null;
 }
 
 const quando = (iso: string) => new Date(iso).toLocaleString('it-IT', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 
-const DemoModulo: React.FC<DemoModuloProps> = ({ modulo, nomeModulo, tenant, onFatta }) => {
+const DemoModulo: React.FC<DemoModuloProps> = ({ modulo, nomeModulo, tenant, onFatta, azioniIn }) => {
   const { isRoot } = useAuth();
   const { stato, errore, ricarica, inCorso } = useDemo(modulo, tenant.id, onFatta);
   const [crea, setCrea] = useState(false);
@@ -32,6 +37,17 @@ const DemoModulo: React.FC<DemoModuloProps> = ({ modulo, nomeModulo, tenant, onF
   if (!stato) return null;
   const { creata, lavoro, emailFino } = stato;
   const fase = inCorso && lavoro ? (FASI_DEMO.find(f => f.fase === lavoro.fase)?.etichetta ?? lavoro.fase) : null;
+
+  const pulsanti = isRoot && (
+    <>
+      <Button size='sm' variant='outline' onClick={() => setCrea(true)}>
+        {inCorso ? 'Segui la demo…' : creata ? 'Ricrea demo…' : 'Crea demo…'}
+      </Button>
+      <Button size='sm' variant='outline' onClick={() => setEmail(true)} disabled={inCorso}>
+        {emailFino ? 'Email…' : 'Riaccendi le email…'}
+      </Button>
+    </>
+  );
 
   return (
     <div className='space-y-1 text-xs'>
@@ -56,16 +72,8 @@ const DemoModulo: React.FC<DemoModuloProps> = ({ modulo, nomeModulo, tenant, onF
         </p>
       )}
       {lavoro?.fase === 'errore' && <p className='text-text-warning'>Ultima demo non riuscita: {lavoro.errore}</p>}
-      {isRoot && (
-        <div className='flex flex-wrap gap-2 pt-1'>
-          <Button size='sm' variant='outline' onClick={() => setCrea(true)}>
-            {inCorso ? 'Segui la demo…' : creata ? 'Ricrea demo…' : 'Crea demo…'}
-          </Button>
-          <Button size='sm' variant='outline' onClick={() => setEmail(true)} disabled={inCorso}>
-            {emailFino ? 'Email…' : 'Riaccendi le email…'}
-          </Button>
-        </div>
-      )}
+      {pulsanti &&
+        (azioniIn === undefined ? <div className='flex flex-wrap gap-2 pt-1'>{pulsanti}</div> : azioniIn && createPortal(pulsanti, azioniIn))}
       <CreaDemoModal isOpen={crea} onClose={() => setCrea(false)} modulo={modulo} nomeModulo={nomeModulo} tenant={tenant} stato={stato} ricarica={ricarica} />
       <EmailDemoModal
         isOpen={email}

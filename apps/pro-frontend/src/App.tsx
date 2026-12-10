@@ -40,6 +40,7 @@ const AccountPage = lazy(() => import('./features/sistema').then(m => ({ default
 const SessioniPage = lazy(() => import('./features/sistema').then(m => ({ default: m.SessioniPage })));
 const AssistenzePage = lazy(() => import('./features/sistema').then(m => ({ default: m.AssistenzePage })));
 const ArchivioLogPage = lazy(() => import('./features/sistema').then(m => ({ default: m.ArchivioLogPage })));
+const SituazioneModuloPage = lazy(() => import('./features/sistema').then(m => ({ default: m.SituazioneModuloPage })));
 const RuoliPage = lazy(() => import('./features/sistema').then(m => ({ default: m.RuoliPage })));
 const LogsPage = lazy(() => import('./features/sistema').then(m => ({ default: m.LogsPage })));
 const InfoPage = lazy(() => import('./features/sistema').then(m => ({ default: m.InfoPage })));
@@ -231,6 +232,15 @@ const App: React.FC = () => {
                                   element={
                                     <PrivateRoute requiredPermission='*'>
                                       <ModuliPage />
+                                    </PrivateRoute>
+                                  }
+                                />
+                                {/* Situazione di un modulo presso i clienti: chi lo usa, fino a quando, promemoria */}
+                                <Route
+                                  path={ROUTES.SISTEMA_MODULO_SITUAZIONE}
+                                  element={
+                                    <PrivateRoute requiredPermission='sistema.moduli'>
+                                      <SituazioneModuloPage />
                                     </PrivateRoute>
                                   }
                                 />

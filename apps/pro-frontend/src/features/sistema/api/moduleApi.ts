@@ -18,6 +18,7 @@ import type {
   CatalogModuleInput,
   TenantModules,
 } from '../types/modules';
+import type { SituazioneModulo } from '../types/situazioneModulo';
 
 const CATALOG = '/auth/modules';
 const tenantModules = (tenantId: number) => `/auth/tenants/${tenantId}/modules`;
@@ -74,3 +75,10 @@ export const updateActivation = (
       json('PUT', input)
     )
   );
+
+// ---------------------------------------------------------------------------
+// Situazione di un modulo presso i clienti (sistema.moduli)
+// ---------------------------------------------------------------------------
+
+export const getSituazioneModulo = (key: string): Promise<SituazioneModulo> =>
+  data(apiFetch<ApiResponse<SituazioneModulo>>(`${CATALOG}/${encodeURIComponent(key)}/attivazioni`));

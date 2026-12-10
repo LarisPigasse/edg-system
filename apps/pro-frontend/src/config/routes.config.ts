@@ -20,6 +20,7 @@ export const ROUTES = {
   SISTEMA_TENANT: '/sistema/tenant',
   SISTEMA_TENANT_SCHEDA: '/sistema/tenant/:id', // scheda del tenant (ADR117 fase 6): usare schedaTenant(id)
   SISTEMA_MODULI: '/sistema/moduli', // catalogo moduli, solo root (ADR048)
+  SISTEMA_MODULO_SITUAZIONE: '/sistema/moduli/:key/situazione', // chi usa il modulo e come: usare situazioneModulo(key)
   SISTEMA_LIBRERIE: '/sistema/librerie', // librerie dei moduli in sola lettura (ADR117 fase 7): la prima
   SISTEMA_LIBRERIA: '/sistema/librerie/:modulo', // la libreria di un modulo: usare libreriaModulo(chiave)
   SISTEMA_ACCOUNT: '/sistema/account',
@@ -54,6 +55,7 @@ export const ROUTES = {
 
 /** L'indirizzo della scheda di un tenant */
 export const schedaTenant = (id: number): string => ROUTES.SISTEMA_TENANT_SCHEDA.replace(':id', String(id));
+export const situazioneModulo = (key: string): string => ROUTES.SISTEMA_MODULO_SITUAZIONE.replace(':key', encodeURIComponent(key));
 
 /** L'indirizzo della libreria di un modulo (es. 'vigilo') */
 export const libreriaModulo = (modulo: string): string => ROUTES.SISTEMA_LIBRERIA.replace(':modulo', encodeURIComponent(modulo));
