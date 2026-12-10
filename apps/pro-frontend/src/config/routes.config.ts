@@ -27,6 +27,7 @@ export const ROUTES = {
   SISTEMA_ASSISTENZE: '/sistema/assistenze', // accesso assistito (ADR085)
   SISTEMA_RUOLI: '/sistema/ruoli',
   SISTEMA_LOGS: '/sistema/logs',
+  SISTEMA_LOGS_ARCHIVIO: '/sistema/logs/archivio', // archivio dei log (ADR137), solo root
   SISTEMA_INFO: '/sistema/info',
 
   // Strumenti di sviluppo del design system (nascosti in produzione)

@@ -43,3 +43,18 @@ export interface AperturaAssistenza {
   codiceValidoSecondi: number;
   sessione: Assistenza;
 }
+
+/** Le scelte dei filtri dell'elenco: tenant e operatori che compaiono negli accessi */
+export interface FiltriAssistenze {
+  tenant: { id: number; nome: string }[];
+  operatori: { id: number; nome: string; email: string }[];
+}
+
+/** I filtri dell'elenco degli accessi assistiti */
+export interface FiltroElencoAssistenze {
+  tenantId?: number;
+  operatoreId?: number;
+  /** Solo quelli iniziati negli ultimi N giorni */
+  giorni?: number;
+  limit?: number;
+}

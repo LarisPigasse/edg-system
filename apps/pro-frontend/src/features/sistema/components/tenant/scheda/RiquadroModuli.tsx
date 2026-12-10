@@ -2,7 +2,9 @@
 //
 // Scheda del tenant (ADR117 fase 6) › Moduli: i moduli attivati, con stato,
 // periodo in parole e, per quelli che espongono i dati del tenant (fase 3), che
-// cosa c'è dentro in una riga. "Gestisci" apre la finestra Moduli di sempre.
+// cosa c'è dentro in una riga; per quelli che inviano da soli, se le email
+// partono (root le sospende o le riprende, 2026-12-10). "Gestisci" apre la
+// finestra Moduli di sempre.
 import React, { useEffect } from 'react';
 import { Badge, Button, Riquadro, Skeleton } from '@edg/ui';
 
@@ -13,7 +15,7 @@ import type { TenantModuleView } from '../../../types/modules';
 import { descriviAttivazione } from '../../../utils/attivazioni';
 import { dettagliRiepilogo, vociDati } from '../../../utils/datiModuli';
 import { ACTIVATION_STATUS } from '../../../utils/moduleFormat';
-import { moduleDatiDef } from '../../module-data';
+import { InviiModulo, moduleDatiDef } from '../../module-data';
 
 /** Voci dei dati per riga: le altre diventano "e altro" */
 const MAX_VOCI = 3;
@@ -26,22 +28,27 @@ interface Props {
 }
 
 /** Che cosa c'è nel modulo, in una riga (solo moduli del registro dei dati) */
-const RigaDati: React.FC<{ modulo: string; idTenant: number }> = ({ modulo, idTenant }) => {
+const RigaDati: React.FC<{ modulo: string; idTenant: number; children?: React.ReactNode }> = ({ modulo, idTenant, children }) => {
   const { riepilogo, errore } = useDatiModulo(modulo, idTenant);
   if (errore) return <p className='text-xs text-text-warning'>Dati non disponibili: {errore}</p>;
   if (!riepilogo) return <p className='text-xs text-text-secondary'>Dati: lettura…</p>;
   const righe = riepilogo.dati.reduce((a, r) => a + r.righe, 0);
   return (
-    <p className='text-xs text-text-primary'>
-      <span className='text-text-secondary'>Dati: </span>
-      {righe > 0 ? vociDati(riepilogo.dati, { max: MAX_VOCI, accanto: dettagliRiepilogo(riepilogo) }) : 'nessuno'}
-      {!riepilogo.avviato && <span className='text-text-secondary'> · non avviato</span>}
-    </p>
+    <>
+      <p className='text-xs text-text-primary'>
+        <span className='text-text-secondary'>Dati: </span>
+        {righe > 0 ? vociDati(riepilogo.dati, { max: MAX_VOCI, accanto: dettagliRiepilogo(riepilogo) }) : 'nessuno'}
+        {!riepilogo.avviato && <span className='text-text-secondary'> · non avviato</span>}
+      </p>
+      {/* gli invii automatici: solo a modulo avviato */}
+      {riepilogo.avviato && children}
+    </>
   );
 };
 
-const RigaModulo: React.FC<{ v: TenantModuleView; idTenant: number }> = ({ v, idTenant }) => {
+const RigaModulo: React.FC<{ v: TenantModuleView; tenant: Tenant }> = ({ v, tenant }) => {
   const stato = v.activation ? ACTIVATION_STATUS[v.activation.status] : null;
+  const def = moduleDatiDef(v.module.key);
   return (
     <li className='space-y-1 py-3 first:pt-0 last:pb-0'>
       <div className='flex flex-wrap items-center gap-x-2 gap-y-1'>
@@ -50,7 +57,11 @@ const RigaModulo: React.FC<{ v: TenantModuleView; idTenant: number }> = ({ v, id
         {v.inForce && <span className='text-xs text-text-success'>● in vigore</span>}
       </div>
       <p className='text-sm text-text-secondary'>{descriviAttivazione(v)}</p>
-      {moduleDatiDef(v.module.key) && <RigaDati modulo={v.module.key} idTenant={idTenant} />}
+      {def && (
+        <RigaDati modulo={v.module.key} idTenant={tenant.id}>
+          {def.invii && <InviiModulo modulo={v.module.key} nomeModulo={v.module.name} idTenant={tenant.id} nomeTenant={tenant.name} />}
+        </RigaDati>
+      )}
     </li>
   );
 };
@@ -86,7 +97,7 @@ const RiquadroModuli: React.FC<Props> = ({ tenant, versione, onGestisci }) => {
       ) : (
         <ul className='divide-y divide-border-thin'>
           {attivati.map(v => (
-            <RigaModulo key={v.module.key} v={v} idTenant={tenant.id} />
+            <RigaModulo key={v.module.key} v={v} tenant={tenant} />
           ))}
         </ul>
       )}

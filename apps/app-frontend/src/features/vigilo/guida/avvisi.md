@@ -25,6 +25,9 @@ Con **Le urgenti arrivano subito** le scadute e l'ultimo giorno di tolleranza ti
 
 Le email arrivano all'indirizzo del tuo account.
 
+> [!nota] Email sospese
+> Se in cima alla pagina compare **Email degli avvisi sospese**, per ora non parte nessuna email: né i riepiloghi né quelle subito. Gli avvisi li trovi comunque qui e nella campanella. Le sospende l'amministratore dell'azienda (le riprende lui, da **Configurazione**) oppure EDG (rivolgiti all'assistenza).
+
 ## Scegliere di che cosa essere avvisato
 
 Ciò che ti riguarda direttamente arriva sempre: le tue scadenze, i mezzi assegnati a te, i soggetti di cui sei referente.

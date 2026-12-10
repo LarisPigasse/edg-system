@@ -4,13 +4,15 @@
 // ruolo, chi amministra e l'ultimo accesso. "Vedi tutti" apre la pagina Account
 // già filtrata sul tenant (?tenantId=). Si leggono fino a LIMITE_ACCOUNT
 // account: oltre, il totale resta giusto (dalla paginazione) e il resto è
-// calcolato sui primi.
+// calcolato sui primi. Per un cliente, accanto agli attivi il suo limite (ADR136):
+// quello del tenant o il predefinito; in arancio se gli attivi lo superano
+// (account creati da EDG, o limite abbassato dopo).
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Alert, Badge, Button, Riquadro, Skeleton, relativeTime } from '@edg/ui';
 
 import { ROUTES } from '../../../../../config';
-import { authApi } from '../../../api/authApi';
+import { authApi, leggiLimitiAccount } from '../../../api/authApi';
 import type { Account, Tenant } from '../../../types';
 
 /** Account letti per il riepilogo (massimo del backend: 100) */
@@ -28,6 +30,15 @@ const RiquadroAccount: React.FC<Props> = ({ tenant }) => {
   const [account, setAccount] = useState<Account[] | null>(null);
   const [totale, setTotale] = useState(0);
   const [errore, setErrore] = useState<string | null>(null);
+  const [predefinito, setPredefinito] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (tenant.isSystem) return;
+    leggiLimitiAccount()
+      .then(l => setPredefinito(l.accountPerCliente))
+      .catch(() => setPredefinito(null));
+  }, [tenant.isSystem]);
+  const limite = tenant.isSystem ? null : (tenant.maxAccounts ?? predefinito);
 
   useEffect(() => {
     let vivo = true;
@@ -57,7 +68,7 @@ const RiquadroAccount: React.FC<Props> = ({ tenant }) => {
     <Riquadro
       titolo='Account'
       conteggio={account ? totale : undefined}
-      accanto={account ? `${attivi.length} attivi` : undefined}
+      accanto={account ? (limite !== null ? `${attivi.length} di ${limite} attivi` : `${attivi.length} attivi`) : undefined}
       azioni={
         <Button size='sm' variant='outline' onClick={() => navigate(`${ROUTES.SISTEMA_ACCOUNT}?tenantId=${tenant.id}`)}>
           Vedi tutti
@@ -72,6 +83,13 @@ const RiquadroAccount: React.FC<Props> = ({ tenant }) => {
         <p className='text-sm text-text-secondary'>Nessun account in questo tenant.</p>
       ) : (
         <div className='space-y-3 text-sm'>
+          {limite !== null && (
+            <p className={attivi.length > limite ? 'text-text-warning' : 'text-xs text-text-secondary'}>
+              {attivi.length > limite
+                ? `Oltre il limite del cliente (${limite}): non può aggiungere account finché gli attivi non scendono sotto il limite.`
+                : `Il cliente può avere al massimo ${limite} account attivi${tenant.maxAccounts == null ? ' (predefinito)' : ''}: si cambia con Modifica.`}
+            </p>
+          )}
           <div className='flex flex-wrap items-center gap-2'>
             {Object.entries(perRuolo)
               .sort((a, b) => b[1] - a[1])

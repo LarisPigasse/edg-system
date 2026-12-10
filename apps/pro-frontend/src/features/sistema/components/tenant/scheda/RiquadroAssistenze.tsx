@@ -1,20 +1,19 @@
 // src/features/sistema/components/tenant/scheda/RiquadroAssistenze.tsx
 //
 // Scheda del tenant (ADR117 fase 6) › Accessi assistiti: gli ultimi
-// ULTIMI_ACCESSI ingressi del personale EDG in questo tenant (chi, quando, come,
-// perché, com'è finita). "Tutti" apre la pagina degli accessi assistiti.
+// ULTIMI_ACCESSI_SCHEDA ingressi del personale EDG in questo tenant (chi, quando,
+// come, perché, com'è finita). "Tutti" apre la pagina degli accessi assistiti
+// già filtrata sul tenant, su tutto l'archivio.
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Alert, Badge, Button, Riquadro, Skeleton } from '@edg/ui';
 
 import { ROUTES } from '../../../../../config';
 import { assistenzaApi } from '../../../api/assistenzaApi';
+import { PERIODO_TUTTO, ULTIMI_ACCESSI_SCHEDA as ULTIMI_ACCESSI } from '../../../constants/assistenze';
 import type { Tenant } from '../../../types';
 import type { Assistenza, StatoAssistenza } from '../../../types/assistenza';
 import { MODO_LABEL, STATO_LABEL, formatDataOra } from '../../../utils/assistenza';
-
-/** Quanti accessi mostrare nel riquadro */
-const ULTIMI_ACCESSI = 8;
 
 const BADGE: Record<StatoAssistenza, 'success' | 'default' | 'warning'> = {
   aperta: 'success',
@@ -52,9 +51,15 @@ const RiquadroAssistenze: React.FC<Props> = ({ tenant, versione }) => {
       titolo='Accessi assistiti'
       accanto={righe ? (aperte > 0 ? `${aperte} ${aperte === 1 ? 'aperto' : 'aperti'} adesso` : `ultimi ${ULTIMI_ACCESSI}`) : undefined}
       azioni={
-        <Button size='sm' variant='outline' onClick={() => navigate(ROUTES.SISTEMA_ASSISTENZE)}>
-          Tutti
-        </Button>
+        righe && righe.length > 0 ? (
+          <Button
+            size='sm'
+            variant='outline'
+            onClick={() => navigate(`${ROUTES.SISTEMA_ASSISTENZE}?tenantId=${tenant.id}&giorni=${PERIODO_TUTTO}`)}
+          >
+            Tutti
+          </Button>
+        ) : undefined
       }
     >
       {errore ? (

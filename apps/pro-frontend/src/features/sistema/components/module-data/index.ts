@@ -2,4 +2,5 @@
 export { default as DatiModulo } from './DatiModulo';
 export { default as EliminaDatiModal } from './EliminaDatiModal';
 export { default as DemoModulo } from './DemoModulo';
+export { default as InviiModulo } from './InviiModulo';
 export { MODULE_DATI, moduleDatiDef, type ModuleDatiDef } from './registry';

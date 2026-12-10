@@ -16,7 +16,7 @@ La piattaforma EDG raccoglie i moduli che la tua azienda usa. Qui trovi come ent
 3. Apri il collegamento e scegli la nuova password due volte. I requisiti sono in [Cambiare la password](guida:piattaforma/account#cambiare-la-password).
 4. Torna alla pagina d'accesso ed entra con la nuova password.
 
-Se l'email non arriva, guarda anche nella posta indesiderata, poi chiedi all'amministratore della tua azienda.
+Se l'email non arriva, guarda anche nella posta indesiderata. Altrimenti chiedi all'amministratore della tua azienda: può darti lui una nuova password, da **Persone e accessi**.
 
 ## Aprire un modulo dalla home
 

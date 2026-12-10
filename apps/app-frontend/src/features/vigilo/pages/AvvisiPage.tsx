@@ -10,6 +10,7 @@ import { useSearchParams } from 'react-router-dom';
 import { PageHeader, Tabs, type TabItem } from '@edg/ui';
 
 import { ElencoAvvisi } from '../components/avvisi/ElencoAvvisi';
+import { EmailSospese } from '../components/EmailSospese';
 import PreferenzeVigilo from '../components/avvisi/PreferenzeVigilo';
 import { useMieiAvvisi } from '../hooks/useMieiAvvisi';
 
@@ -57,6 +58,7 @@ const AvvisiPage: React.FC = () => {
         onRefresh={() => void elenco.ricarica()}
         isLoading={elenco.caricamento}
       />
+      <EmailSospese />
       <Tabs items={schede} defaultTab={iniziale} onTabChange={cambiaScheda} />
     </div>
   );

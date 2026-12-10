@@ -1,7 +1,10 @@
 // src/features/sistema/pages/LogsPage.tsx
 import React, { useCallback, useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { PageHeader, Table, Badge, StatTile, useMediaQuery, useToast, type TableColumn, type SelectOption } from '@edg/ui';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useAuth } from '@edg/auth';
+import { Archive, Button, PageHeader, Table, Badge, StatTile, useMediaQuery, useToast, type TableColumn, type SelectOption } from '@edg/ui';
+
+import { ROUTES } from '../../../config';
 
 import { cercaLogs, getLogStatistiche, getLogUtenti } from '../api/logsApi';
 import LogFilters, { EMPTY_LOG_FILTERS, type LogFiltersValue } from '../components/LogFilters';
@@ -37,6 +40,8 @@ const TABELLA_LARGA = '(min-width: 1280px)';
 
 const LogsPage: React.FC = () => {
   const toast = useToast();
+  const navigate = useNavigate();
+  const { isRoot } = useAuth();
   const { tenants, getTenantName } = useTenantDirectory();
   const { getAccount } = useAccountDirectory();
   const { getShortLabel: getEntityLabel } = useEntityDirectory();
@@ -243,13 +248,21 @@ const LogsPage: React.FC = () => {
         onRefresh={handleRefresh}
         isLoading={isLoading}
         actions={
-          stats && (
-            <>
-              <StatTile value={stats.total} label='Eventi' />
-              <StatTile value={stats.criticalEvents} label='Critici' tone={stats.criticalEvents > 0 ? 'danger' : 'default'} />
-              <StatTile value={stats.lastHourEvents} label='Ultima ora' tone='warning' />
-            </>
-          )
+          <>
+            {stats && (
+              <>
+                <StatTile value={stats.total} label='Eventi' />
+                <StatTile value={stats.criticalEvents} label='Critici' tone={stats.criticalEvents > 0 ? 'danger' : 'default'} />
+                <StatTile value={stats.lastHourEvents} label='Ultima ora' tone='warning' />
+              </>
+            )}
+            {/* archivio dei log (ADR137): solo root */}
+            {isRoot && (
+              <Button size='sm' variant='outline' leftIcon={<Archive className='h-4 w-4' />} onClick={() => navigate(ROUTES.SISTEMA_LOGS_ARCHIVIO)}>
+                Archivio
+              </Button>
+            )}
+          </>
         }
       />
 

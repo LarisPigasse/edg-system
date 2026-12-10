@@ -7,6 +7,7 @@ import { apiFetch } from '@edg/auth';
 import { moduleDatiDef } from '../components/module-data/registry';
 import type { ApiResponse } from '../../../shared/types/api';
 import type { EsitoEliminazione, ModoEliminazione, RiepilogoDati } from '../types/datiModuli';
+import type { StatoInvii } from '../types/invii';
 
 const percorso = (modulo: string, idTenant: number): string => {
   const def = moduleDatiDef(modulo);
@@ -25,4 +26,21 @@ export async function eliminaDatiModulo(modulo: string, idTenant: number, modo: 
     body: JSON.stringify({ modo, conferma: idTenant }),
   });
   return r.data as EsitoEliminazione;
+}
+
+const percorsoInvii = (modulo: string, idTenant: number): string => {
+  const def = moduleDatiDef(modulo);
+  if (!def?.invii) throw new Error(`Il modulo ${modulo} non invia niente da solo`);
+  return def.invii(idTenant);
+};
+
+/** Invii automatici del modulo nel tenant: partono? sospesi da chi? */
+export async function leggiInviiModulo(modulo: string, idTenant: number): Promise<StatoInvii> {
+  return (await apiFetch<ApiResponse<StatoInvii>>(percorsoInvii(modulo, idTenant))).data as StatoInvii;
+}
+
+/** Solo root: sospende o riprende la parte di EDG */
+export async function cambiaInviiModulo(modulo: string, idTenant: number, sospese: boolean): Promise<StatoInvii> {
+  const r = await apiFetch<ApiResponse<StatoInvii>>(percorsoInvii(modulo, idTenant), { method: 'PATCH', body: JSON.stringify({ sospese }) });
+  return r.data as StatoInvii;
 }

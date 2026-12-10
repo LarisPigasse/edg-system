@@ -39,6 +39,7 @@ const LibreriePage = lazy(() => import('./features/sistema').then(m => ({ defaul
 const AccountPage = lazy(() => import('./features/sistema').then(m => ({ default: m.AccountPage })));
 const SessioniPage = lazy(() => import('./features/sistema').then(m => ({ default: m.SessioniPage })));
 const AssistenzePage = lazy(() => import('./features/sistema').then(m => ({ default: m.AssistenzePage })));
+const ArchivioLogPage = lazy(() => import('./features/sistema').then(m => ({ default: m.ArchivioLogPage })));
 const RuoliPage = lazy(() => import('./features/sistema').then(m => ({ default: m.RuoliPage })));
 const LogsPage = lazy(() => import('./features/sistema').then(m => ({ default: m.LogsPage })));
 const InfoPage = lazy(() => import('./features/sistema').then(m => ({ default: m.InfoPage })));
@@ -283,6 +284,15 @@ const App: React.FC = () => {
                                   element={
                                     <PrivateRoute requiredPermission='sistema.logs'>
                                       <LogsPage />
+                                    </PrivateRoute>
+                                  }
+                                />
+                                {/* Archivio dei log (ADR137): solo root, come in log-service */}
+                                <Route
+                                  path={ROUTES.SISTEMA_LOGS_ARCHIVIO}
+                                  element={
+                                    <PrivateRoute requiredPermission='*'>
+                                      <ArchivioLogPage />
                                     </PrivateRoute>
                                   }
                                 />

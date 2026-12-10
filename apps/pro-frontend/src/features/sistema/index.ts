@@ -8,4 +8,5 @@ export { default as SessioniPage } from './pages/SessioniPage';
 export { default as AssistenzePage } from './pages/AssistenzePage';
 export { default as RuoliPage } from './pages/RuoliPage';
 export { default as LogsPage } from './pages/LogsPage';
+export { default as ArchivioLogPage } from './pages/ArchivioLogPage';
 export { default as InfoPage } from './pages/InfoPage';

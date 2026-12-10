@@ -5,11 +5,13 @@
 // quindi i clienti già collegati ad altri tenant non si propongono. Usato
 // anche da Anagrafiche ("Crea tenant"), con i valori iniziali precompilati.
 import React, { useEffect, useMemo, useState } from 'react';
-import { Modal, Button, Input, Select, Switch, Shield, type SelectOption } from '@edg/ui';
+import { ConfirmModal, Modal, Button, Input, Select, Switch, Shield, type SelectOption } from '@edg/ui';
 
 import { TENANT_LOCALE_OPTIONS } from '../types';
 import type { Tenant, TenantInput } from '../types';
 import { useEdgClienti } from '../api/useEdgClienti';
+import { leggiLimitiAccount, type LimitiAccount } from '../api/authApi';
+import { useConservazioneLog } from '../hooks/useConservazioneLog';
 
 interface TenantFormModalProps {
   isOpen: boolean;
@@ -30,6 +32,8 @@ const EMPTY_FORM: TenantInput = {
   name: '',
   slug: '',
   clienteUuid: null,
+  maxAccounts: null,
+  logGiorni: null,
   defaultLocale: 'it',
   isActive: true,
 };
@@ -51,6 +55,22 @@ const TenantFormModal: React.FC<TenantFormModalProps> = ({
   const { clienti, isLoading: clientiLoading, settoreOfCliente } = useEdgClienti(isOpen && !isSystemTenant);
   // Il settore sta sul cliente (ADR059): qui si mostra soltanto
   const settore = settoreOfCliente(form.clienteUuid);
+  // ADR136: il limite di account del cliente; vuoto = il predefinito del servizio
+  const [limiti, setLimiti] = useState<LimitiAccount | null>(null);
+  const [maxTesto, setMaxTesto] = useState('');
+  useEffect(() => {
+    if (isOpen && !isSystemTenant) leggiLimitiAccount().then(setLimiti).catch(() => setLimiti(null));
+  }, [isOpen, isSystemTenant]);
+  const maxNumero = maxTesto.trim() === '' ? null : Number(maxTesto);
+  const erroreMax =
+    maxNumero !== null && limiti && (!Number.isInteger(maxNumero) || maxNumero < limiti.minimo || maxNumero > limiti.massimo)
+      ? `Intero da ${limiti.minimo} a ${limiti.massimo}, o vuoto`
+      : undefined;
+  // ADR137: per quanti giorni i log restano nel database; abbassarlo chiede conferma
+  const log = useConservazioneLog(isOpen, item?.id ?? null, item?.logGiorni);
+  const [confermaLog, setConfermaLog] = useState(false);
+  const daSalvare = (): TenantInput => ({ ...form, ...(isSystemTenant ? {} : { maxAccounts: maxNumero }), logGiorni: log.valore });
+  const salva = () => (log.daArchiviare > 0 ? setConfermaLog(true) : void onSave(daSalvare()));
 
   // Clienti proponibili: non collegati ad altri tenant e attivi; quello già
   // scelto resta comunque visibile, anche se nel frattempo disattivato
@@ -75,11 +95,13 @@ const TenantFormModal: React.FC<TenantFormModalProps> = ({
             name: item.name,
             slug: item.slug,
             clienteUuid: item.clienteUuid ?? null,
+            maxAccounts: item.maxAccounts ?? null,
             defaultLocale: item.defaultLocale,
             isActive: item.isActive,
           }
         : { ...EMPTY_FORM, ...initial }
     );
+    setMaxTesto(item?.maxAccounts != null ? String(item.maxAccounts) : '');
   }, [isOpen, item, initial]);
 
   return (
@@ -93,7 +115,13 @@ const TenantFormModal: React.FC<TenantFormModalProps> = ({
           <Button variant='outline' onClick={onClose} disabled={isSaving}>
             Annulla
           </Button>
-          <Button variant='primary' onClick={() => onSave(form)} isLoading={isSaving} loadingText='Salvataggio...'>
+          <Button
+            variant='primary'
+            onClick={salva}
+            disabled={!!erroreMax || !!log.errore}
+            isLoading={isSaving}
+            loadingText='Salvataggio...'
+          >
             Salva
           </Button>
         </div>
@@ -140,19 +168,62 @@ const TenantFormModal: React.FC<TenantFormModalProps> = ({
             }
           />
         )}
-        <Select
-          label='Lingua di default'
-          options={[...TENANT_LOCALE_OPTIONS]}
-          value={form.defaultLocale ?? 'it'}
-          onValueChange={v => setForm(f => ({ ...f, defaultLocale: v }))}
-        />
-        <Switch
-          label='Attivo'
-          checked={form.isActive ?? true}
-          onCheckedChange={v => setForm(f => ({ ...f, isActive: v }))}
-          disabled={isSystemTenant}
-        />
+        {/* lingua, limite di account, conservazione dei log e stato a due a due: meno altezza */}
+        <div className='grid items-end gap-4 sm:grid-cols-2'>
+          <Select
+            label='Lingua di default'
+            options={[...TENANT_LOCALE_OPTIONS]}
+            value={form.defaultLocale ?? 'it'}
+            onValueChange={v => setForm(f => ({ ...f, defaultLocale: v }))}
+          />
+          {!isSystemTenant && (
+            <Input
+              label='Account massimi'
+              type='number'
+              inputMode='numeric'
+              min={limiti?.minimo}
+              max={limiti?.massimo}
+              value={maxTesto}
+              onChange={e => setMaxTesto(e.target.value)}
+              error={erroreMax}
+              helperText={erroreMax ? undefined : limiti ? `Vuoto = ${limiti.accountPerCliente} (predefinito)` : 'Vuoto = il predefinito'}
+            />
+          )}
+          <Input
+            label='Log conservati (giorni)'
+            type='number'
+            inputMode='numeric'
+            min={log.limiti?.minimo}
+            max={log.limiti?.massimo}
+            value={log.testo}
+            onChange={e => log.setTesto(e.target.value)}
+            error={log.errore}
+            helperText={log.aiuto}
+          />
+          {/* allineato al campo accanto, sopra il suo testo d'aiuto */}
+          <div className='pb-6'>
+            <Switch
+              label='Attivo'
+              checked={form.isActive ?? true}
+              onCheckedChange={v => setForm(f => ({ ...f, isActive: v }))}
+              disabled={isSystemTenant}
+            />
+          </div>
+        </div>
       </div>
+
+      <ConfirmModal
+        isOpen={confermaLog}
+        onClose={() => setConfermaLog(false)}
+        onConfirm={() => {
+          setConfermaLog(false);
+          void onSave(daSalvare());
+        }}
+        title='Conservare i log per meno giorni?'
+        message={`Al prossimo giro di archiviazione${log.quando ? ` (${new Date(log.quando).toLocaleDateString('it-IT', { day: 'numeric', month: 'long' })})` : ''} circa ${new Intl.NumberFormat('it-IT').format(log.daArchiviare)} eventi di questo tenant passeranno nell'archivio: non si vedranno più in Logs né nelle Attività del cliente, ma restano nei file dell'archivio finché root non li elimina.`}
+        confirmText='Salva'
+        variant='warning'
+      />
     </Modal>
   );
 };

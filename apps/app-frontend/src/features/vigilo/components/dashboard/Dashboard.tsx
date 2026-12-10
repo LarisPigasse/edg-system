@@ -20,6 +20,7 @@ import { leggiSedi } from '../../api/soggetti';
 import type { VistaDashboard } from '../../types/dashboard';
 import type { ProfiloVigilo } from '../../types/io';
 import type { RiferimentoSoggetto } from '../../types/scadenze';
+import { EmailSospese } from '../EmailSospese';
 import { PannelloScadenza } from '../scadenza/PannelloScadenza';
 import { BarraVista } from './BarraVista';
 import { DaFare } from './DaFare';
@@ -75,6 +76,8 @@ export const Dashboard: React.FC<{ profilo: ProfiloVigilo }> = ({ profilo }) => 
         onRefresh={d.ricarica}
         isLoading={d.caricamento}
       />
+
+      <EmailSospese />
 
       {!vuota && <BarraVista conSpese={profilo.capacita.costi} vista={vista} onVista={setVista} testo={d.testo} onTesto={d.setTesto} />}
 

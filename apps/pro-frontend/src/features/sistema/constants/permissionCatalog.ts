@@ -130,6 +130,7 @@ export const PERMISSION_CATALOG: PermissionModuleDef[] = [
     actions: [
       { value: 'assistenze', label: "Accessi dell'assistenza EDG" },
       { value: 'attivita', label: 'Attività del proprio spazio' }, // ADR133
+      { value: 'persone', label: 'Persone e accessi' }, // ADR136: gli account del proprio tenant
     ],
   },
 ];

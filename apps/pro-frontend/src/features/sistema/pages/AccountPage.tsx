@@ -35,7 +35,7 @@ import { roleLabel } from '../constants/roleLabels';
 import { useEntityCrud, type StatusFilter } from '../../../shared/hooks/useEntityCrud';
 import { useDebouncedValue } from '../../../shared/hooks/useDebouncedValue';
 import { STATUS_FILTER_OPTIONS } from '../../../shared/constants';
-import { ACCOUNT_TYPE_OPTIONS } from '../types';
+import { creatoDa, creatoDaTesto, dataCreazione } from '../utils/creatoDa';
 import type { Account, AccountInput, Tenant } from '../types';
 import type { ApiResponse } from '../../../shared/types/api';
 
@@ -195,8 +195,6 @@ const AccountPage: React.FC = () => {
     }
   };
 
-  const accountTypeLabel = (value: string): string => ACCOUNT_TYPE_OPTIONS.find(o => o.value === value)?.label ?? value;
-
   // "Bloccato" e' uno stato distinto da "Disattivo": stessa disattivazione,
   // ma con motivo/durata registrati (vedi isAccountBlocked). Un unico punto
   // di verita' per tabella, PDF e scelta delle azioni riga.
@@ -211,10 +209,26 @@ const AccountPage: React.FC = () => {
   const columns: TableColumn<Account>[] = [
     { header: 'Nome', accessor: nomeAccount },
     { header: 'Email', accessor: 'email', sortable: true },
-    { header: 'Tipo', accessor: item => accountTypeLabel(item.accountType) },
     { header: 'Tenant', accessor: item => item.tenant?.name ?? '—' },
     { header: 'Ruolo', accessor: item => (item.role?.name ? roleLabel(item.role.name) : '—') },
     { header: 'Collegato a', accessor: item => getEntityLabel(item.accountType, item.entityId) ?? '—' },
+    {
+      // al posto di "Tipo" (operatore o cliente si capisce dal tenant): chi l'ha creato, da dove e quando
+      header: 'Creato da',
+      accessor: item => {
+        const c = creatoDa(item);
+        // non registrato (seed o prima del 2026-12-09): solo la data
+        if (!c) return <span className='text-text-secondary'>{dataCreazione(item)}</span>;
+        return (
+          <div>
+            <div className='text-text-primary' title={item.creatoDa?.email}>
+              {c.chi}
+            </div>
+            <div className='text-xs text-text-secondary'>{[c.dove, dataCreazione(item)].filter(Boolean).join(' · ')}</div>
+          </div>
+        );
+      },
+    },
     {
       header: 'Stato',
       accessor: item => {
@@ -232,10 +246,10 @@ const AccountPage: React.FC = () => {
       columns: [
         { header: 'Nome', accessor: nomeAccount },
         { header: 'Email', accessor: item => item.email },
-        { header: 'Tipo', accessor: item => accountTypeLabel(item.accountType) },
         { header: 'Tenant', accessor: item => item.tenant?.name ?? '—' },
         { header: 'Ruolo', accessor: item => (item.role?.name ? roleLabel(item.role.name) : '—') },
         { header: 'Collegato a', accessor: item => getEntityLabel(item.accountType, item.entityId) ?? '—' },
+        { header: 'Creato da', accessor: creatoDaTesto },
         { header: 'Stato', accessor: item => accountStatusLabel(item) },
       ],
       data: items,

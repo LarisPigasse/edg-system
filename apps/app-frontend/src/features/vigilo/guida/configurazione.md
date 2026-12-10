@@ -68,6 +68,20 @@ Nella riga **Avvisi** premi **Modifica**:
 
 Ognuno sceglie poi come riceverli nelle sue preferenze.
 
+## Sospendere le email degli avvisi
+
+Per fermare tutte le email di Vigilo, per esempio durante le prove o un riordino dei dati, nella riga **Email** premi **Sospendi** e conferma.
+
+- Gli avvisi continuano a comparire nell'app e nella campanella.
+- Non parte nessuna email a nessuno: né i riepiloghi né quelle subito.
+- Le email che nel frattempo sarebbero partite **non vengono mandate nemmeno dopo**: alla ripresa non arriva una valanga di avvisi vecchi.
+- Restano sospese finché non premi **Riprendi**. Intanto la Dashboard e la pagina Avvisi lo ricordano a tutti.
+
+> [!attenzione] Sospese da EDG
+> Se la riga dice **sospese da EDG**, le ha fermate EDG e non si riprendono da qui: rivolgiti all'assistenza.
+
+Sospensione e ripresa compaiono nelle [Attività](guida:piattaforma/attivita).
+
 ## Regole degli interventi
 
 Nella riga **Interventi** premi **Modifica**:

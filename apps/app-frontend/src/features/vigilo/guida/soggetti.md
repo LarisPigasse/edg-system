@@ -72,9 +72,10 @@ Le trovi tutte in **Azioni**. Dopo Sospendi e Archivia, il messaggio in basso of
 
 ## Collegare un account a una persona
 
-Perché un addetto veda dal telefono le sue scadenze e i suoi mezzi, la sua scheda di persona va collegata al suo account:
+Perché un addetto veda dal telefono le sue scadenze e i suoi mezzi, la sua scheda di persona va collegata al suo account.
 
-1. Apri la scheda della persona.
-2. **Azioni › Account collegato**, scegli l'account e salva.
+1. Se la persona non ha ancora un account, l'amministratore della tua azienda lo crea in **Persone e accessi** (menu personale), con il ruolo **Addetto**.
+2. Apri la scheda della persona.
+3. **Azioni › Account collegato**, scegli l'account e salva.
 
 Ogni account si collega a una persona sola. Con **Nessuno** il collegamento si toglie.

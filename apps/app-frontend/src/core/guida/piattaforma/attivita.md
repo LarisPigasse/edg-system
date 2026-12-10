@@ -4,11 +4,13 @@ Se sei l'amministratore della tua azienda, la pagina **Attività** ti mostra chi
 
 Ogni riga dice **quando**, **chi**, il **tipo** e **che cosa** è successo, dalla più recente. I tipi sono tre:
 
-- **Modifiche**: dati aggiunti, cambiati o eliminati nei moduli (per esempio "Scadenza modificata: Revisione · Furgone 01");
+- **Modifiche**: dati aggiunti, cambiati o eliminati nei moduli (per esempio "Scadenza modificata: Revisione · Furgone 01") e gli account delle persone creati, modificati, disattivati o eliminati in [Persone e accessi](guida:piattaforma/persone);
 - **Accessi**: ingressi, uscite e ingressi non riusciti delle persone;
 - **Assistenza EDG**: che cosa ha fatto il personale EDG quando è entrato nel vostro spazio (vedi [L'assistenza EDG](guida:piattaforma/assistenza)).
 
 Le semplici consultazioni non ci sono. Le attività registrate non si possono modificare né cancellare.
+
+La pagina mostra le attività degli ultimi mesi, di solito circa un anno e mezzo. Le più vecchie EDG le sposta ogni mese in un archivio: non si vedono più qui, ma restano conservate presso EDG. Se te ne serve una, chiedila all'assistenza.
 
 ## Cercare e filtrare
 

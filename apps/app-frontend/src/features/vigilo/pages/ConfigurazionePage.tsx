@@ -43,6 +43,7 @@ import { tipoDellaScheda, type SchedaControllo } from '../hooks/useModificaContr
 import { useConfigurazione } from '../hooks/useConfigurazione';
 import { useEsportaConfigurazione } from '../hooks/useEsportaConfigurazione';
 import { useInterventi } from '../hooks/useInterventi';
+import { useInvii } from '../hooks/useInvii';
 import { useProfiloVigilo } from '../hooks/useProfiloVigilo';
 import { useRegoleAvvisi } from '../hooks/useRegoleAvvisi';
 import type { EntitaAggiornamento } from '../types/aggiornamenti';
@@ -72,6 +73,9 @@ const ConfigurazionePage: React.FC = () => {
   const navigate = useNavigate();
   const { gruppi, stato, errore, caricamento, ricarica, vuota } = useConfigurazione();
   const regole = useRegoleAvvisi();
+  const invii = useInvii();
+  /** Sospendere chiede conferma; riprendere no */
+  const [confermaSospensione, setConfermaSospensione] = useState(false);
   const esporta = useEsportaConfigurazione();
   const [regoleAperte, setRegoleAperte] = useState(false);
   const interventi = useInterventi();
@@ -193,6 +197,8 @@ const ConfigurazionePage: React.FC = () => {
           stato={stato}
           regole={regole.scheda}
           onModificaRegole={() => setRegoleAperte(true)}
+          invii={invii.stato}
+          onCambiaInvii={puoConfigurare ? sospese => (sospese ? setConfermaSospensione(true) : void invii.cambia(false)) : undefined}
           interventi={interventi.scheda}
           onModificaInterventi={() => setInterventiAperti(true)}
         />
@@ -309,6 +315,17 @@ const ConfigurazionePage: React.FC = () => {
         confirmText='Disattiva'
         variant='danger'
         isLoading={attivazione.inCorso}
+      />
+
+      <ConfirmModal
+        isOpen={confermaSospensione}
+        onClose={() => setConfermaSospensione(false)}
+        onConfirm={() => void invii.cambia(true).then(fatto => fatto && setConfermaSospensione(false))}
+        title='Sospendere le email degli avvisi?'
+        message='Gli avvisi continuano a comparire nell’app, ma non partono più email a nessuno finché non le riprendi. Le email che nel frattempo sarebbero partite non verranno mandate nemmeno dopo.'
+        confirmText='Sospendi'
+        variant='warning'
+        isLoading={invii.inCorso}
       />
     </div>
   );

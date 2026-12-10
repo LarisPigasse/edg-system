@@ -28,6 +28,10 @@ export interface Tenant {
   /** Tenant demo (ADR117 fase 4): lo segna solo root; root può ricrearne i
    * dati dei moduli. Facoltativo: auth-service più vecchio non lo manda. */
   isDemo?: boolean;
+  /** Account attivi massimi dell'amministratore del cliente (ADR136); null = il predefinito del servizio. Non vale per gli admin EDG */
+  maxAccounts?: number | null;
+  /** Giorni di conservazione dei log nel database (ADR137); null = il predefinito di log-service */
+  logGiorni?: number | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -38,6 +42,10 @@ export interface TenantInput {
   clienteUuid?: string | null;
   defaultLocale?: string;
   isActive?: boolean;
+  /** ADR136: null = il predefinito */
+  maxAccounts?: number | null;
+  /** ADR137: null = il predefinito */
+  logGiorni?: number | null;
 }
 
 // ─── Account ────────────────────────────────────────────────────────────────
@@ -94,8 +102,21 @@ export interface Account {
   lastLogin: string | null;
   blockedUntil: string | null;
   blockReason: string | null;
+  /** Chi ha creato l'account (EDG Pro o Persone e accessi); null = non registrato (seed o prima del 2026-12-09) */
+  createdByAccountId?: number | null;
+  /** L'account del creatore; null con createdByAccountId pieno = creatore eliminato */
+  creatoDa?: CreatoreAccount | null;
   createdAt: string;
   updatedAt: string;
+}
+
+/** Chi ha creato un account: il tenant dice se è di EDG (tenant di sistema) o del cliente */
+export interface CreatoreAccount {
+  id: number;
+  email: string;
+  firstName: string | null;
+  lastName: string | null;
+  tenant?: { isSystem: boolean } | null;
 }
 
 export interface AccountInput {
