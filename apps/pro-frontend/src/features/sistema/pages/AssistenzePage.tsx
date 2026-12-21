@@ -109,6 +109,7 @@ const AssistenzePage: React.FC = () => {
   const columns: TableColumn<Assistenza>[] = [
     {
       header: 'Operatore',
+      scheda: 'titolo',
       accessor: item => (
         <div>
           <div className='text-text-primary'>{item.operatore?.nome ?? '—'}</div>
@@ -116,7 +117,7 @@ const AssistenzePage: React.FC = () => {
         </div>
       ),
     },
-    { header: 'Tenant', accessor: item => item.tenant?.nome ?? '—' },
+    { header: 'Tenant', scheda: 'riga', accessor: item => item.tenant?.nome ?? '—' },
     {
       header: 'Modalità',
       accessor: item => (
@@ -143,7 +144,7 @@ const AssistenzePage: React.FC = () => {
       header: 'Fine',
       accessor: item => (item.stato === 'aperta' ? `scade ${formatDataOra(item.scade)}` : formatDataOra(item.fine)),
     },
-    { header: 'Stato', accessor: item => <Badge variant={BADGE[item.stato]}>{STATO_LABEL[item.stato]}</Badge> },
+    { header: 'Stato', scheda: 'stato', accessor: item => <Badge variant={BADGE[item.stato]}>{STATO_LABEL[item.stato]}</Badge> },
   ];
 
   return (

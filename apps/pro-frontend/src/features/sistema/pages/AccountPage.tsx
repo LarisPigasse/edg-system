@@ -207,11 +207,28 @@ const AccountPage: React.FC = () => {
   };
 
   const columns: TableColumn<Account>[] = [
-    { header: 'Nome', accessor: nomeAccount },
-    { header: 'Email', accessor: 'email', sortable: true },
-    { header: 'Tenant', accessor: item => item.tenant?.name ?? '—' },
-    { header: 'Ruolo', accessor: item => (item.role?.name ? roleLabel(item.role.name) : '—') },
-    { header: 'Collegato a', accessor: item => getEntityLabel(item.accountType, item.entityId) ?? '—' },
+    {
+      // nome ed email in una colonna (2026-12-21): a 1024 px la tabella non scorre più di lato;
+      // si ordina per email. Sul telefono è il titolo della scheda
+      header: 'Nome ed email',
+      accessor: 'email',
+      sortable: true,
+      render: item => (
+        <div className='min-w-0'>
+          <div className='text-text-primary'>{nomeAccount(item)}</div>
+          <div className='text-xs text-text-secondary'>{item.email}</div>
+        </div>
+      ),
+      scheda: 'titolo',
+    },
+    // tenant e collegamento vanno a capo fra le parole: a 1024 px la tabella sta nella pagina senza spezzare le email
+    { header: 'Tenant', accessor: item => <span className='whitespace-normal'>{item.tenant?.name ?? '—'}</span>, scheda: 'riga' },
+    { header: 'Ruolo', accessor: item => (item.role?.name ? roleLabel(item.role.name) : '—'), scheda: 'riga' },
+    {
+      header: 'Collegato a',
+      accessor: item => <span className='whitespace-normal'>{getEntityLabel(item.accountType, item.entityId) ?? '—'}</span>,
+      inScheda: item => !!getEntityLabel(item.accountType, item.entityId),
+    },
     {
       // al posto di "Tipo" (operatore o cliente si capisce dal tenant): chi l'ha creato, da dove e quando
       header: 'Creato da',
@@ -236,6 +253,7 @@ const AccountPage: React.FC = () => {
         const variant = label === 'Bloccato' ? 'danger' : item.isActive ? 'success' : 'default';
         return <Badge variant={variant}>{label}</Badge>;
       },
+      scheda: 'stato',
     },
   ];
 

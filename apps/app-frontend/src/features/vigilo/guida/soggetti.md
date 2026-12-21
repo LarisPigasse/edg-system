@@ -26,7 +26,7 @@ Le scadenze lasciate vuote restano *da completare*: le ritrovi nella Dashboard e
 
 ## Leggere la scheda del soggetto
 
-In alto trovi lo **Stato** (Attivo, Sospeso o Archiviato), la **Situazione** delle scadenze e, se c'è, il **Referente**. Per le persone anche l'**Account** collegato e, a chi vede i costi, il **Costo orario**.
+In alto trovi lo **Stato** (Attivo, Sospeso o Archiviato), la **Situazione** delle scadenze e, se c'è, il **Referente**. Per i mezzi **In uso a** dice chi lo usa oggi; per le persone **Usa** dice quali mezzi, e ci sono anche l'**Account** collegato e, a chi vede i costi, il **Costo orario**.
 
 Sotto, le schede:
 
@@ -37,7 +37,7 @@ Sotto, le schede:
 | **Storico** | Le registrazioni fatte: fai clic su una per vederne i dettagli e i documenti. |
 | **Contatori** | Le letture dei km o delle ore, per i mezzi che li hanno ([come si usano](guida:vigilo/contatori-rifornimenti)). |
 | **Rifornimenti** | Carburante, AdBlue, pedaggi e altre spese d'uso dei mezzi ([come si registrano](guida:vigilo/contatori-rifornimenti#registrare-un-rifornimento)). |
-| **Assegnazioni** | Chi usa il mezzo, o quali mezzi usa la persona. |
+| **Assegnazioni** | Chi usa il mezzo, o quali mezzi usa la persona: in corso, da iniziare e terminate ([come si assegna](guida:vigilo/soggetti#assegnare-un-mezzo-a-una-persona)). |
 | **Documenti** | Libretti, contratti, foto: i documenti del soggetto ([come si caricano](guida:vigilo/documenti)). |
 | **Dati** | Tutti i dati inseriti. |
 
@@ -69,6 +69,25 @@ La scadenza aperta si chiude e Vigilo non ne crea altre. Con **Torna a seguire**
 - **Ripristina**: un soggetto archiviato torna attivo con le scadenze che aveva, alle loro date. Le assegnazioni no: se servono vanno rifatte.
 
 Le trovi tutte in **Azioni**. Dopo Sospendi e Archivia, il messaggio in basso offre **Annulla** per qualche secondo.
+
+## Assegnare un mezzo a una persona
+
+Chi usa un veicolo, una macchina o un'attrezzatura riceve gli avvisi delle sue scadenze e, se è un addetto, lo trova in **I miei mezzi**.
+
+1. Nella scheda del mezzo scegli **Azioni › Assegna a una persona…**, oppure premi **Assegna a una persona** nella scheda **Assegnazioni**. Dalla scheda di una persona il pulsante è **Assegna un mezzo**.
+2. Scegli la persona (o il mezzo), la data **Dal** e, se la conosci, **Fino al**. Senza fine l'assegnazione resta in corso.
+3. Premi **Assegna**.
+
+Se il mezzo è già in uso a qualcun altro, compare la casella **Termina l'assegnazione a …**, già spuntata: è il cambio di conducente, e la vecchia assegnazione finisce il giorno prima. Toglila se il mezzo resta condiviso, per esempio a turni.
+
+Dal menu ⋮ di una riga:
+
+- **Termina**: indica l'ultimo giorno d'uso. La riga resta nella storia delle assegnazioni.
+- **Modifica**: cambia le date e le note.
+- **Elimina**: solo per gli errori di inserimento, perché la riga sparisce anche dalla storia.
+
+> [!nota]
+> La stessa persona non può avere lo stesso mezzo due volte nello stesso periodo: Vigilo lo dice indicando le date dell'assegnazione che c'è già.
 
 ## Collegare un account a una persona
 

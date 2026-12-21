@@ -1,15 +1,18 @@
 // src/features/vigilo/hooks/useAssegnazioni.ts
 //
-// Chi usa un mezzo, o quali mezzi usa una persona: in corso e passate.
-import { useEffect, useState } from 'react';
+// Chi usa un mezzo, o quali mezzi usa una persona: in corso, future e
+// passate. `versione` cambia dopo un salvataggio fatto fuori (pannello della
+// pagina): si rilegge.
+import { useCallback, useEffect, useState } from 'react';
 
 import { leggiAssegnazioni } from '../api/soggetti';
 import type { Assegnazione } from '../types/soggetti';
 
-export function useAssegnazioni(uuid: string, comePersona: boolean) {
+export function useAssegnazioni(uuid: string, comePersona: boolean, versione = 0) {
   const [righe, setRighe] = useState<Assegnazione[]>([]);
   const [caricamento, setCaricamento] = useState(true);
   const [errore, setErrore] = useState<string | null>(null);
+  const [giro, setGiro] = useState(0);
 
   useEffect(() => {
     let valido = true;
@@ -21,7 +24,9 @@ export function useAssegnazioni(uuid: string, comePersona: boolean) {
     return () => {
       valido = false;
     };
-  }, [uuid, comePersona]);
+  }, [uuid, comePersona, versione, giro]);
 
-  return { righe, caricamento, errore };
+  const ricarica = useCallback(() => setGiro(g => g + 1), []);
+
+  return { righe, caricamento, errore, ricarica };
 }

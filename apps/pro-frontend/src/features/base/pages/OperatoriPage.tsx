@@ -63,12 +63,14 @@ const OperatoriPage: React.FC = () => {
   };
 
   const columns: TableColumn<Operatore>[] = [
-    { header: 'Nome', accessor: item => `${item.cognome} ${item.nome}`, sortable: true },
-    { header: 'Reparto', accessor: item => repartoNameById.get(String(item.idReparto)) ?? '—' },
-    { header: 'Telefono', accessor: item => item.telefono ?? '—' },
-    { header: 'Email', accessor: item => item.email ?? '—' },
+    { header: 'Nome', scheda: 'titolo', accessor: item => `${item.cognome} ${item.nome}`, sortable: true },
+    { header: 'Reparto', scheda: 'riga', accessor: item => repartoNameById.get(String(item.idReparto)) ?? '—' },
+    // sul telefono (schede, 2026-12-21) telefono ed email solo se ci sono
+    { header: 'Telefono', accessor: item => item.telefono ?? '—', inScheda: item => !!item.telefono },
+    { header: 'Email', accessor: item => item.email ?? '—', inScheda: item => !!item.email },
     {
       header: 'Stato',
+      scheda: 'stato',
       accessor: item => <Badge variant={item.isActive ? 'success' : 'default'}>{item.isActive ? 'Attivo' : 'Disattivo'}</Badge>,
     },
   ];

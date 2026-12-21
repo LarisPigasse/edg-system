@@ -6,6 +6,8 @@
 //   Registra rifornimento veicoli, macchine e attrezzature (tappa 2): il
 //                         pannello lo apre la pagina (onRifornimento)
 //   Segnala un guasto     mezzi, attrezzature e sedi: pannello laterale (B10a)
+//   Assegna…              mezzi e persone (2026-12-21): il pannello lo apre la
+//                         pagina (onAssegna)
 //   ─────────
 //   Modifica              pannello laterale con il modulo
 //   Account collegato     solo persone: pannello laterale (B9b)
@@ -31,6 +33,7 @@ import {
   Play,
   Plus,
   User,
+  UserPlus,
   Wrench,
   type Action,
   type ConfirmVariant,
@@ -64,6 +67,8 @@ interface Props {
   onGuasto: (uuid: string, giaRiparato: boolean) => void;
   /** Solo per i mezzi non archiviati: apre il modulo del rifornimento */
   onRifornimento?: () => void;
+  /** Mezzi e persone: apre il pannello della nuova assegnazione */
+  onAssegna?: () => void;
 }
 
 interface TestoConferma {
@@ -108,7 +113,19 @@ function testi(s: Soggetto): Record<Conferma, TestoConferma> {
   };
 }
 
-export const AzioniSoggetto: React.FC<Props> = ({ s, inCorso, onStato, onModifica, scadenze, onAggiungi, onRicarica, giorniRiparazione, onGuasto, onRifornimento }) => {
+export const AzioniSoggetto: React.FC<Props> = ({
+  s,
+  inCorso,
+  onStato,
+  onModifica,
+  scadenze,
+  onAggiungi,
+  onRicarica,
+  giorniRiparazione,
+  onGuasto,
+  onRifornimento,
+  onAssegna,
+}) => {
   const [modifica, setModifica] = useState(false);
   const [guasto, setGuasto] = useState(false);
   const conGuasti = s.stato !== 'dismesso' && TIPI_CON_GUASTI.includes(s.tipo);
@@ -116,17 +133,21 @@ export const AzioniSoggetto: React.FC<Props> = ({ s, inCorso, onStato, onModific
   const [aggiungi, setAggiungi] = useState(false);
   const [conferma, setConferma] = useState<Conferma | null>(null);
   const c = conferma ? testi(s)[conferma] : null;
+  const conAssegna = !!onAssegna && s.stato !== 'dismesso';
 
   const icona = (I: typeof Pencil) => <I className='h-4 w-4' />;
   const azioni: Action[] = [
     // su un soggetto archiviato non si aggiungono scadenze
     ...(s.stato !== 'dismesso'
-      ? [{ id: 'aggiungi', label: 'Aggiungi scadenza', icon: icona(Plus), onClick: () => setAggiungi(true), divider: !conGuasti && !onRifornimento }]
+      ? [{ id: 'aggiungi', label: 'Aggiungi scadenza', icon: icona(Plus), onClick: () => setAggiungi(true), divider: !conGuasti && !onRifornimento && !conAssegna }]
       : []),
     ...(onRifornimento && s.stato !== 'dismesso'
-      ? [{ id: 'rifornimento', label: 'Registra rifornimento', icon: icona(Fuel), onClick: onRifornimento, divider: !conGuasti }]
+      ? [{ id: 'rifornimento', label: 'Registra rifornimento', icon: icona(Fuel), onClick: onRifornimento, divider: !conGuasti && !conAssegna }]
       : []),
-    ...(conGuasti ? [{ id: 'guasto', label: 'Segnala un guasto', icon: icona(Wrench), onClick: () => setGuasto(true), divider: true }] : []),
+    ...(conGuasti ? [{ id: 'guasto', label: 'Segnala un guasto', icon: icona(Wrench), onClick: () => setGuasto(true), divider: !conAssegna }] : []),
+    ...(conAssegna
+      ? [{ id: 'assegna', label: s.tipo === 'persona' ? 'Assegna un mezzo…' : 'Assegna a una persona…', icon: icona(UserPlus), onClick: () => onAssegna?.(), divider: true }]
+      : []),
     { id: 'modifica', label: 'Modifica', icon: icona(Pencil), onClick: () => setModifica(true), divider: s.stato === 'dismesso' && s.tipo !== 'persona' },
     // una persona si collega al suo account (B9b)
     ...(s.tipo === 'persona' ? [{ id: 'account', label: 'Account collegato', icon: icona(User), onClick: () => setAccount(true), divider: s.stato === 'dismesso' }] : []),

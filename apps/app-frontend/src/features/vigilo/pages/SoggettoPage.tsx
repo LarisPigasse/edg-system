@@ -11,6 +11,9 @@
 // rifornimenti) e Dati. Modifica nel pannello laterale (B7d-3). Il modulo del
 // rifornimento è uno solo, aperto dalla scheda o dal menu Azioni: dopo il
 // salvataggio si rileggono soggetto (contatori), costo e rifornimenti.
+// Così anche il pannello dell'assegnazione (2026-12-21): dalla scheda
+// Assegnazioni (nuova o modifica) o da "Assegna…" nel menu Azioni; dopo il
+// salvataggio si rileggono l'elenco e il riepilogo ("In uso a" / "Usa").
 // Un guasto segnalato dal menu Azioni riporta sulla scheda Scadenze e ne
 // apre il pannello (B10a). Esporta (report, 2026-11-12): la scheda in PDF.
 import React, { useState } from 'react';
@@ -18,6 +21,9 @@ import { Navigate, useLocation, useParams, useSearchParams } from 'react-router-
 import { Alert, ChevronRight, PageHeader, Skeleton, Tabs, type TabItem } from '@edg/ui';
 
 import { AssegnazioniSoggetto } from '../components/soggetto/AssegnazioniSoggetto';
+import { PannelloAssegnazione } from '../components/assegnazioni/PannelloAssegnazione';
+import { useModuloAssegnazione } from '../hooks/useModuloAssegnazione';
+import type { Assegnazione } from '../types/soggetti';
 import { AzioniSoggetto } from '../components/soggetto/AzioniSoggetto';
 import { CartaContatore } from '../components/soggetto/CartaContatore';
 import { Documenti } from '../components/documenti/Documenti';
@@ -78,6 +84,15 @@ const SoggettoPage: React.FC = () => {
   const puoRegistrare = !!capacita?.write && s?.stato !== 'dismesso';
   const dopoRifornimento = () => {
     setVersione(v => v + 1);
+    void x.ricarica();
+  };
+  // il pannello dell'assegnazione: nuova (null) o da modificare
+  const [assegna, setAssegna] = useState<{ aperto: boolean; a: Assegnazione | null }>({ aperto: false, a: null });
+  const [versioneAss, setVersioneAss] = useState(0);
+  const moduloAss = useModuloAssegnazione();
+  const conAssegnazioni = !!s && CON_ASSEGNAZIONI.includes(s.tipo);
+  const dopoAssegnazione = () => {
+    setVersioneAss(v => v + 1);
     void x.ricarica();
   };
 
@@ -149,12 +164,22 @@ const SoggettoPage: React.FC = () => {
               },
             ]
           : []),
-        ...(CON_ASSEGNAZIONI.includes(s.tipo)
+        ...(conAssegnazioni
           ? [
               {
                 id: 'assegnazioni',
                 label: 'Assegnazioni',
-                content: <AssegnazioniSoggetto uuid={s.uuid} comePersona={s.tipo === 'persona'} />,
+                content: (
+                  <AssegnazioniSoggetto
+                    uuid={s.uuid}
+                    comePersona={s.tipo === 'persona'}
+                    puoModificare={puoRegistrare}
+                    versione={versioneAss}
+                    onAssegna={() => setAssegna({ aperto: true, a: null })}
+                    onModifica={a => setAssegna({ aperto: true, a })}
+                    onCambiate={() => void x.ricarica()}
+                  />
+                ),
               },
             ]
           : []),
@@ -231,6 +256,7 @@ const SoggettoPage: React.FC = () => {
                       giorniRiparazione={profilo.giorniRiparazione}
                       onGuasto={dopoGuasto}
                       onRifornimento={conRifornimenti ? () => setRifornimento({ aperto: true, r: null }) : undefined}
+                      onAssegna={conAssegnazioni ? () => setAssegna({ aperto: true, a: null }) : undefined}
                     />
                   )
                 }
@@ -245,6 +271,17 @@ const SoggettoPage: React.FC = () => {
               conFornitore={!!capacita?.write}
               onChiudi={() => setRifornimento(v => ({ ...v, aperto: false }))}
               onSalvato={dopoRifornimento}
+            />
+          )}
+          {conAssegnazioni && (
+            <PannelloAssegnazione
+              aperto={assegna.aperto}
+              onChiudi={() => setAssegna(v => ({ ...v, aperto: false }))}
+              onSalvato={dopoAssegnazione}
+              da={s}
+              comePersona={s.tipo === 'persona'}
+              assegnazione={assegna.a}
+              m={moduloAss}
             />
           )}
         </>

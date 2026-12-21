@@ -53,8 +53,8 @@ const SessioniPage: React.FC = () => {
   };
 
   const columns: TableColumn<Session>[] = [
-    { header: 'Utente', accessor: item => item.user.email },
-    { header: 'Ruolo', accessor: item => item.user.role },
+    { header: 'Utente', scheda: 'titolo', accessor: item => item.user.email },
+    { header: 'Ruolo', scheda: 'riga', accessor: item => item.user.role },
     {
       header: 'Dispositivo',
       accessor: item => (

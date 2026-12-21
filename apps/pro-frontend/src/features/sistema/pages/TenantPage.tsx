@@ -93,6 +93,7 @@ const TenantPage: React.FC = () => {
     // il nome apre la scheda del tenant (ADR117 fase 6)
     {
       header: 'Nome',
+      scheda: 'titolo',
       accessor: 'name',
       sortable: true,
       render: item => (
@@ -101,21 +102,25 @@ const TenantPage: React.FC = () => {
         </TableLink>
       ),
     },
-    { header: 'Slug', accessor: 'slug', sortable: true },
+    { header: 'Slug', scheda: 'riga', accessor: 'slug', sortable: true },
     // Settore del cliente collegato (ADR059): sta sull'anagrafica, non sul tenant
-    { header: 'Settore', accessor: item => settoreOfCliente(item.clienteUuid) ?? '—' },
+    // sul telefono (schede, 2026-12-21) settore e cliente solo se ci sono
+    { header: 'Settore', accessor: item => settoreOfCliente(item.clienteUuid) ?? '—', inScheda: item => !!settoreOfCliente(item.clienteUuid) },
     {
       header: 'Cliente',
+      inScheda: item => !!item.clienteUuid,
       accessor: item =>
         item.clienteUuid ? (clienteName(item.clienteUuid) ?? <span className='text-text-secondary'>non in anagrafica</span>) : '—',
     },
-    { header: 'Lingua', accessor: item => localeLabel(item.defaultLocale) },
+    { header: 'Lingua', scheda: 'riga', accessor: item => localeLabel(item.defaultLocale) },
     {
       header: 'Stato',
+      scheda: 'stato',
       accessor: item => <Badge variant={item.isActive ? 'success' : 'default'}>{item.isActive ? 'Attivo' : 'Disattivo'}</Badge>,
     },
     {
       header: 'Tipo',
+      scheda: 'stato',
       accessor: item =>
         item.isSystem ? <Badge variant='info'>Sistema</Badge> : item.isDemo ? <Badge variant='warning'>Demo</Badge> : null,
     },

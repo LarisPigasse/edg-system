@@ -197,13 +197,15 @@ const AnagrafichePage: React.FC = () => {
   const columns: TableColumn<Anagrafica>[] = [
     {
       header: 'Ragione sociale',
+      scheda: 'titolo',
       accessor: 'ragioneSociale',
       sortable: true,
       clickable: true,
       onCellClick: item => setDetailItem(item),
     },
-    { header: 'Tipo', accessor: item => TIPO_ANAGRAFICA_LABELS[item.tipo] },
-    { header: 'Settore', accessor: item => settoreName(item.idSettore) ?? '—' },
+    { header: 'Tipo', scheda: 'riga', accessor: item => TIPO_ANAGRAFICA_LABELS[item.tipo] },
+    // sul telefono (schede, 2026-12-21) i dettagli vuoti non compaiono
+    { header: 'Settore', accessor: item => settoreName(item.idSettore) ?? '—', inScheda: item => !!settoreName(item.idSettore) },
     {
       header: 'Tenant',
       accessor: item => {
@@ -215,12 +217,21 @@ const AnagrafichePage: React.FC = () => {
         return <Badge variant={tenant.isSystem ? 'default' : 'info'}>{tenant.name}</Badge>;
       },
     },
-    ...(canManageTenants ? [{ header: 'Tenant collegato', accessor: (item: Anagrafica) => linkedTenant(item) }] : []),
-    { header: 'Città', accessor: item => item.citta ?? '—' },
-    { header: 'Referente', accessor: item => item.referente ?? '—' },
-    { header: 'Seguito da', accessor: item => operatoreName(item.idOperatoreReferente) ?? '—' },
+    ...(canManageTenants
+      ? [
+          {
+            header: 'Tenant collegato',
+            accessor: (item: Anagrafica) => linkedTenant(item),
+            inScheda: (item: Anagrafica) => isEdgCliente(item) && !!tenantOfCliente(item.uuidAnagrafica),
+          },
+        ]
+      : []),
+    { header: 'Città', scheda: 'riga', accessor: item => item.citta ?? '—' },
+    { header: 'Referente', accessor: item => item.referente ?? '—', inScheda: item => !!item.referente },
+    { header: 'Seguito da', accessor: item => operatoreName(item.idOperatoreReferente) ?? '—', inScheda: item => !!operatoreName(item.idOperatoreReferente) },
     {
       header: 'Stato',
+      scheda: 'stato',
       accessor: item => <Badge variant={item.isActive ? 'success' : 'default'}>{item.isActive ? 'Attivo' : 'Disattivo'}</Badge>,
     },
   ];

@@ -25,7 +25,7 @@ Se hai sbagliato, apri la scadenza e premi **Ritira**. L'ufficio non la vede pi√
 
 ## Inserire i km o le ore
 
-1. Apri **I miei mezzi**: ci sono i mezzi che usi in questo periodo.
+1. Apri **I miei mezzi**: ci sono i mezzi che usi in questo periodo, quelli che l'ufficio ti ha assegnato.
 2. Nei **Contatori** del mezzo premi **Nuova lettura**, scrivi i km (o le ore) e conferma.
 
 Se hai sbagliato, elimina la tua lettura con il cestino e inseriscila di nuovo.

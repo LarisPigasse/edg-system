@@ -1,6 +1,6 @@
 // src/features/vigilo/api/soggetti.ts
 import type { RiferimentoSoggetto } from '../types/scadenze';
-import type { AccountCollegabile, Assegnazione, DatiSoggetto, EsitoSalvataggio, EsitoStato, FiltriSoggetti, OrdinaSoggetti, RegistrazioneStorico, Soggetto, StatoSoggetto } from '../types/soggetti';
+import type { AccountCollegabile, Assegnazione, AssegnazioneCreata, DatiAssegnazione, DatiSoggetto, EsitoSalvataggio, EsitoStato, FiltriSoggetti, OrdinaSoggetti, RegistrazioneStorico, Soggetto, StatoSoggetto } from '../types/soggetti';
 import type { TipoSoggetto } from '../types/valori';
 import { leggi, leggiFinoA, leggiTutti, richiesta } from './client';
 import { query } from './scadenze';
@@ -53,6 +53,19 @@ export const leggiTuttoStorico = (soggetto: string, massimo = 1024) =>
 /** Chi usa un mezzo (soggetto) o quali mezzi usa una persona (persona) */
 export const leggiAssegnazioni = (filtro: { soggetto: string } | { persona: string }) =>
   leggiTutti<Assegnazione>(`/assegnazioni${query({ ...filtro, ordina: 'dal', verso: 'desc' })}`);
+
+/** Assegnazioni (2026-12-21): nuova (anche cambio di conducente), modifica o termine, eliminazione per errore */
+export const creaAssegnazione = async (dati: DatiAssegnazione) => (await richiesta<AssegnazioneCreata>('/assegnazioni', 'POST', dati)).data;
+export const modificaAssegnazione = async (uuid: string, dati: Partial<Pick<Assegnazione, 'dal' | 'al' | 'note'>>) =>
+  (await richiesta<Assegnazione>(`/assegnazioni/${uuid}`, 'PATCH', dati)).data;
+export const eliminaAssegnazione = (uuid: string) => richiesta<null>(`/assegnazioni/${uuid}`, 'DELETE');
+
+/** I mezzi da assegnare: veicoli, macchine e attrezzature non archiviati, per nome */
+export async function leggiMezziAssegnabili(): Promise<RiferimentoSoggetto[]> {
+  const tipi = ['veicolo', 'macchina', 'attrezzatura'] as const;
+  const elenchi = await Promise.all(tipi.map(t => leggiTutti<RiferimentoSoggetto>(`/soggetti?tipo=${t}&ordina=nome`)));
+  return elenchi.flat();
+}
 
 /** Le persone, per scegliere il referente */
 export const leggiPersone = () => leggiTutti<RiferimentoSoggetto>('/soggetti?tipo=persona&ordina=nome');

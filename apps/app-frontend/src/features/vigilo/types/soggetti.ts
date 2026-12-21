@@ -23,7 +23,8 @@ export interface Soggetto {
   sede: RiferimentoSoggetto | null;
   referente: RiferimentoSoggetto | null;
   contatori: Contatore[];
-  assegnazioni: { uuid: string; persona: RiferimentoSoggetto | null; dal: string; al: string | null }[];
+  /** In corso o future; per la persona `soggetto` è il mezzo che usa (riepilogo "In uso a" / "Usa") */
+  assegnazioni: { uuid: string; persona: RiferimentoSoggetto | null; soggetto: RiferimentoSoggetto | null; dal: string; al: string | null }[];
   note: string | null;
   /** Solo negli elenchi e nel dettaglio: la situazione delle scadenze aperte */
   scadenze?: { aperte: number; statoPeggiore: Stato | null; urgenzaIl: string | null };
@@ -98,6 +99,19 @@ export interface Assegnazione {
   al: string | null;
   note: string | null;
 }
+
+/** Nuova assegnazione (2026-12-21): `terminaAltre` = cambio di conducente */
+export interface DatiAssegnazione {
+  soggetto: string;
+  persona: string;
+  dal: string;
+  al: string | null;
+  note: string | null;
+  terminaAltre: boolean;
+}
+
+/** La risposta alla creazione: con i nomi di chi ha lasciato il mezzo */
+export type AssegnazioneCreata = Assegnazione & { terminate: string[] };
 
 /** Il corpo di POST /soggetti e PATCH /soggetti/:id (i vuoti come null) */
 export interface DatiSoggetto {
